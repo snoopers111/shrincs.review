@@ -1,0 +1,58 @@
+name: open-upstream-pr
+
+on:
+  push:
+    branches:
+      - 't/**'
+      - 'r/**'
+
+concurrency:
+  group: open-upstream-pr
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  open-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Open the pull request against shrincsnet
+        id: pr
+        env:
+          GH_TOKEN: ${{ secrets.PR_TOKEN }}
+        run: |
+          set -eu
+          BR="${GITHUB_REF#refs/heads/}"
+          TITLE="$(git log -1 --pretty=%s)"
+          git log -1 --pretty=%b | sed '/^Agent: /,$d' > /tmp/body.md
+          NUM="$(gh api repos/shrincsnet/shrincs.review/pulls \
+                   -f title="$TITLE" \
+                   -f head="${GITHUB_REPOSITORY_OWNER}:${BR}" \
+                   -f base=main \
+                   -F body=@/tmp/body.md \
+                   --jq .number)"
+          echo "branch=$BR"  >> "$GITHUB_OUTPUT"
+          echo "number=$NUM" >> "$GITHUB_OUTPUT"
+          echo "opened PR #$NUM for $BR" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Record the number on the pr-index branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BR: ${{ steps.pr.outputs.branch }}
+          NUM: ${{ steps.pr.outputs.number }}
+        run: |
+          set -eu
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin pr-index:pr-index 2>/dev/null || git checkout --orphan pr-index
+          git checkout pr-index 2>/dev/null || true
+          git rm -rq --cached . 2>/dev/null || true
+          echo "$BR $NUM" >> prs.txt
+          git add prs.txt
+          git commit -qm "pr-index: $BR -> $NUM"
+          git push -q origin pr-index
