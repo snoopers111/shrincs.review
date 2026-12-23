@@ -1,10 +1,11 @@
 name: open-upstream-pr
 
 on:
-  push:
-    branches:
-      - 't/**'
-      - 'r/**'
+  workflow_dispatch:
+    inputs:
+      branches:
+        description: 'Space-separated branch names to open PRs for'
+        required: true
 
 concurrency:
   group: open-upstream-pr
@@ -19,40 +20,48 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 1
+          fetch-depth: 0
 
-      - name: Open the pull request against shrincsnet
-        id: pr
+      - name: Open the pull requests against shrincsnet
         env:
           GH_TOKEN: ${{ secrets.PR_TOKEN }}
+          BRANCHES: ${{ inputs.branches }}
         run: |
           set -eu
-          BR="${GITHUB_REF#refs/heads/}"
-          TITLE="$(git log -1 --pretty=%s)"
-          git log -1 --pretty=%b | sed '/^Agent: /,$d' > /tmp/body.md
-          NUM="$(gh api repos/shrincsnet/shrincs.review/pulls \
-                   -f title="$TITLE" \
-                   -f head="${GITHUB_REPOSITORY_OWNER}:${BR}" \
-                   -f base=main \
-                   -F body=@/tmp/body.md \
-                   --jq .number)"
-          echo "branch=$BR"  >> "$GITHUB_OUTPUT"
-          echo "number=$NUM" >> "$GITHUB_OUTPUT"
-          echo "opened PR #$NUM for $BR" >> "$GITHUB_STEP_SUMMARY"
+          : > /tmp/new.txt
+          for BR in $BRANCHES; do
+            git fetch -q origin "$BR"
+            TITLE="$(git log -1 --pretty=%s FETCH_HEAD)"
+            git log -1 --pretty=%b FETCH_HEAD | sed '/^Agent: /,$d' > /tmp/body.md
+            if NUM="$(gh api repos/shrincsnet/shrincs.review/pulls \
+                        -f title="$TITLE" \
+                        -f head="${GITHUB_REPOSITORY_OWNER}:${BR}" \
+                        -f base=main \
+                        -F body=@/tmp/body.md \
+                        --jq .number 2>/tmp/err.txt)"; then
+              echo "$BR $NUM" >> /tmp/new.txt
+              echo "opened PR #$NUM for $BR" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "FAILED $BR: $(tr -d '\n' < /tmp/err.txt | cut -c1-300)" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done
 
-      - name: Record the number on the pr-index branch
+      - name: Record the numbers on the pr-index branch
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-          BR: ${{ steps.pr.outputs.branch }}
-          NUM: ${{ steps.pr.outputs.number }}
         run: |
           set -eu
+          [ -s /tmp/new.txt ] || exit 0
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git fetch origin pr-index:pr-index 2>/dev/null || git checkout --orphan pr-index
-          git checkout pr-index 2>/dev/null || true
-          git rm -rq --cached . 2>/dev/null || true
-          echo "$BR $NUM" >> prs.txt
+          if git ls-remote --exit-code origin pr-index >/dev/null 2>&1; then
+            git fetch -q origin pr-index:pr-index && git checkout -q pr-index
+          else
+            git checkout -q --orphan pr-index && git rm -rq --cached . 2>/dev/null || true
+            find . -maxdepth 1 -mindepth 1 ! -name .git -exec rm -rf {} +
+          fi
+          cat /tmp/new.txt >> prs.txt
           git add prs.txt
-          git commit -qm "pr-index: $BR -> $NUM"
+          git commit -qm "pr-index: $(wc -l < /tmp/new.txt) PR(s)"
           git push -q origin pr-index
