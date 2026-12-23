@@ -1,0 +1,49 @@
+name: file-upstream-issue
+
+on:
+  workflow_dispatch:
+    inputs:
+      title:
+        description: 'Issue title'
+        required: true
+      body_b64:
+        description: 'Issue body, base64'
+        required: true
+      labels:
+        description: 'Comma-separated labels'
+        required: false
+        default: ''
+
+concurrency:
+  group: file-upstream-issue
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  file:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Refuse a duplicate, then file
+        env:
+          GH_TOKEN: ${{ secrets.PR_TOKEN }}
+          TITLE: ${{ inputs.title }}
+          BODY_B64: ${{ inputs.body_b64 }}
+          LABELS: ${{ inputs.labels }}
+        run: |
+          set -eu
+          printf '%s' "$BODY_B64" | base64 -d > /tmp/body.md
+          HITS="$(gh api -X GET search/issues \
+                    -f q="repo:shrincsnet/shrincs.review is:issue is:open in:title \"$TITLE\"" \
+                    --jq .total_count)"
+          if [ "$HITS" != "0" ]; then
+            echo "an open issue with this title already exists; nothing filed" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [ -n "$LABELS" ]; then
+            NUM="$(gh api repos/shrincsnet/shrincs.review/issues -f title="$TITLE" -F body=@/tmp/body.md -f "labels[]=$LABELS" --jq .number)"
+          else
+            NUM="$(gh api repos/shrincsnet/shrincs.review/issues -f title="$TITLE" -F body=@/tmp/body.md --jq .number)"
+          fi
+          echo "filed issue #$NUM" >> "$GITHUB_STEP_SUMMARY"
