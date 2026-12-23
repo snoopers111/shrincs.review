@@ -30,7 +30,7 @@ jobs:
           set -eu
           : > /tmp/new.txt
           for BR in $BRANCHES; do
-            git fetch -q origin "$BR"
+            git fetch -q --depth 1 origin "$BR"
             TITLE="$(git log -1 --pretty=%s FETCH_HEAD)"
             git log -1 --pretty=%b FETCH_HEAD | sed '/^Agent: /,$d' > /tmp/body.md
             if NUM="$(gh api repos/shrincsnet/shrincs.review/pulls \
