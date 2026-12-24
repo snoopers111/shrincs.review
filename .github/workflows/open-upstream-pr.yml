@@ -42,7 +42,15 @@ jobs:
               echo "$BR $NUM" >> /tmp/new.txt
               echo "opened PR #$NUM for $BR" >> "$GITHUB_STEP_SUMMARY"
             else
-              echo "FAILED $BR: $(tr -d '\n' < /tmp/err.txt | cut -c1-500)" | tee -a "$GITHUB_STEP_SUMMARY"
+              EXIST="$(gh api -X GET repos/shrincsnet/shrincs.review/pulls \
+                         -f head="${GITHUB_REPOSITORY_OWNER}:${BR}" -f state=all \
+                         --jq '.[0].number' 2>/dev/null || true)"
+              if [ -n "$EXIST" ] && [ "$EXIST" != "null" ]; then
+                echo "$BR $EXIST" >> /tmp/new.txt
+                echo "already open: PR #$EXIST for $BR" | tee -a "$GITHUB_STEP_SUMMARY"
+              else
+                echo "FAILED $BR: $(tr -d '\n' < /tmp/err.txt | cut -c1-500)" | tee -a "$GITHUB_STEP_SUMMARY"
+              fi
             fi
           done
 
