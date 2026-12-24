@@ -1,0 +1,48 @@
+name: upstream-pr-detail
+
+on:
+  workflow_dispatch:
+    inputs:
+      prs:
+        description: 'Space-separated PR numbers'
+        required: true
+
+concurrency:
+  group: upstream-pr-detail
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  detail:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Read gate output and bot comments (read only)
+        env:
+          GH_TOKEN: ${{ secrets.PR_TOKEN }}
+          PRS: ${{ inputs.prs }}
+        run: |
+          set -eu
+          : > /tmp/detail.txt
+          for n in $PRS; do
+            h=$(gh api "repos/shrincsnet/shrincs.review/pulls/$n" --jq .head.sha)
+            echo "===== PR $n head $h" >> /tmp/detail.txt
+            gh api "repos/shrincsnet/shrincs.review/commits/$h/check-runs?per_page=100" --jq '.check_runs[] | select(.name=="shrincs-gate") | "--- " + .name + " " + (.conclusion // .status) + "\n" + (.output.title // "") + "\n" + (.output.summary // "") + "\n" + (.output.text // "")' >> /tmp/detail.txt || true
+            gh api "repos/shrincsnet/shrincs.review/issues/$n/comments?per_page=100" --jq '.[-3:][] | "--- comment by " + .user.login + " at " + .created_at + "\n" + .body' >> /tmp/detail.txt || true
+          done
+      - name: Write to pr-index
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch -q origin pr-index:pr-index && git checkout -q pr-index
+          cp /tmp/detail.txt detail.txt
+          git add detail.txt
+          git commit -qm "pr-index: detail"
+          git push -q origin pr-index
