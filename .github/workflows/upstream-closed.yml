@@ -1,0 +1,48 @@
+name: upstream-closed
+on:
+  workflow_dispatch:
+    inputs:
+      prs:
+        description: 'PR numbers to detail'
+        required: false
+        default: ''
+permissions:
+  contents: write
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - name: List closed, unmerged PRs and detail a few (read only)
+        env:
+          GH_TOKEN: ${{ secrets.PR_TOKEN }}
+          PRS: ${{ inputs.prs }}
+        run: |
+          set -eu
+          : > /tmp/closed.txt
+          page=1
+          while :; do
+            gh api "search/issues?q=repo:shrincsnet/shrincs.review+is:pr+is:closed+is:unmerged+author:snoopers111&per_page=100&page=$page" --jq '.items[] | (.number|tostring) + " " + (.closed_at // "")' >> /tmp/closed.txt || true
+            n=$(gh api "search/issues?q=repo:shrincsnet/shrincs.review+is:pr+is:closed+is:unmerged+author:snoopers111&per_page=100&page=$page" --jq '.items | length')
+            [ "$n" -eq 100 ] || break
+            page=$((page+1)); [ $page -le 10 ] || break
+          done
+          echo "TOTAL closed-unmerged: $(wc -l < /tmp/closed.txt)" >> /tmp/closed.txt
+          gh api "search/issues?q=repo:shrincsnet/shrincs.review+is:pr+is:merged+author:snoopers111&per_page=1" --jq '"TOTAL merged: " + (.total_count|tostring)' >> /tmp/closed.txt
+          for n in $PRS; do
+            echo "===== PR $n" >> /tmp/closed.txt
+            gh api "repos/shrincsnet/shrincs.review/pulls/$n" --jq '"state=" + .state + " merged=" + (.merged|tostring) + " head=" + .head.sha + " labels=" + ([.labels[].name]|join(","))' >> /tmp/closed.txt || true
+            gh api "repos/shrincsnet/shrincs.review/commits/$(gh api repos/shrincsnet/shrincs.review/pulls/$n --jq .head.sha)/check-runs?per_page=100" --jq '.check_runs[] | select(.name=="shrincs-gate") | (.conclusion // .status) + "\n" + (.output.summary // "") + "\n" + (.output.text // "")' >> /tmp/closed.txt || true
+            gh api "repos/shrincsnet/shrincs.review/issues/$n/comments?per_page=100" --jq '.[-2:][] | "--- " + .user.login + "\n" + (.body[0:700])' >> /tmp/closed.txt || true
+          done
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch -q origin pr-index:pr-index && git checkout -q pr-index
+          cp /tmp/closed.txt closed.txt && git add closed.txt
+          git commit -qm "pr-index: closed report" && git push -q origin pr-index
