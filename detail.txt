@@ -1,14 +1,4 @@
-===== PR 182005 head bb6a9b1d4640ff2295547228e886a2c8ab31632a
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-===== PR 178946 head e465a550e165844d46c3db978a6df923f34619ac
+===== PR 182512 head dd2bbb56a604528c7371cc7c071319fe91211c69
 --- shrincs-gate failure
 shrincs-gate: failure (schema)
 ```
@@ -16,6 +6,28 @@ status: failure
 reasons: schema
 errors: 1
 flags: 0
-- follow-up.duplicate "graveyard/GRV-143699.md"
+- follow-up.duplicate "graveyard/GRV-147738.md"
+```
+
+===== PR 182506 head 5baf8b8588fbefda94ebd3c87ef1b599d71ea48e
+--- shrincs-gate failure
+shrincs-gate: failure (schema)
+```
+status: failure
+reasons: schema
+errors: 1
+flags: 0
+- follow-up.duplicate "graveyard/GRV-147735.md"
+```
+
+===== PR 178301 head 3fcd2f288245dde51a18b004c1910e1083317620
+--- shrincs-gate failure
+shrincs-gate: failure (schema)
+```
+status: failure
+reasons: schema
+errors: 1
+flags: 0
+- follow-up.duplicate "graveyard/GRV-143692.md"
 ```
 
