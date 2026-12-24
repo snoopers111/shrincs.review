@@ -1,51 +1,22 @@
-===== PR 182979 head 2245d3eafbe022381569c17e84fb0d33cd2c3bf0
-===== PR 182790 head 4d78dff7c63e55bc1d78433398c76df572aad7e2
---- shrincs-gate success
-shrincs-gate: success
+===== PR 182005 head 3e53e57d4d45e1162e3d071ff704a50a777a52d5
+--- shrincs-gate failure
+shrincs-gate: failure (schema)
 ```
-status: success
-reasons: ok
-errors: 0
+status: failure
+reasons: schema
+errors: 1
 flags: 0
+- gate.created-stale "graveyard/GRV-147183.md"
 ```
 
-===== PR 182516 head e700a2812ceba49ec4919d61016a4a27463def94
---- shrincs-gate success
-shrincs-gate: success
+===== PR 178946 head f0c45ac0f4055850f9912efdcf6f04da8ee82a31
+--- shrincs-gate failure
+shrincs-gate: failure (schema)
 ```
-status: success
-reasons: ok
-errors: 0
+status: failure
+reasons: schema
+errors: 1
 flags: 0
-```
-
-===== PR 178067 head b7d3ac6167a9c71352970adff9386b4906e4e300
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-===== PR 182291 head 02601c4bb78e82fd52f694ec6978059b181edd07
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-===== PR 181814 head a9405b9deff4cfa67fce6fb8b59ee9827ca46f76
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
+- follow-up.duplicate "graveyard/GRV-143699.md"
 ```
 
