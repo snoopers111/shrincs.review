@@ -1,0 +1,57 @@
+name: upstream-pr-status
+
+on:
+  workflow_dispatch: {}
+
+concurrency:
+  group: upstream-pr-status
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Read the state of every open upstream PR by this account (read only)
+        env:
+          GH_TOKEN: ${{ secrets.PR_TOKEN }}
+        run: |
+          set -eu
+          : > /tmp/status.txt
+          page=1
+          while :; do
+            gh api "search/issues?q=repo:shrincsnet/shrincs.review+is:pr+is:open+author:snoopers111&per_page=100&page=$page" --jq '.items[].number' > /tmp/nums.txt || break
+            [ -s /tmp/nums.txt ] || break
+            while read -r n; do
+              sha=$(gh api "repos/shrincsnet/shrincs.review/pulls/$n" --jq '.head.sha + " " + (.mergeable_state // "?")' 2>/dev/null || echo "? ?")
+              h=${sha%% *}; ms=${sha#* }
+              runs=$(gh api "repos/shrincsnet/shrincs.review/commits/$h/check-runs?per_page=100" --jq '[.check_runs[] | select(.conclusion != "success" and .conclusion != "skipped" and .conclusion != "neutral") | (.name + "=" + (.conclusion // .status) + ":" + ((.output.title // "") | gsub("\n";" ") | .[0:120]))] | join(" | ")' 2>/dev/null || echo "?")
+              stat=$(gh api "repos/shrincsnet/shrincs.review/commits/$h/status" --jq '[.statuses[] | select(.state != "success") | (.context + "=" + .state + ":" + ((.description // "") | .[0:160]))] | join(" | ")' 2>/dev/null || echo "?")
+              labels=$(gh api "repos/shrincsnet/shrincs.review/issues/$n" --jq '[.labels[].name] | join(",")' 2>/dev/null || echo "?")
+              echo "$n merge=$ms labels=$labels runs=[$runs] statuses=[$stat]" >> /tmp/status.txt
+              sleep 1
+            done < /tmp/nums.txt
+            page=$((page+1)); [ $page -le 10 ] || break
+          done
+          wc -l /tmp/status.txt >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Write the report to the pr-index branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          [ -s /tmp/status.txt ] || exit 0
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch -q origin pr-index:pr-index && git checkout -q pr-index
+          cp /tmp/status.txt status.txt
+          git add status.txt
+          git commit -qm "pr-index: status of $(wc -l < status.txt) open PRs"
+          git push -q origin pr-index
