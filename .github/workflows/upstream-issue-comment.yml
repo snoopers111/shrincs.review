@@ -1,0 +1,27 @@
+name: upstream-issue-comment
+on:
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: 'Issue number'
+        required: true
+      body_b64:
+        description: 'Comment body, base64'
+        required: true
+permissions:
+  contents: read
+jobs:
+  comment:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post the comment
+        env:
+          GH_TOKEN: ${{ secrets.PR_TOKEN }}
+          N: ${{ inputs.issue }}
+          B: ${{ inputs.body_b64 }}
+        run: |
+          set -eu
+          printf '%s' "$B" | base64 -d > /tmp/body.md
+          ID=$(gh api "repos/shrincsnet/shrincs.review/issues/$N/comments" -F body=@/tmp/body.md --jq .html_url)
+          echo "posted $ID" >> "$GITHUB_STEP_SUMMARY"
+          echo "posted $ID"
