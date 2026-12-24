@@ -42,7 +42,7 @@ jobs:
               echo "$BR $NUM" >> /tmp/new.txt
               echo "opened PR #$NUM for $BR" >> "$GITHUB_STEP_SUMMARY"
             else
-              echo "FAILED $BR: $(tr -d '\n' < /tmp/err.txt | cut -c1-300)" >> "$GITHUB_STEP_SUMMARY"
+              echo "FAILED $BR: $(tr -d '\n' < /tmp/err.txt | cut -c1-500)" | tee -a "$GITHUB_STEP_SUMMARY"
             fi
           done
 
