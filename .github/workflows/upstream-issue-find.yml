@@ -1,0 +1,34 @@
+name: upstream-issue-find
+on:
+  workflow_dispatch:
+    inputs:
+      q:
+        description: 'title text to search'
+        required: true
+permissions:
+  contents: write
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - name: Search issues (read only)
+        env:
+          GH_TOKEN: ${{ secrets.PR_TOKEN }}
+          Q: ${{ inputs.q }}
+        run: |
+          set -eu
+          gh api -X GET search/issues -f q="repo:shrincsnet/shrincs.review is:issue \"$Q\"" \
+            --jq '.items[] | (.number|tostring) + " " + .state + " " + .user.login + " " + .title' > /tmp/found.txt || true
+          cat /tmp/found.txt
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch -q origin pr-index:pr-index && git checkout -q pr-index
+          cp /tmp/found.txt found.txt && git add found.txt
+          git commit -qm "pr-index: issue search" && git push -q origin pr-index
