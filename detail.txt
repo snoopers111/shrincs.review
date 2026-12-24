@@ -1,15 +1,14 @@
-===== PR 182005 head 3e53e57d4d45e1162e3d071ff704a50a777a52d5
---- shrincs-gate failure
-shrincs-gate: failure (schema)
+===== PR 182005 head bb6a9b1d4640ff2295547228e886a2c8ab31632a
+--- shrincs-gate success
+shrincs-gate: success
 ```
-status: failure
-reasons: schema
-errors: 1
+status: success
+reasons: ok
+errors: 0
 flags: 0
-- gate.created-stale "graveyard/GRV-147183.md"
 ```
 
-===== PR 178946 head f0c45ac0f4055850f9912efdcf6f04da8ee82a31
+===== PR 178946 head e465a550e165844d46c3db978a6df923f34619ac
 --- shrincs-gate failure
 shrincs-gate: failure (schema)
 ```
