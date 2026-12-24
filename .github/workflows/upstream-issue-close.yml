@@ -1,0 +1,21 @@
+name: upstream-issue-close
+on:
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: 'Issue number'
+        required: true
+permissions:
+  contents: read
+jobs:
+  close:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Close the issue
+        env:
+          GH_TOKEN: ${{ secrets.PR_TOKEN }}
+          N: ${{ inputs.issue }}
+        run: |
+          set -eu
+          gh api -X PATCH "repos/shrincsnet/shrincs.review/issues/$N" -f state=closed -f state_reason=completed --jq '.number, .state' | tr '\n' ' ' >> "$GITHUB_STEP_SUMMARY"
+          echo closed
