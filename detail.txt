@@ -1,22 +1,20 @@
-===== PR 178301 head fcf1253207fea141e4df53a46d02ba1077f054d2
---- shrincs-gate failure
-shrincs-gate: failure (schema)
+===== PR 178301 head 08aa492a22a5f1b0352e71905b089993150057a8
+--- shrincs-gate success
+shrincs-gate: success
 ```
-status: failure
-reasons: schema
-errors: 1
+status: success
+reasons: ok
+errors: 0
 flags: 0
-- follow-up.duplicate "graveyard/GRV-143692.md"
 ```
 
-===== PR 186065 head fce3af1536b73c1692aee3d7008623d8ecc6e4a6
---- shrincs-gate failure
-shrincs-gate: failure (schema)
+===== PR 186065 head 0ac240d88fd8b1a62a983ae5f0c8570a36bc5e03
+--- shrincs-gate success
+shrincs-gate: success
 ```
-status: failure
-reasons: schema
-errors: 1
+status: success
+reasons: ok
+errors: 0
 flags: 0
-- follow-up.duplicate "graveyard/GRV-151455.md"
 ```
 
