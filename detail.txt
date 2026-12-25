@@ -1,11 +1,30 @@
-===== PR 198645 head 68b639313ac16ab3d8f4072568bb77b383bcdb0d
---- shrincs-gate failure
-shrincs-gate: failure (paths)
+===== PR 199255 head 090f3aa0da5f4c1dd20103566ec9192b417a0c23
+--- shrincs-gate success
+shrincs-gate: success
 ```
-status: failure
-reasons: paths
-errors: 1
+status: success
+reasons: ok
+errors: 0
 flags: 0
-- paths.not-allowed "findings/FND-254826/finding.md"
+```
+
+===== PR 199262 head a3c3b89b6abd0fe975604ea51092d19069d72d04
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+===== PR 199267 head dd34e3dbd82fa900009adf326c45716e4302a85e
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
 ```
 
