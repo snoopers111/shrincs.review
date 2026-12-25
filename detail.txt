@@ -1,20 +1,13 @@
-===== PR 195075 head 9a205b4c296ba45a0988b918c021a86eaf930dc8
---- shrincs-gate success
-shrincs-gate: success
+===== PR 196770 head 6d521e02dcdc3ddb17b8fa03f3bc60c7208d4684
+--- shrincs-gate failure
+shrincs-gate: failure (naming, paths)
 ```
-status: success
-reasons: ok
-errors: 0
+status: failure
+reasons: naming, paths
+errors: 3
 flags: 0
-```
-
-===== PR 195078 head a173ea46b86ee0fe575829f39e92559bad0a1753
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
+- pr.title "PR title"
+- pr.org-only-tick "PR body"
+- paths.not-allowed "findings/FND-251555/finding.md"
 ```
 
