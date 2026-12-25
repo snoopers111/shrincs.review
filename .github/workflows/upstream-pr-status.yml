@@ -50,8 +50,13 @@ jobs:
           [ -s /tmp/status.txt ] || exit 0
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git fetch -q origin pr-index:pr-index && git checkout -q pr-index
-          cp /tmp/status.txt status.txt
-          git add status.txt
-          git commit -qm "pr-index: status of $(wc -l < status.txt) open PRs"
-          git push -q origin pr-index
+          for i in 1 2 3 4 5; do
+            git fetch -q origin pr-index && git checkout -q -B pr-index FETCH_HEAD
+            cp /tmp/status.txt status.txt
+            git add status.txt
+            git commit -qm "pr-index: status of $(wc -l < status.txt) open PRs" || true
+            if git push -q origin pr-index; then echo "pushed on attempt $i" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+            sleep $((i * 10))
+          done
+          echo "could not push the status report after five attempts" >> "$GITHUB_STEP_SUMMARY"
+          exit 1
