@@ -1,13 +1,43 @@
-===== PR 198108 head 6d521e02dcdc3ddb17b8fa03f3bc60c7208d4684
+===== PR 198420 head 2c5e1e5f66d3f82bb8f1e7567d9707ef0d0fb8e2
 --- shrincs-gate failure
-shrincs-gate: failure (naming, paths)
+shrincs-gate: failure (naming, paths, no-lease)
 ```
 status: failure
-reasons: naming, paths
-errors: 3
+reasons: naming, paths, no-lease
+errors: 2
 flags: 0
 - pr.title "PR title"
-- pr.org-only-tick "PR body"
 - paths.not-allowed "findings/FND-251555/finding.md"
+```
+
+===== PR 198645 head 28490ab2e4bf2a4d43c4fba0d4a2004b2568a315
+--- shrincs-gate failure
+shrincs-gate: failure (paths)
+```
+status: failure
+reasons: paths
+errors: 1
+flags: 0
+- paths.not-allowed "findings/FND-254826/finding.md"
+```
+
+===== PR 198647 head 67ff2b121d00b5beb4e5e640926ca61182cf50ad
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+===== PR 198321 head 50f061626b2e08768c657bd408ff3eb1c17eb609
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
 ```
 
