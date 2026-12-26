@@ -1,0 +1,88 @@
+name: upstream-pr-audit
+
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: "open, closed or all"
+        required: false
+        default: "all"
+
+concurrency:
+  group: upstream-pr-audit
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Collect state, gate output and comments for this account's PRs (read only)
+        env:
+          GH_TOKEN: ${{ secrets.PR_TOKEN }}
+          SCOPE: ${{ inputs.scope }}
+        run: |
+          set -eu
+          : > /tmp/audit.txt
+          collect() {
+            q="$1"
+            page=1
+            while :; do
+              gh api "search/issues?q=repo:shrincsnet/shrincs.review+author:snoopers111+is:pr+$q&per_page=100&page=$page" --jq '.items[].number' > /tmp/nums.txt || break
+              [ -s /tmp/nums.txt ] || break
+              cat /tmp/nums.txt >> /tmp/all.txt
+              [ "$(wc -l < /tmp/nums.txt)" -lt 100 ] && break
+              page=$((page+1))
+            done
+          }
+          : > /tmp/all.txt
+          case "$SCOPE" in
+            open)   collect "is:open" ;;
+            closed) collect "is:closed+is:unmerged" ;;
+            *)      collect "is:open"; collect "is:closed+is:unmerged" ;;
+          esac
+          sort -u /tmp/all.txt > /tmp/nums2.txt
+          echo "# $(date -u +%FT%TZ) scope=$SCOPE count=$(wc -l < /tmp/nums2.txt)" >> /tmp/audit.txt
+          while read -r n; do
+            [ -n "$n" ] || continue
+            # mergeable is computed lazily: ask up to four times
+            m=null; st=""; sha=""; closed=""
+            for i in 1 2 3 4; do
+              j=$(gh api "repos/shrincsnet/shrincs.review/pulls/$n") || break
+              m=$(printf '%s' "$j" | jq -r '.mergeable // "null"')
+              st=$(printf '%s' "$j" | jq -r '.mergeable_state // ""')
+              sha=$(printf '%s' "$j" | jq -r '.head.sha')
+              closed=$(printf '%s' "$j" | jq -r '.state')
+              [ "$m" != "null" ] && break
+              sleep 4
+            done
+            echo "===== PR $n state=$closed mergeable=$m mergeable_state=$st head=$sha" >> /tmp/audit.txt
+            gh api "repos/shrincsnet/shrincs.review/commits/$sha/check-runs?per_page=100" \
+              --jq '.check_runs[] | "  check " + .name + " " + ((.conclusion // .status)|tostring) + " :: " + ((.output.title // "")|tostring) + " :: " + ((.output.summary // "")|gsub("\n";" ")|.[0:600])' >> /tmp/audit.txt 2>/dev/null || true
+            gh api "repos/shrincsnet/shrincs.review/issues/$n/comments?per_page=100" \
+              --jq '.[-2:][] | "  comment " + .user.login + " " + .created_at + " :: " + (.body|gsub("\n";" ")|.[0:800])' >> /tmp/audit.txt 2>/dev/null || true
+          done < /tmp/nums2.txt
+
+      - name: Write to pr-index
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin pr-index && git checkout -q -B pr-index FETCH_HEAD
+            cp /tmp/audit.txt audit.txt
+            git add audit.txt
+            git commit -qm "pr-index: audit" || true
+            if git push -q origin pr-index; then exit 0; fi
+            sleep $((i * 10))
+          done
+          echo "push to pr-index failed after five attempts" >&2
+          exit 1
