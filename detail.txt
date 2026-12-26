@@ -22,20 +22,3 @@ note: no-form: the pull request body is blank. Fill in the PR form of your task-
 - pr.org-only-tick "PR body"
 ```
 
-===== PR 210073 head c18b0ade00dc264f7ff469b8c43dd1bb9567adfb
---- comment by snoopers111 at 2026-12-26T20:01:28Z
-Withdrawn: this duplicates the accepted finding FND-000178, which already reports that ReplayBlocks/RollforwardBlock do not recreate the Tripwire marker after an interrupted coins flush. My duplicate check missed it; closing this PR so it does not compete with the original.
-===== PR 209315 head 298d2dbeb6a21b6f8df025d477c2ca05a3f0877a
-===== PR 208312 head 2c5c015cf3adf222e919929a1534725ba1e93076
---- comment by snoopers111 at 2026-12-26T17:33:38Z
-Withdrawing this finding: it duplicates the already accepted FND-029569 (CoinStatsIndex omits the synthetic Tripwire marker coin). My duplicate check ran during a platform outage and missed it. Sorry for the noise.
-===== PR 206769 head c8a5a07044c33929f39736fa2d0cb1f8b2c1fb05
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
