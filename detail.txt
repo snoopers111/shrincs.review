@@ -1,10 +1,4 @@
-===== PR 205022 head 005e38e293c403ec744e16d91518fd6e690dd93a
-===== PR 205015 head b988e1f3a890148096450dceb7c6d7272867114e
-===== PR 205013 head 30408a2f3bb2ae5ae96e4cfd95dbedd46c2329cd
-===== PR 204900 head a166584598162ebc58f3d1d05a8bfae8a0a8a7bc
-===== PR 204500 head 86f2f9fbafd5eaa69cc3d64b94de14f6c9d40ef6
-===== PR 202000 head f36a1aeb1f016b7a99a4d3ecaf775531acd2c290
-===== PR 201300 head 4c19ee159a37c4ed2d130709af65b36746885ce8
+===== PR 204524 head 95944aabae5ef69424d3132a93f7f81d4407349e
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -12,5 +6,38 @@ status: success
 reasons: ok
 errors: 0
 flags: 0
+```
+
+===== PR 204657 head 8a97b0d47f939427bc3671b63ee828b0487669db
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+===== PR 204427 head 7b84f858c28b62a994e330533ee2dc98f59b9cd3
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+===== PR 203487 head 6eb35c2aa6d05b512106b4273b592661bfb0a575
+--- shrincs-gate failure
+shrincs-gate: failure (schema)
+```
+status: failure
+reasons: schema
+errors: 3
+flags: 0
+- link.dangling "graveyard/GRV-170413.md"
+- link.dangling "graveyard/GRV-170413.md"
+- link.dangling "graveyard/GRV-170413.md"
 ```
 
