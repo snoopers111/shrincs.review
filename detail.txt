@@ -1,4 +1,6 @@
-===== PR 201282 head 8642c24870bea0de843de22a8f0e4bb2557cc1dd
+===== PR 204428 head 8b846debab8d273e455361f756d6e322db6749cf
+===== PR 204642 head 61769f731249d0e416859b1c6f71e90653144dfc
+===== PR 204445 head b6840a0566ba91d308034a0cc43368494bc302ad
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -6,39 +8,5 @@ status: success
 reasons: ok
 errors: 0
 flags: 0
-```
-
-===== PR 198645 head 68b639313ac16ab3d8f4072568bb77b383bcdb0d
---- shrincs-gate failure
-shrincs-gate: failure (paths)
-```
-status: failure
-reasons: paths
-errors: 1
-flags: 0
-- paths.not-allowed "findings/FND-254826/finding.md"
-```
-
-===== PR 198420 head 2c5e1e5f66d3f82bb8f1e7567d9707ef0d0fb8e2
---- shrincs-gate failure
-shrincs-gate: failure (naming, paths, no-lease)
-```
-status: failure
-reasons: naming, paths, no-lease
-errors: 2
-flags: 0
-- pr.title "PR title"
-- paths.not-allowed "findings/FND-251555/finding.md"
-```
-
-===== PR 198108 head 6d521e02dcdc3ddb17b8fa03f3bc60c7208d4684
---- shrincs-gate failure
-shrincs-gate: failure (paths, no-lease)
-```
-status: failure
-reasons: paths, no-lease
-errors: 1
-flags: 0
-- paths.not-allowed "findings/FND-251555/finding.md"
 ```
 
