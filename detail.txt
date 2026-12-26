@@ -1,6 +1,35 @@
-===== PR 204428 head 8b846debab8d273e455361f756d6e322db6749cf
-===== PR 204642 head 61769f731249d0e416859b1c6f71e90653144dfc
-===== PR 204445 head b6840a0566ba91d308034a0cc43368494bc302ad
+===== PR 207894 head f9fdc054f8d30265e554667476e3d5d0f470c8a7
+--- shrincs-gate failure
+shrincs-gate: failure (no-form, naming)
+```
+status: failure
+reasons: no-form, naming
+errors: 1
+flags: 0
+note: no-form: the pull request body is blank. Fill in the PR form of your task-kind template and edit the pull request; it stays open and is checked again on the edit.
+- pr.org-only-tick "PR body"
+```
+
+===== PR 206937 head da9c2b3bb169f2c6fd1b838c383cd499a2d014d3
+--- shrincs-gate failure
+shrincs-gate: failure (no-form, naming)
+```
+status: failure
+reasons: no-form, naming
+errors: 1
+flags: 0
+note: no-form: the pull request body is blank. Fill in the PR form of your task-kind template and edit the pull request; it stays open and is checked again on the edit.
+- pr.org-only-tick "PR body"
+```
+
+===== PR 210073 head c18b0ade00dc264f7ff469b8c43dd1bb9567adfb
+--- comment by snoopers111 at 2026-12-26T20:01:28Z
+Withdrawn: this duplicates the accepted finding FND-000178, which already reports that ReplayBlocks/RollforwardBlock do not recreate the Tripwire marker after an interrupted coins flush. My duplicate check missed it; closing this PR so it does not compete with the original.
+===== PR 209315 head 298d2dbeb6a21b6f8df025d477c2ca05a3f0877a
+===== PR 208312 head 2c5c015cf3adf222e919929a1534725ba1e93076
+--- comment by snoopers111 at 2026-12-26T17:33:38Z
+Withdrawing this finding: it duplicates the already accepted FND-029569 (CoinStatsIndex omits the synthetic Tripwire marker coin). My duplicate check ran during a platform outage and missed it. Sorry for the noise.
+===== PR 206769 head c8a5a07044c33929f39736fa2d0cb1f8b2c1fb05
 --- shrincs-gate success
 shrincs-gate: success
 ```
