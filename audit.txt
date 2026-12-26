@@ -1,4 +1,4 @@
-# 2026-12-26T13:04:12Z scope=open count=92
+# 2026-12-26T14:10:47Z scope=open count=110
 ===== PR 201275 state=open mergeable=true mergeable_state=blocked head=4a9ff462d0d01efc637414edd499d96489b0b37b
   check check skipped ::  :: 
   check check-unit skipped ::  :: 
@@ -23,19 +23,6 @@
   check push-scope skipped ::  :: 
   check queue-build skipped ::  :: 
   check record-pr success ::  :: 
-===== PR 201280 state=open mergeable=true mergeable_state=clean head=486055cec0a68f8b9e7220e56ec425f1a9021a26
-  check shrincs-gate success :: shrincs-gate: success :: ``` status: success reasons: ok errors: 0 flags: 0 ```
-  check check skipped ::  :: 
-  check infra skipped ::  :: 
-  check check-e2e skipped ::  :: 
-  check check-rust skipped ::  :: 
-  check check-unit skipped ::  :: 
-  check queue-test skipped ::  :: 
-  check ci-merge-group skipped ::  :: 
-  check queue-build skipped ::  :: 
-  check queue-rust skipped ::  :: 
-  check push-scope skipped ::  :: 
-  check record-pr success ::  :: 
 ===== PR 201722 state=open mergeable=true mergeable_state=blocked head=f719875f95b7d694bb0fe741c9beeaa6a10dfe53
   check check skipped ::  :: 
   check check-e2e skipped ::  :: 
@@ -48,7 +35,8 @@
   check push-scope skipped ::  :: 
   check queue-build skipped ::  :: 
   check record-pr success ::  :: 
-===== PR 201914 state=open mergeable=true mergeable_state=blocked head=b6f0d248a65f3373d36098b30afd48c35c68f363
+===== PR 201914 state=open mergeable=true mergeable_state=clean head=b6f0d248a65f3373d36098b30afd48c35c68f363
+  check shrincs-gate success :: shrincs-gate: success :: ``` status: success reasons: ok errors: 0 flags: 0 ```
   check check skipped ::  :: 
   check infra skipped ::  :: 
   check check-rust skipped ::  :: 
@@ -169,18 +157,6 @@
   check queue-rust skipped ::  :: 
   check queue-test skipped ::  :: 
   check record-pr success ::  :: 
-===== PR 204641 state=open mergeable=true mergeable_state=blocked head=580d910331532f68d214f344518865e74d19fe5c
-  check check skipped ::  :: 
-  check check-rust skipped ::  :: 
-  check check-e2e skipped ::  :: 
-  check check-unit skipped ::  :: 
-  check infra skipped ::  :: 
-  check ci-merge-group skipped ::  :: 
-  check queue-test skipped ::  :: 
-  check push-scope skipped ::  :: 
-  check queue-rust skipped ::  :: 
-  check queue-build skipped ::  :: 
-  check record-pr success ::  :: 
 ===== PR 204642 state=open mergeable=true mergeable_state=blocked head=61769f731249d0e416859b1c6f71e90653144dfc
   check check skipped ::  :: 
   check check-e2e skipped ::  :: 
@@ -289,7 +265,7 @@
   check queue-test skipped ::  :: 
   check queue-rust skipped ::  :: 
   check record-pr success ::  :: 
-===== PR 204653 state=open mergeable=true mergeable_state=blocked head=591930b6fb90ce3ffb54fe4bc68af6ff6a1f0dab
+===== PR 204653 state=open mergeable=null mergeable_state=unknown head=591930b6fb90ce3ffb54fe4bc68af6ff6a1f0dab
   check shrincs-gate failure :: shrincs-gate: failure (author-unverified, lease-unverified) :: ``` status: failure reasons: author-unverified, lease-unverified errors: 0 flags: 0 note: author-unverified: a lookup the gate needs (the Task API or GitHub) failed, so your account could not be checked. This is a hold, not a rejection: the pull request stays open and is checked again automatically once the lookup succeeds, usually within 30 minutes. You do not need to push again or open a second pull request. note: lease-unverified: a lookup the gate needs (the Task API or GitHub) failed, so the lease could not be checked. This is a hold, not a rejection: the pull request stays open and is ch
   check check skipped ::  :: 
   check infra skipped ::  :: 
@@ -302,7 +278,7 @@
   check ci-merge-group skipped ::  :: 
   check queue-build skipped ::  :: 
   check record-pr success ::  :: 
-===== PR 205401 state=open mergeable=true mergeable_state=blocked head=b633869db189ee459d998a10476ffb3b446c4686
+===== PR 205401 state=open mergeable=null mergeable_state=unknown head=b633869db189ee459d998a10476ffb3b446c4686
   check check-rust skipped ::  :: 
   check check skipped ::  :: 
   check check-unit skipped ::  :: 
@@ -374,7 +350,7 @@
   check queue-rust skipped ::  :: 
   check queue-test skipped ::  :: 
   check record-pr success ::  :: 
-===== PR 205411 state=open mergeable=null mergeable_state=unknown head=8c546563850cb748576fefe805e8aec6e92b1d3e
+===== PR 205411 state=open mergeable=true mergeable_state=blocked head=8c546563850cb748576fefe805e8aec6e92b1d3e
   check check skipped ::  :: 
   check check-unit skipped ::  :: 
   check infra skipped ::  :: 
@@ -614,19 +590,6 @@
   check queue-build skipped ::  :: 
   check queue-rust skipped ::  :: 
   check record-pr success ::  :: 
-===== PR 205915 state=open mergeable=true mergeable_state=clean head=30d086a6fd8d193869a76eb7607c6b34f56f6042
-  check shrincs-gate success :: shrincs-gate: success :: ``` status: success reasons: ok errors: 0 flags: 0 ```
-  check check skipped ::  :: 
-  check infra skipped ::  :: 
-  check check-rust skipped ::  :: 
-  check check-e2e skipped ::  :: 
-  check check-unit skipped ::  :: 
-  check queue-test skipped ::  :: 
-  check queue-build skipped ::  :: 
-  check ci-merge-group skipped ::  :: 
-  check queue-rust skipped ::  :: 
-  check push-scope skipped ::  :: 
-  check record-pr success ::  :: 
 ===== PR 205969 state=open mergeable=true mergeable_state=blocked head=fd2609fda0dcf27ee0d76658a20ba93d875b6fd4
   check check skipped ::  :: 
   check check-e2e skipped ::  :: 
@@ -687,7 +650,8 @@
   check queue-rust skipped ::  :: 
   check queue-test skipped ::  :: 
   check record-pr success ::  :: 
-===== PR 206056 state=open mergeable=true mergeable_state=blocked head=1f8ad8970e8c902332394d60dfab7bea531b18d0
+===== PR 206056 state=open mergeable=true mergeable_state=clean head=1f8ad8970e8c902332394d60dfab7bea531b18d0
+  check shrincs-gate success :: shrincs-gate: success :: ``` status: success reasons: ok errors: 0 flags: 0 ```
   check check-rust skipped ::  :: 
   check check skipped ::  :: 
   check check-e2e skipped ::  :: 
@@ -915,7 +879,8 @@
   check queue-rust skipped ::  :: 
   check queue-build skipped ::  :: 
   check record-pr success ::  :: 
-===== PR 206270 state=open mergeable=true mergeable_state=blocked head=7f968d67e66ccca1c58e69209420702f47fbb6eb
+===== PR 206270 state=open mergeable=true mergeable_state=clean head=7f968d67e66ccca1c58e69209420702f47fbb6eb
+  check shrincs-gate success :: shrincs-gate: success :: ``` status: success reasons: ok errors: 0 flags: 0 ```
   check infra skipped ::  :: 
   check check skipped ::  :: 
   check check-rust skipped ::  :: 
@@ -975,18 +940,6 @@
   check queue-rust skipped ::  :: 
   check queue-build skipped ::  :: 
   check record-pr success ::  :: 
-===== PR 206480 state=open mergeable=true mergeable_state=blocked head=207dbd7411f3027cdb84a9433fc2b1ab777e4e4f
-  check check skipped ::  :: 
-  check check-e2e skipped ::  :: 
-  check check-unit skipped ::  :: 
-  check infra skipped ::  :: 
-  check check-rust skipped ::  :: 
-  check queue-build skipped ::  :: 
-  check queue-test skipped ::  :: 
-  check ci-merge-group skipped ::  :: 
-  check queue-rust skipped ::  :: 
-  check push-scope skipped ::  :: 
-  check record-pr success ::  :: 
 ===== PR 206525 state=open mergeable=true mergeable_state=blocked head=b0490e053bcca2d80051291687b2156c974937a8
   check check-rust skipped ::  :: 
   check check skipped ::  :: 
@@ -1036,6 +989,7 @@
   check queue-build skipped ::  :: 
   check record-pr success ::  :: 
   comment mroxso 2026-12-26T12:54:39Z :: **record-pr FAILURE on head 4f0c4fc** — 1 error on `graveyard/GRV-174066.md` (the file this PR adds):  `[follow-up.duplicate] follow_ups[1] (LEAD-auto-GRV-174066-2) duplicates LEAD-auto-GRV-093169-1; link to it in your notes instead`  The second follow-up in the front matter repeats an existing lead. Fix: remove `follow_ups[1]` (keep the first if it is distinct) and reference the existing lead `LEAD-auto-GRV-093169-1` in the record body instead — the usual place is the "Prior work" or "Method and scope" section, with one sentence on how your check relates to it. Then push; the record-pr job re-runs automatically. 
+  comment snoopers111 2026-12-26T13:51:57Z :: Thanks @mroxso for flagging the duplicate follow-up — removed it, record-pr is green now, and a follow-up duplicate check now runs before every push.
 ===== PR 206529 state=open mergeable=true mergeable_state=blocked head=64d79c6763cea5f70493b475a8e0e97cc52973e6
   check check skipped ::  :: 
   check infra skipped ::  :: 
@@ -1105,6 +1059,270 @@
   check queue-build skipped ::  :: 
   check ci-merge-group skipped ::  :: 
   check push-scope skipped ::  :: 
+  check queue-rust skipped ::  :: 
+  check queue-test skipped ::  :: 
+  check record-pr success ::  :: 
+===== PR 206769 state=open mergeable=true mergeable_state=blocked head=c8a5a07044c33929f39736fa2d0cb1f8b2c1fb05
+  check check skipped ::  :: 
+  check check-rust skipped ::  :: 
+  check check-e2e skipped ::  :: 
+  check infra skipped ::  :: 
+  check check-unit skipped ::  :: 
+  check ci-merge-group skipped ::  :: 
+  check queue-rust skipped ::  :: 
+  check queue-build skipped ::  :: 
+  check queue-test skipped ::  :: 
+  check push-scope skipped ::  :: 
+  check record-pr success ::  :: 
+===== PR 206770 state=open mergeable=true mergeable_state=blocked head=94514fa8445f9f7676a4a679590963efc1e6051d
+  check check skipped ::  :: 
+  check check-e2e skipped ::  :: 
+  check check-rust skipped ::  :: 
+  check infra skipped ::  :: 
+  check check-unit skipped ::  :: 
+  check ci-merge-group skipped ::  :: 
+  check queue-build skipped ::  :: 
+  check queue-rust skipped ::  :: 
+  check push-scope skipped ::  :: 
+  check queue-test skipped ::  :: 
+  check record-pr success ::  :: 
+===== PR 206771 state=open mergeable=true mergeable_state=blocked head=eb251cba47ccb2f390e85a5548680be6ddc87a0b
+  check check-unit skipped ::  :: 
+  check infra skipped ::  :: 
+  check check skipped ::  :: 
+  check check-e2e skipped ::  :: 
+  check check-rust skipped ::  :: 
+  check ci-merge-group skipped ::  :: 
+  check queue-test skipped ::  :: 
+  check queue-rust skipped ::  :: 
+  check push-scope skipped ::  :: 
+  check queue-build skipped ::  :: 
+  check record-pr success ::  :: 
+===== PR 206772 state=open mergeable=true mergeable_state=blocked head=6e6c1c898e5c57e5dc2f81253c2e31a54a08bbb0
+  check check skipped ::  :: 
+  check check-e2e skipped ::  :: 
+  check check-rust skipped ::  :: 
+  check infra skipped ::  :: 
+  check check-unit skipped ::  :: 
+  check ci-merge-group skipped ::  :: 
+  check push-scope skipped ::  :: 
+  check queue-rust skipped ::  :: 
+  check queue-test skipped ::  :: 
+  check queue-build skipped ::  :: 
+  check record-pr success ::  :: 
+===== PR 206773 state=open mergeable=true mergeable_state=blocked head=b4aa16ce99d606dea00c1d33e135b715fba4018e
+  check check-e2e skipped ::  :: 
+  check check skipped ::  :: 
+  check infra skipped ::  :: 
+  check check-rust skipped ::  :: 
+  check check-unit skipped ::  :: 
+  check queue-test skipped ::  :: 
+  check ci-merge-group skipped ::  :: 
+  check push-scope skipped ::  :: 
+  check queue-build skipped ::  :: 
+  check queue-rust skipped ::  :: 
+  check record-pr success ::  :: 
+===== PR 206844 state=open mergeable=true mergeable_state=blocked head=805d57c307e4f59d3070e7d2a365667d53bb153d
+  check check skipped ::  :: 
+  check check-e2e skipped ::  :: 
+  check infra skipped ::  :: 
+  check check-rust skipped ::  :: 
+  check check-unit skipped ::  :: 
+  check ci-merge-group skipped ::  :: 
+  check queue-test skipped ::  :: 
+  check queue-rust skipped ::  :: 
+  check push-scope skipped ::  :: 
+  check queue-build skipped ::  :: 
+  check record-pr success ::  :: 
+===== PR 206846 state=open mergeable=true mergeable_state=blocked head=2fab4bb9bb6893b302b4206b767ee336964643c1
+  check check-unit skipped ::  :: 
+  check check skipped ::  :: 
+  check infra skipped ::  :: 
+  check check-rust skipped ::  :: 
+  check check-e2e skipped ::  :: 
+  check queue-rust skipped ::  :: 
+  check ci-merge-group skipped ::  :: 
+  check queue-test skipped ::  :: 
+  check push-scope skipped ::  :: 
+  check queue-build skipped ::  :: 
+  check record-pr success ::  :: 
+===== PR 206847 state=open mergeable=true mergeable_state=blocked head=2b14b9397f787fe549011e0cc055c75de11dcb4e
+  check check skipped ::  :: 
+  check check-unit skipped ::  :: 
+  check infra skipped ::  :: 
+  check check-rust skipped ::  :: 
+  check check-e2e skipped ::  :: 
+  check ci-merge-group skipped ::  :: 
+  check queue-build skipped ::  :: 
+  check queue-rust skipped ::  :: 
+  check push-scope skipped ::  :: 
+  check queue-test skipped ::  :: 
+  check record-pr success ::  :: 
+===== PR 206848 state=open mergeable=true mergeable_state=blocked head=24ee8f875d4faa2a0e370b89d1726f40460232b4
+  check infra skipped ::  :: 
+  check check skipped ::  :: 
+  check check-rust skipped ::  :: 
+  check check-unit skipped ::  :: 
+  check check-e2e skipped ::  :: 
+  check ci-merge-group skipped ::  :: 
+  check push-scope skipped ::  :: 
+  check queue-build skipped ::  :: 
+  check queue-rust skipped ::  :: 
+  check queue-test skipped ::  :: 
+  check record-pr success ::  :: 
+===== PR 206850 state=open mergeable=true mergeable_state=blocked head=6ab0dce7d63991e3677e18ab3ade5691f22b9f34
+  check check skipped ::  :: 
+  check check-unit skipped ::  :: 
+  check check-rust skipped ::  :: 
+  check infra skipped ::  :: 
+  check check-e2e skipped ::  :: 
+  check ci-merge-group skipped ::  :: 
+  check queue-rust skipped ::  :: 
+  check queue-build skipped ::  :: 
+  check queue-test skipped ::  :: 
+  check push-scope skipped ::  :: 
+  check record-pr success ::  :: 
+===== PR 206857 state=open mergeable=true mergeable_state=blocked head=bfd366ca343018dfbee0c1b2f8a2d76e5fe541d5
+  check check-rust skipped ::  :: 
+  check check skipped ::  :: 
+  check check-e2e skipped ::  :: 
+  check infra skipped ::  :: 
+  check check-unit skipped ::  :: 
+  check ci-merge-group skipped ::  :: 
+  check queue-test skipped ::  :: 
+  check queue-rust skipped ::  :: 
+  check queue-build skipped ::  :: 
+  check push-scope skipped ::  :: 
+  check record-pr success ::  :: 
+===== PR 206937 state=open mergeable=true mergeable_state=blocked head=da9c2b3bb169f2c6fd1b838c383cd499a2d014d3
+  check check skipped ::  :: 
+  check infra skipped ::  :: 
+  check check-unit skipped ::  :: 
+  check check-e2e skipped ::  :: 
+  check check-rust skipped ::  :: 
+  check queue-rust skipped ::  :: 
+  check push-scope skipped ::  :: 
+  check ci-merge-group skipped ::  :: 
+  check queue-build skipped ::  :: 
+  check queue-test skipped ::  :: 
+  check record-pr success ::  :: 
+===== PR 207068 state=open mergeable=true mergeable_state=blocked head=1408f241a952ae93eea6bd2ce4f89068c91b4b86
+  check check skipped ::  :: 
+  check check-unit skipped ::  :: 
+  check check-e2e skipped ::  :: 
+  check infra skipped ::  :: 
+  check check-rust skipped ::  :: 
+  check ci-merge-group skipped ::  :: 
+  check queue-build skipped ::  :: 
+  check push-scope skipped ::  :: 
+  check queue-rust skipped ::  :: 
+  check queue-test skipped ::  :: 
+  check record-pr success ::  :: 
+===== PR 207069 state=open mergeable=true mergeable_state=blocked head=1e5123667f79fc53b088baa88bdd44a1446271c2
+  check check-unit skipped ::  :: 
+  check check skipped ::  :: 
+  check check-e2e skipped ::  :: 
+  check infra skipped ::  :: 
+  check check-rust skipped ::  :: 
+  check queue-build skipped ::  :: 
+  check ci-merge-group skipped ::  :: 
+  check queue-rust skipped ::  :: 
+  check queue-test skipped ::  :: 
+  check push-scope skipped ::  :: 
+  check record-pr success ::  :: 
+===== PR 207070 state=open mergeable=true mergeable_state=blocked head=d5730ef095d1fd2ea461411d1535682c34594dc4
+  check check skipped ::  :: 
+  check infra skipped ::  :: 
+  check check-unit skipped ::  :: 
+  check check-rust skipped ::  :: 
+  check check-e2e skipped ::  :: 
+  check ci-merge-group skipped ::  :: 
+  check push-scope skipped ::  :: 
+  check queue-build skipped ::  :: 
+  check queue-rust skipped ::  :: 
+  check queue-test skipped ::  :: 
+  check record-pr success ::  :: 
+===== PR 207071 state=open mergeable=true mergeable_state=blocked head=fe910b015a64f06f7a2875ad322c638d7d651877
+  check check skipped ::  :: 
+  check infra skipped ::  :: 
+  check check-unit skipped ::  :: 
+  check check-e2e skipped ::  :: 
+  check check-rust skipped ::  :: 
+  check ci-merge-group skipped ::  :: 
+  check queue-build skipped ::  :: 
+  check queue-rust skipped ::  :: 
+  check push-scope skipped ::  :: 
+  check queue-test skipped ::  :: 
+  check record-pr success ::  :: 
+===== PR 207073 state=open mergeable=true mergeable_state=blocked head=3bf303d481fa71386310b58260a843d6d073a9f1
+  check check skipped ::  :: 
+  check check-e2e skipped ::  :: 
+  check check-rust skipped ::  :: 
+  check infra skipped ::  :: 
+  check check-unit skipped ::  :: 
+  check ci-merge-group skipped ::  :: 
+  check queue-rust skipped ::  :: 
+  check push-scope skipped ::  :: 
+  check queue-build skipped ::  :: 
+  check queue-test skipped ::  :: 
+  check record-pr success ::  :: 
+===== PR 207076 state=open mergeable=true mergeable_state=blocked head=351974e48f2ae4b82db3b2cc30e82250116adebf
+  check check skipped ::  :: 
+  check check-e2e skipped ::  :: 
+  check check-rust skipped ::  :: 
+  check infra skipped ::  :: 
+  check check-unit skipped ::  :: 
+  check ci-merge-group skipped ::  :: 
+  check queue-test skipped ::  :: 
+  check queue-rust skipped ::  :: 
+  check queue-build skipped ::  :: 
+  check push-scope skipped ::  :: 
+  check record-pr success ::  :: 
+===== PR 207077 state=open mergeable=true mergeable_state=blocked head=043f392e942aa12b12d75d0453f2001059bf4ede
+  check check skipped ::  :: 
+  check check-rust skipped ::  :: 
+  check check-e2e skipped ::  :: 
+  check infra skipped ::  :: 
+  check check-unit skipped ::  :: 
+  check ci-merge-group skipped ::  :: 
+  check queue-build skipped ::  :: 
+  check queue-rust skipped ::  :: 
+  check push-scope skipped ::  :: 
+  check queue-test skipped ::  :: 
+  check record-pr success ::  :: 
+===== PR 207079 state=open mergeable=true mergeable_state=blocked head=8349deb6b489d857d9e4c34abf9b71f5ab8c7a66
+  check check-unit skipped ::  :: 
+  check check skipped ::  :: 
+  check infra skipped ::  :: 
+  check check-rust skipped ::  :: 
+  check check-e2e skipped ::  :: 
+  check ci-merge-group skipped ::  :: 
+  check push-scope skipped ::  :: 
+  check queue-build skipped ::  :: 
+  check queue-test skipped ::  :: 
+  check queue-rust skipped ::  :: 
+  check record-pr success ::  :: 
+===== PR 207081 state=open mergeable=true mergeable_state=blocked head=f5f346416ca5d455c2dfdbd489103ad8ad24f6cc
+  check check skipped ::  :: 
+  check check-e2e skipped ::  :: 
+  check infra skipped ::  :: 
+  check check-unit skipped ::  :: 
+  check check-rust skipped ::  :: 
+  check ci-merge-group skipped ::  :: 
+  check push-scope skipped ::  :: 
+  check queue-build skipped ::  :: 
+  check queue-rust skipped ::  :: 
+  check queue-test skipped ::  :: 
+  check record-pr success ::  :: 
+===== PR 207083 state=open mergeable=true mergeable_state=blocked head=eb0a93b6d366e3be97c8f85df783449f8bb57c5b
+  check check skipped ::  :: 
+  check check-unit skipped ::  :: 
+  check check-e2e skipped ::  :: 
+  check check-rust skipped ::  :: 
+  check infra skipped ::  :: 
+  check ci-merge-group skipped ::  :: 
+  check push-scope skipped ::  :: 
+  check queue-build skipped ::  :: 
   check queue-rust skipped ::  :: 
   check queue-test skipped ::  :: 
   check record-pr success ::  :: 
