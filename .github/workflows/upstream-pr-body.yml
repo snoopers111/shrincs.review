@@ -1,0 +1,30 @@
+name: upstream-pr-body
+# Replaces the body of one of our own pull requests in shrincsnet/shrincs.review
+# (to fill in a PR form that was left blank). Only the body is changed.
+on:
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: 'Pull request number'
+        required: true
+      body_b64:
+        description: 'New PR body, base64'
+        required: true
+permissions:
+  contents: read
+jobs:
+  body:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Patch the body
+        env:
+          GH_TOKEN: ${{ secrets.PR_TOKEN }}
+          NUM: ${{ inputs.pr }}
+          BODY_B64: ${{ inputs.body_b64 }}
+        run: |
+          set -eu
+          printf '%s' "$BODY_B64" | base64 -d > /tmp/body.md
+          AUTHOR=$(gh api "repos/shrincsnet/shrincs.review/pulls/$NUM" --jq .user.login)
+          [ "$AUTHOR" = "snoopers111" ] || { echo "not our PR: $AUTHOR" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
+          gh api -X PATCH "repos/shrincsnet/shrincs.review/pulls/$NUM" -F body=@/tmp/body.md --jq .number
+          echo "body set on #$NUM" >> "$GITHUB_STEP_SUMMARY"
