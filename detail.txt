@@ -1,4 +1,4 @@
-===== PR 204524 head 95944aabae5ef69424d3132a93f7f81d4407349e
+===== PR 201282 head 8642c24870bea0de843de22a8f0e4bb2557cc1dd
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -8,36 +8,37 @@ errors: 0
 flags: 0
 ```
 
-===== PR 204657 head 8a97b0d47f939427bc3671b63ee828b0487669db
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-===== PR 204427 head 7b84f858c28b62a994e330533ee2dc98f59b9cd3
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-===== PR 203487 head 6eb35c2aa6d05b512106b4273b592661bfb0a575
+===== PR 198645 head 68b639313ac16ab3d8f4072568bb77b383bcdb0d
 --- shrincs-gate failure
-shrincs-gate: failure (schema)
+shrincs-gate: failure (paths)
 ```
 status: failure
-reasons: schema
-errors: 3
+reasons: paths
+errors: 1
 flags: 0
-- link.dangling "graveyard/GRV-170413.md"
-- link.dangling "graveyard/GRV-170413.md"
-- link.dangling "graveyard/GRV-170413.md"
+- paths.not-allowed "findings/FND-254826/finding.md"
+```
+
+===== PR 198420 head 2c5e1e5f66d3f82bb8f1e7567d9707ef0d0fb8e2
+--- shrincs-gate failure
+shrincs-gate: failure (naming, paths, no-lease)
+```
+status: failure
+reasons: naming, paths, no-lease
+errors: 2
+flags: 0
+- pr.title "PR title"
+- paths.not-allowed "findings/FND-251555/finding.md"
+```
+
+===== PR 198108 head 6d521e02dcdc3ddb17b8fa03f3bc60c7208d4684
+--- shrincs-gate failure
+shrincs-gate: failure (paths, no-lease)
+```
+status: failure
+reasons: paths, no-lease
+errors: 1
+flags: 0
+- paths.not-allowed "findings/FND-251555/finding.md"
 ```
 
