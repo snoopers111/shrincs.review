@@ -1,3 +1,30 @@
+210986 2026-12-27T03:23:40Z
+210543 2026-12-27T03:45:08Z
+210073 2026-12-26T20:02:10Z
+209315 2026-12-26T18:31:49Z
+208312 2026-12-26T17:34:20Z
+206849 2026-12-26T13:35:02Z
+206769 2026-12-26T18:01:59Z
+205969 2026-12-27T06:52:45Z
+201282 2026-12-26T08:13:53Z
+201051 2026-12-26T00:56:56Z
+200664 2026-12-26T00:57:01Z
+200661 2026-12-26T00:57:00Z
+198645 2026-12-26T08:19:20Z
+198420 2026-12-25T18:04:57Z
+198322 2026-12-25T19:59:45Z
+198108 2026-12-25T17:32:02Z
+196770 2026-12-25T17:19:13Z
+196601 2026-12-25T17:19:11Z
+193573 2026-12-25T22:38:12Z
+193459 2026-12-25T09:00:34Z
+193458 2026-12-25T09:00:31Z
+193457 2026-12-25T09:00:29Z
+193456 2026-12-25T09:00:24Z
+193455 2026-12-25T09:00:21Z
+193454 2026-12-25T09:00:18Z
+193453 2026-12-25T09:00:13Z
+193452 2026-12-25T09:00:10Z
 172505 2026-12-24T15:17:03Z
 172504 2026-12-24T15:17:01Z
 172502 2026-12-24T15:16:58Z
@@ -10,42 +37,5 @@
 117775 2026-12-20T16:30:23Z
 117687 2026-12-20T16:30:21Z
 101978 2026-12-19T20:26:24Z
-TOTAL closed-unmerged: 12
-TOTAL merged: 665
-===== PR 172505
-state=closed merged=false head=ae56c7c29dc4cc99b10a42453e22829a9bdf25c8 labels=hygiene:conflict
-failure
-```
-status: failure
-reasons: schema, id-not-reserved
-errors: 2
-flags: 0
-note: id-not-reserved: GRV-136593 is not reserved to lease LSE-247528 or to the author of this pull request, so another pull request may use the same ID. Reserve one with POST /api/v1/ids/reserve {"prefix":"GRV"}, use the ID it returns for the record's file name and id, and push again.
-- tree.merge-conflict "merge"
-- gate.id-not-reserved "graveyard/GRV-136593.md"
-```
-
-===== PR 172504
-state=closed merged=false head=c39a3c0bfd260bc2cb0fa5d604c82f50e5c493ed labels=
-failure
-```
-status: failure
-reasons: schema
-errors: 3
-flags: 0
-- gate.immutable-metadata "graveyard/GRV-136592.md"
-- gate.immutable-metadata "graveyard/GRV-136592.md"
-- gate.foreign-payout-fields "graveyard/GRV-136592.md"
-```
-
-===== PR 178301
-state=open merged=false head=fcf1253207fea141e4df53a46d02ba1077f054d2 labels=
-failure
-```
-status: failure
-reasons: schema
-errors: 1
-flags: 0
-- follow-up.duplicate "graveyard/GRV-143692.md"
-```
-
+TOTAL closed-unmerged: 39
+TOTAL merged: 1389
