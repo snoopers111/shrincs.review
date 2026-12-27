@@ -9,11 +9,11 @@ on:
         required: true
       body_b64:
         description: 'New PR body, base64'
+        required: true
       title_b64:
         description: 'Optional new PR title, base64'
         required: false
         default: ''
-        required: true
 permissions:
   contents: read
 jobs:
