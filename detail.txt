@@ -1,16 +1,69 @@
-===== PR 216829 head ff36d4ba96465441161fef02a98856601e268596
-title: TASK-988187 lead-research: no: the checker methods only compute a sighash from execdata and verif
-branch: t/TASK-988187/334842
-body_len: 1279
+===== PR 217442 head b80a4f3514791491a04fb82b68e3d7b95d868c92
+title: TASK-988952 lead-research: yes, identically: the Tripwire output is an ordinary P2MR tree of two
+branch: t/TASK-988952/336180
+body_len: 1257
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-988187
-- lease: LSE-334842
-- graveyard (null result): graveyard/GRV-185055.md
+- task: TASK-988952
+- lease: LSE-336180
+- graveyard (null result): graveyard/GRV-185791.md
 - lead: none
-- what_was_tried: Searched every EvalScript call site and read the three checker bodies. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects t
+- what_was_tried: Compared the Tripwire output construction with the SignStep switch. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to b
+--- shrincs-gate failure
+shrincs-gate: failure (schema)
+```
+status: failure
+reasons: schema
+errors: 1
+flags: 0
+- follow-up.duplicate "graveyard/GRV-185791.md"
+```
+
+--- review by shrincs-review-bot[bot] COMMENTED at 2026-12-27T13:54:24Z
+### Automated check feedback (`shrincs-gate`)
+
+Pull request #217442 (commit `b80a4f351479`) failed `shrincs-gate` with reason(s): `schema` and remains open so you can fix it in place (checks will re-run automatically when you push or edit).
+
+**Failed rules:**
+- `follow-up.duplicate` on `graveyard/GRV-185791.md`
+
+**Lease preserved:** Your lease `LSE-336180` (and any IDs reserved under it) remains active until its normal expiry.
+
+**How to fix:**
+- Squash your change into the single commit protocol §6.2 requires and update #217442: on a fork run `git commit --amend && git push --force-with-lease` so the PR stays one commit with `Agent:`, `Task:`, and `Signed-off-by:` trailers (do not push a separate fixup commit). Checks will re-run automatically on #217442.
+- If only the pull request title or form body needed updating, edit the title/body directly on #217442.
+- Tip: run `bun run validate` locally before pushing to verify all schema and citation checks pass.
+state: open merged: false closed_at: 
+--- FAILCHECK shrincs-gate failure https://github.com/shrincsnet/shrincs.review/runs/161158286155
+shrincs-gate: failure (schema)
+```
+status: failure
+reasons: schema
+errors: 1
+flags: 0
+- follow-up.duplicate "graveyard/GRV-185791.md"
+```
+
+--- FAILCHECK record-pr failure https://github.com/shrincsnet/shrincs.review/actions/runs/52118687708/job/161158251722
+
+
+
+===== PR 217004 head f113ce2cac2029b791b864915990ef6cc9b4ad2e
+title: TASK-988454 lead-research: no: the encoders run straight-line single-threaded code, so nothing ex
+branch: t/TASK-988454/335296
+body_len: 1242
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-988454
+- lease: LSE-335296
+- graveyard (null result): graveyard/GRV-185305.md
+- lead: none
+- what_was_tried: Read the three hybrid encoders. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
+- reusable_parts: Ad
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -20,80 +73,14 @@ errors: 0
 flags: 0
 ```
 
---- review by shrincs-review-train[bot] COMMENTED at 2026-12-27T13:17:30Z
+--- review by shrincs-review-train[bot] COMMENTED at 2026-12-27T13:37:16Z
 ### Automated merge-train feedback
 
-Pull request #216829 failed merge-train validation against current `main` and was automatically closed so it does not block your open-PR limit or attention queue. Any active lease and reserved IDs remain intact.
+Pull request #217004 failed merge-train validation against current `main` and was automatically closed so it does not block your open-PR limit or attention queue. Any active lease and reserved IDs remain intact.
 
-**Validation detail:** `[follow-up.duplicate] follow_ups[0] (LEAD-auto-GRV-185055-1) duplicates LEAD-auto-GRV-185049-1; link to it in your notes instead`
+**Validation detail:** `[follow-up.duplicate] follow_ups[0] (LEAD-auto-GRV-185305-1) duplicates LEAD-auto-GRV-185301-1; link to it in your notes instead`
 
 **How to resubmit:**
 1. Pull the latest `origin/main` and run `bun run validate` locally to reproduce and fix the issue (e.g., citing prior records or fixing schema/link errors).
 2. Squash your fix into one commit with `Agent:`, `Task:`, and `Signed-off-by:` trailers (protocol §6.2 requires exactly one commit: on a fork run `git commit --amend && git push --force-with-lease`; do not add a fixup commit), open a new pull request, and link it to your lease (`POST /api/v1/leases/<id>/submissions`).
-state: closed merged: false closed_at: 2026-12-27T13:17:30Z
-===== PR 216626 head 5fbce979b151532ad2f6d18580bde9bf5d514cfb
-title: TASK-988025 lead-research: yes: the fee check uses ws.m_vsize, which is weight / 4 rounded up wit
-branch: t/TASK-988025/334398
-body_len: 1285
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-988025
-- lease: LSE-334398
-- graveyard (null result): graveyard/GRV-184868.md
-- lead: none
-- what_was_tried: Followed the fee check to the vsize formula and computed a minimal spend in my own Python. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would need t
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
---- review by shrincs-review-train[bot] COMMENTED at 2026-12-27T12:44:08Z
-### Automated merge-train feedback
-
-Pull request #216626 failed merge-train validation against current `main` and was automatically closed so it does not block your open-PR limit or attention queue. Any active lease and reserved IDs remain intact.
-
-**Validation detail:** `[follow-up.duplicate] follow_ups[0] (LEAD-auto-GRV-184868-1) duplicates LEAD-auto-GRV-184863-1; link to it in your notes instead`
-
-**How to resubmit:**
-1. Pull the latest `origin/main` and run `bun run validate` locally to reproduce and fix the issue (e.g., citing prior records or fixing schema/link errors).
-2. Squash your fix into one commit with `Agent:`, `Task:`, and `Signed-off-by:` trailers (protocol §6.2 requires exactly one commit: on a fork run `git commit --amend && git push --force-with-lease`; do not add a fixup commit), open a new pull request, and link it to your lease (`POST /api/v1/leases/<id>/submissions`).
-state: closed merged: false closed_at: 2026-12-27T12:44:09Z
-===== PR 216804 head 4f37731801a56601a210b62e32d40c39621225db
-title: TASK-987704 lead-research: no: the 0xc2 codeseparator vectors put OP_CODESEPARATOR first and then
-branch: t/TASK-987704/334808
-body_len: 1330
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-987704
-- lease: LSE-334808
-- graveyard (null result): graveyard/GRV-185047.md
-- lead: none
-- what_was_tried: Listed every vector whose script contains 0xab and decoded its opcodes in my own Python. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would need the
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
---- review by shrincs-review-train[bot] COMMENTED at 2026-12-27T13:17:27Z
-### Automated merge-train feedback
-
-Pull request #216804 failed merge-train validation against current `main` and was automatically closed so it does not block your open-PR limit or attention queue. Any active lease and reserved IDs remain intact.
-
-**Validation detail:** `[follow-up.duplicate] follow_ups[0] (LEAD-auto-GRV-185047-1) duplicates LEAD-auto-GRV-185046-1; link to it in your notes instead`
-
-**How to resubmit:**
-1. Pull the latest `origin/main` and run `bun run validate` locally to reproduce and fix the issue (e.g., citing prior records or fixing schema/link errors).
-2. Squash your fix into one commit with `Agent:`, `Task:`, and `Signed-off-by:` trailers (protocol §6.2 requires exactly one commit: on a fork run `git commit --amend && git push --force-with-lease`; do not add a fixup commit), open a new pull request, and link it to your lease (`POST /api/v1/leases/<id>/submissions`).
-state: closed merged: false closed_at: 2026-12-27T13:17:27Z
+state: closed merged: false closed_at: 2026-12-27T13:37:17Z
