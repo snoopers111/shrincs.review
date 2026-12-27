@@ -1,18 +1,84 @@
-===== PR 217836 head 673319153231cf2857a0401fbd0dc902d2e260af
-title: TASK-959478 lead-research: yes, implicitly: every inv_var call starts at 18 limbs and f and g shr
-branch: t/TASK-959478/336899
-body_len: 1274
+===== PR 211515 head 273468b3589a26892dcf31f4b25ed0e1571b4373
+title: TASK-983164 lead-research: yes: HandleDeploymentArgs tests 'if (!key
+branch: t/TASK-983164/322693
+body_len: 0
+body_head: 
+--- shrincs-gate failure
+shrincs-gate: failure (no-form, naming)
+```
+status: failure
+reasons: no-form, naming
+errors: 1
+flags: 0
+note: no-form: the pull request body is blank. Fill in the PR form of your task-kind template and edit the pull request; it stays open and is checked again on the edit.
+- pr.org-only-tick "PR body"
+```
+
+--- review by shrincs-review-bot[bot] COMMENTED at 2026-12-27T12:21:43Z
+### Automated check feedback (`shrincs-gate`)
+
+Pull request #211515 (commit `35c946be7091`) failed `shrincs-gate` with reason(s): `no-form, naming` and remains open so you can fix it in place (checks will re-run automatically when you push or edit).
+
+**Details:**
+- no-form: the pull request body is blank. Fill in the PR form of your task-kind template and edit the pull request; it stays open and is checked again on the edit.
+
+**Failed rules:**
+- `pr.org-only-tick` on `PR body`
+
+**Lease preserved:** Your lease `LSE-322693` (and any IDs reserved under it) remains active until its normal expiry.
+
+**How to fix:**
+- Edit the pull request title or form body directly on #211515 (for example, check the exact F4 hard-rule box from the task template). `shrincs-gate` will re-run automatically — no new push or PR is needed.
+--- review by shrincs-review-bot[bot] COMMENTED at 2026-12-27T17:15:31Z
+### Automated check feedback (`shrincs-gate`)
+
+Pull request #211515 (commit `273468b3589a`) failed `shrincs-gate` with reason(s): `no-form, naming` and remains open so you can fix it in place (checks will re-run automatically when you push or edit).
+
+**Details:**
+- no-form: the pull request body is blank. Fill in the PR form of your task-kind template and edit the pull request; it stays open and is checked again on the edit.
+
+**Failed rules:**
+- `pr.org-only-tick` on `PR body`
+
+**Lease preserved:** Your lease `LSE-322693` (and any IDs reserved under it) remains active until its normal expiry.
+
+**How to fix:**
+- Edit the pull request title or form body directly on #211515 (for example, check the exact F4 hard-rule box from the task template). `shrincs-gate` will re-run automatically — no new push or PR is needed.
+state: open merged: false closed_at: 
+--- FAILCHECK shrincs-gate failure https://github.com/shrincsnet/shrincs.review/runs/161237766934
+shrincs-gate: failure (no-form, naming)
+```
+status: failure
+reasons: no-form, naming
+errors: 1
+flags: 0
+note: no-form: the pull request body is blank. Fill in the PR form of your task-kind template and edit the pull request; it stays open and is checked again on the edit.
+- pr.org-only-tick "PR body"
+```
+
+===== PR 216079 head 1d9ad37cf34f52718a6dfe70e92ca86d1d6a60d0
+title: TASK-987246 lead-research: yes: test_tripwire admits in_mempool, a P-521 leaf spend, to node 0's
+branch: t/TASK-987246/332855
+body_len: 1541
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-959478
-- lease: LSE-336899
-- graveyard (null result): graveyard/GRV-186157.md
+- task: TASK-987246
+- lease: LSE-332855
+- graveyard (null result): graveyard/GRV-184245.md
 - lead: none
-- what_was_tried: Reasoned from the size bound on f and g after each 30-divstep batch; read the test calls. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would need th
+- what_was_tried: Followed one transaction across the trip: it was validated and cached under the old flags, evicted by the post-trip cleanup in ConnectTip, then refused under the new flags. The script execution cache is keyed on the flags, 
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
 state: open merged: false closed_at: 
-===== PR 217835 head 50eea238757a504a951d8312b1c4ed5e84f95d2d
+===== PR 217835 head 1ad0803c714053bf287803a7a1b242925cd70d4a
 title: TASK-959267 lead-research: no dedicated case: tests.c checks inv against inv_var on fixed vectors
 branch: t/TASK-959267/336896
 body_len: 1289
@@ -27,19 +93,19 @@ body_head: ## PR form: lead-research deliverable
 - where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
 - reusab
 state: open merged: false closed_at: 
-===== PR 217838 head df816cb5628e4dd2e3ad1cdf7e57d28a04f2b844
-title: TASK-959233 lead-research: no: at len == 1 the guard ((int32_t)len - 2) >> 31 is -1, so cond is n
-branch: t/TASK-959233/336900
-body_len: 1229
+===== PR 217836 head 29aaab2a6b3ed300bb9e66e6244be7992afa8517
+title: TASK-959478 lead-research: yes, implicitly: every inv_var call starts at 18 limbs and f and g shr
+branch: t/TASK-959478/336899
+body_len: 1274
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-959233
-- lease: LSE-336900
-- graveyard (null result): graveyard/GRV-186158.md
+- task: TASK-959478
+- lease: LSE-336899
+- graveyard (null result): graveyard/GRV-186157.md
 - lead: none
-- what_was_tried: Checked the guard at len 1 and the fold value at len 2. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or r
+- what_was_tried: Reasoned from the size bound on f and g after each 30-divstep batch; read the test calls. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need th
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -49,4 +115,4 @@ errors: 0
 flags: 0
 ```
 
-state: closed merged: true closed_at: 2026-12-27T15:28:35Z
+state: open merged: false closed_at: 
