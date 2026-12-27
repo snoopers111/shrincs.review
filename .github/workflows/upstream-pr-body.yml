@@ -9,6 +9,10 @@ on:
         required: true
       body_b64:
         description: 'New PR body, base64'
+      title_b64:
+        description: 'Optional new PR title, base64'
+        required: false
+        default: ''
         required: true
 permissions:
   contents: read
@@ -21,10 +25,11 @@ jobs:
           GH_TOKEN: ${{ secrets.PR_TOKEN }}
           NUM: ${{ inputs.pr }}
           BODY_B64: ${{ inputs.body_b64 }}
+          TITLE_B64: ${{ inputs.title_b64 }}
         run: |
           set -eu
           printf '%s' "$BODY_B64" | base64 -d > /tmp/body.md
           AUTHOR=$(gh api "repos/shrincsnet/shrincs.review/pulls/$NUM" --jq .user.login)
           [ "$AUTHOR" = "snoopers111" ] || { echo "not our PR: $AUTHOR" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
-          gh api -X PATCH "repos/shrincsnet/shrincs.review/pulls/$NUM" -F body=@/tmp/body.md --jq .number
+          if [ -n "$TITLE_B64" ]; then printf '%s' "$TITLE_B64" | base64 -d > /tmp/title.txt; gh api -X PATCH "repos/shrincsnet/shrincs.review/pulls/$NUM" -F title=@/tmp/title.txt -F body=@/tmp/body.md --jq .number; else gh api -X PATCH "repos/shrincsnet/shrincs.review/pulls/$NUM" -F body=@/tmp/body.md --jq .number; fi
           echo "body set on #$NUM" >> "$GITHUB_STEP_SUMMARY"
