@@ -1,3 +1,24 @@
+===== PR 211212 head d7cd773b9d88e3101a232da143e1a1d60e4dfe57
+title: TASK-982880 lead-research: yes: Satisfier is implemented for &S with every method forwarding to (
+branch: t/TASK-982880/321983
+body_len: 1853
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-982880
+- lease: LSE-321983
+- graveyard (null result): graveyard/GRV-179127.md
+- lead: none
+- what_was_tried: Followed the generic types. Passing a reference makes S itself a reference type, which satisfies the trait through the blanket implementation; inside, the Mr arm borrows that reference, and each lookup is forwarded to the o
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
 ===== PR 206937 head da9c2b3bb169f2c6fd1b838c383cd499a2d014d3
 title: REV-038096 review of FND-268864: valid
 branch: r/REV-038096
