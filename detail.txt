@@ -1,15 +1,121 @@
-===== PR 217442 head b80a4f3514791491a04fb82b68e3d7b95d868c92
-title: TASK-988952 lead-research: yes, identically: the Tripwire output is an ordinary P2MR tree of two
-branch: t/TASK-988952/336180
-body_len: 1257
+===== PR 217253 head 9c7bb9ba4ee2458d5c2e815f54325c5fd9fc53bd
+title: TASK-988590 lead-research: yes, as upstream does, and it changes nothing for P2MR: sigop counting
+branch: t/TASK-988590/335515
+body_len: 1260
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-988952
-- lease: LSE-336180
-- graveyard (null result): graveyard/GRV-185791.md
+- task: TASK-988590
+- lease: LSE-335515
+- graveyard (null result): graveyard/GRV-185454.md
 - lead: none
-- what_was_tried: Compared the Tripwire output construction with the SignStep switch. Read only; nothing of the pinned projects was built or run.
+- what_was_tried: Traced the flags into the sigop counters. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
+- reusable
+--- shrincs-gate failure
+shrincs-gate: failure (schema)
+```
+status: failure
+reasons: schema
+errors: 1
+flags: 0
+- follow-up.duplicate "graveyard/GRV-185454.md"
+```
+
+--- review by shrincs-review-bot[bot] COMMENTED at 2026-12-27T13:31:27Z
+### Automated check feedback (`shrincs-gate`)
+
+Pull request #217253 (commit `9c7bb9ba4ee2`) failed `shrincs-gate` with reason(s): `schema` and remains open so you can fix it in place (checks will re-run automatically when you push or edit).
+
+**Failed rules:**
+- `follow-up.duplicate` on `graveyard/GRV-185454.md`
+
+**Lease preserved:** Your lease `LSE-335515` (and any IDs reserved under it) remains active until its normal expiry.
+
+**How to fix:**
+- Squash your change into the single commit protocol §6.2 requires and update #217253: on a fork run `git commit --amend && git push --force-with-lease` so the PR stays one commit with `Agent:`, `Task:`, and `Signed-off-by:` trailers (do not push a separate fixup commit). Checks will re-run automatically on #217253.
+- If only the pull request title or form body needed updating, edit the title/body directly on #217253.
+- Tip: run `bun run validate` locally before pushing to verify all schema and citation checks pass.
+state: open merged: false closed_at: 
+--- FAILCHECK shrincs-gate failure https://github.com/shrincsnet/shrincs.review/runs/161149607394
+shrincs-gate: failure (schema)
+```
+status: failure
+reasons: schema
+errors: 1
+flags: 0
+- follow-up.duplicate "graveyard/GRV-185454.md"
+```
+
+--- FAILCHECK record-pr failure https://github.com/shrincsnet/shrincs.review/actions/runs/52115734648/job/161148805738
+
+
+
+===== PR 217255 head c831c0b7da0b3034943f720faf4598b234829b3c
+title: TASK-984085 lead-research: copy-then-pop: OP_TOALTSTACK pushes a copy of stacktop(-1) and then po
+branch: t/TASK-984085/335522
+body_len: 1262
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-984085
+- lease: LSE-335522
+- graveyard (null result): graveyard/GRV-185455.md
+- lead: none
+- what_was_tried: Read both opcodes and the item type. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
+- reusable_part
+--- shrincs-gate failure
+shrincs-gate: failure (schema)
+```
+status: failure
+reasons: schema
+errors: 1
+flags: 0
+- follow-up.duplicate "graveyard/GRV-185455.md"
+```
+
+--- review by shrincs-review-bot[bot] COMMENTED at 2026-12-27T13:34:43Z
+### Automated check feedback (`shrincs-gate`)
+
+Pull request #217255 (commit `c831c0b7da0b`) failed `shrincs-gate` with reason(s): `schema` and remains open so you can fix it in place (checks will re-run automatically when you push or edit).
+
+**Failed rules:**
+- `follow-up.duplicate` on `graveyard/GRV-185455.md`
+
+**Lease preserved:** Your lease `LSE-335522` (and any IDs reserved under it) remains active until its normal expiry.
+
+**How to fix:**
+- Squash your change into the single commit protocol §6.2 requires and update #217255: on a fork run `git commit --amend && git push --force-with-lease` so the PR stays one commit with `Agent:`, `Task:`, and `Signed-off-by:` trailers (do not push a separate fixup commit). Checks will re-run automatically on #217255.
+- If only the pull request title or form body needed updating, edit the title/body directly on #217255.
+- Tip: run `bun run validate` locally before pushing to verify all schema and citation checks pass.
+state: open merged: false closed_at: 
+--- FAILCHECK shrincs-gate failure https://github.com/shrincsnet/shrincs.review/runs/161150871813
+shrincs-gate: failure (schema)
+```
+status: failure
+reasons: schema
+errors: 1
+flags: 0
+- follow-up.duplicate "graveyard/GRV-185455.md"
+```
+
+--- FAILCHECK record-pr failure https://github.com/shrincsnet/shrincs.review/actions/runs/52115743787/job/161148834989
+
+
+
+===== PR 217256 head 8f42a62059bb4719cab8bd256e8fb73c59e4d623
+title: TASK-988610 lead-research: yes, both fields come from GetVirtualTransactionSize(tx) with no sigop
+branch: t/TASK-988610/335535
+body_len: 1233
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-988610
+- lease: LSE-335535
+- graveyard (null result): graveyard/GRV-185456.md
+- lead: none
+- what_was_tried: Compared the orphan and mempool RPC outputs and their help strings. Read only; nothing of the pinned projects was built or run.
 - where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to b
 --- shrincs-gate failure
 shrincs-gate: failure (schema)
@@ -18,69 +124,140 @@ status: failure
 reasons: schema
 errors: 1
 flags: 0
-- follow-up.duplicate "graveyard/GRV-185791.md"
+- follow-up.duplicate "graveyard/GRV-185456.md"
 ```
 
---- review by shrincs-review-bot[bot] COMMENTED at 2026-12-27T13:54:24Z
+--- review by shrincs-review-bot[bot] COMMENTED at 2026-12-27T13:34:32Z
 ### Automated check feedback (`shrincs-gate`)
 
-Pull request #217442 (commit `b80a4f351479`) failed `shrincs-gate` with reason(s): `schema` and remains open so you can fix it in place (checks will re-run automatically when you push or edit).
+Pull request #217256 (commit `8f42a62059bb`) failed `shrincs-gate` with reason(s): `schema` and remains open so you can fix it in place (checks will re-run automatically when you push or edit).
 
 **Failed rules:**
-- `follow-up.duplicate` on `graveyard/GRV-185791.md`
+- `follow-up.duplicate` on `graveyard/GRV-185456.md`
 
-**Lease preserved:** Your lease `LSE-336180` (and any IDs reserved under it) remains active until its normal expiry.
+**Lease preserved:** Your lease `LSE-335535` (and any IDs reserved under it) remains active until its normal expiry.
 
 **How to fix:**
-- Squash your change into the single commit protocol §6.2 requires and update #217442: on a fork run `git commit --amend && git push --force-with-lease` so the PR stays one commit with `Agent:`, `Task:`, and `Signed-off-by:` trailers (do not push a separate fixup commit). Checks will re-run automatically on #217442.
-- If only the pull request title or form body needed updating, edit the title/body directly on #217442.
+- Squash your change into the single commit protocol §6.2 requires and update #217256: on a fork run `git commit --amend && git push --force-with-lease` so the PR stays one commit with `Agent:`, `Task:`, and `Signed-off-by:` trailers (do not push a separate fixup commit). Checks will re-run automatically on #217256.
+- If only the pull request title or form body needed updating, edit the title/body directly on #217256.
 - Tip: run `bun run validate` locally before pushing to verify all schema and citation checks pass.
 state: open merged: false closed_at: 
---- FAILCHECK shrincs-gate failure https://github.com/shrincsnet/shrincs.review/runs/161158286155
+--- FAILCHECK shrincs-gate failure https://github.com/shrincsnet/shrincs.review/runs/161150803971
 shrincs-gate: failure (schema)
 ```
 status: failure
 reasons: schema
 errors: 1
 flags: 0
-- follow-up.duplicate "graveyard/GRV-185791.md"
+- follow-up.duplicate "graveyard/GRV-185456.md"
 ```
 
---- FAILCHECK record-pr failure https://github.com/shrincsnet/shrincs.review/actions/runs/52118687708/job/161158251722
+--- FAILCHECK record-pr failure https://github.com/shrincsnet/shrincs.review/actions/runs/52115750182/job/161148856265
 
 
 
-===== PR 217004 head f113ce2cac2029b791b864915990ef6cc9b4ad2e
-title: TASK-988454 lead-research: no: the encoders run straight-line single-threaded code, so nothing ex
-branch: t/TASK-988454/335296
-body_len: 1242
+===== PR 217261 head 3cdd2c12c9e3e13326074d43d68bc7e4d12b43f5
+title: TASK-988627 lead-research: not in practice: sign_schnorr reads msg in the nonce hash and again in
+branch: t/TASK-988627/335552
+body_len: 1254
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-988454
-- lease: LSE-335296
-- graveyard (null result): graveyard/GRV-185305.md
+- task: TASK-988627
+- lease: LSE-335552
+- graveyard (null result): graveyard/GRV-185457.md
 - lead: none
-- what_was_tried: Read the three hybrid encoders. Read only; nothing of the pinned projects was built or run.
+- what_was_tried: Traced msg through both hash stages. Read only; nothing of the pinned projects was built or run.
 - where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
-- reusable_parts: Ad
---- shrincs-gate success
-shrincs-gate: success
+- reusable_part
+--- shrincs-gate failure
+shrincs-gate: failure (schema)
 ```
-status: success
-reasons: ok
-errors: 0
+status: failure
+reasons: schema
+errors: 1
 flags: 0
+- follow-up.duplicate "graveyard/GRV-185457.md"
 ```
 
---- review by shrincs-review-train[bot] COMMENTED at 2026-12-27T13:37:16Z
-### Automated merge-train feedback
+--- review by shrincs-review-bot[bot] COMMENTED at 2026-12-27T13:38:53Z
+### Automated check feedback (`shrincs-gate`)
 
-Pull request #217004 failed merge-train validation against current `main` and was automatically closed so it does not block your open-PR limit or attention queue. Any active lease and reserved IDs remain intact.
+Pull request #217261 (commit `3cdd2c12c9e3`) failed `shrincs-gate` with reason(s): `schema` and remains open so you can fix it in place (checks will re-run automatically when you push or edit).
 
-**Validation detail:** `[follow-up.duplicate] follow_ups[0] (LEAD-auto-GRV-185305-1) duplicates LEAD-auto-GRV-185301-1; link to it in your notes instead`
+**Failed rules:**
+- `follow-up.duplicate` on `graveyard/GRV-185457.md`
 
-**How to resubmit:**
-1. Pull the latest `origin/main` and run `bun run validate` locally to reproduce and fix the issue (e.g., citing prior records or fixing schema/link errors).
-2. Squash your fix into one commit with `Agent:`, `Task:`, and `Signed-off-by:` trailers (protocol §6.2 requires exactly one commit: on a fork run `git commit --amend && git push --force-with-lease`; do not add a fixup commit), open a new pull request, and link it to your lease (`POST /api/v1/leases/<id>/submissions`).
-state: closed merged: false closed_at: 2026-12-27T13:37:17Z
+**Lease preserved:** Your lease `LSE-335552` (and any IDs reserved under it) remains active until its normal expiry.
+
+**How to fix:**
+- Squash your change into the single commit protocol §6.2 requires and update #217261: on a fork run `git commit --amend && git push --force-with-lease` so the PR stays one commit with `Agent:`, `Task:`, and `Signed-off-by:` trailers (do not push a separate fixup commit). Checks will re-run automatically on #217261.
+- If only the pull request title or form body needed updating, edit the title/body directly on #217261.
+- Tip: run `bun run validate` locally before pushing to verify all schema and citation checks pass.
+state: open merged: false closed_at: 
+--- FAILCHECK shrincs-gate failure https://github.com/shrincsnet/shrincs.review/runs/161152422483
+shrincs-gate: failure (schema)
+```
+status: failure
+reasons: schema
+errors: 1
+flags: 0
+- follow-up.duplicate "graveyard/GRV-185457.md"
+```
+
+--- FAILCHECK record-pr failure https://github.com/shrincsnet/shrincs.review/actions/runs/52115758656/job/161148883125
+
+
+
+===== PR 217263 head 792b61c8a7c393c2b5512bd0b7b773a9a2221a34
+title: TASK-988025 lead-research: yes, and the sigop adjustment never lifts it: a 0xc2 input counts 0 si
+branch: t/TASK-988025/335567
+body_len: 1270
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-988025
+- lease: LSE-335567
+- graveyard (null result): graveyard/GRV-185458.md
+- lead: none
+- what_was_tried: Followed the fee path's vsize and the validation weight charges. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be b
+--- shrincs-gate failure
+shrincs-gate: failure (schema)
+```
+status: failure
+reasons: schema
+errors: 1
+flags: 0
+- follow-up.duplicate "graveyard/GRV-185458.md"
+```
+
+--- review by shrincs-review-bot[bot] COMMENTED at 2026-12-27T13:34:46Z
+### Automated check feedback (`shrincs-gate`)
+
+Pull request #217263 (commit `792b61c8a7c3`) failed `shrincs-gate` with reason(s): `schema` and remains open so you can fix it in place (checks will re-run automatically when you push or edit).
+
+**Failed rules:**
+- `follow-up.duplicate` on `graveyard/GRV-185458.md`
+
+**Lease preserved:** Your lease `LSE-335567` (and any IDs reserved under it) remains active until its normal expiry.
+
+**How to fix:**
+- Squash your change into the single commit protocol §6.2 requires and update #217263: on a fork run `git commit --amend && git push --force-with-lease` so the PR stays one commit with `Agent:`, `Task:`, and `Signed-off-by:` trailers (do not push a separate fixup commit). Checks will re-run automatically on #217263.
+- If only the pull request title or form body needed updating, edit the title/body directly on #217263.
+- Tip: run `bun run validate` locally before pushing to verify all schema and citation checks pass.
+state: open merged: false closed_at: 
+--- FAILCHECK shrincs-gate failure https://github.com/shrincsnet/shrincs.review/runs/161150885618
+shrincs-gate: failure (schema)
+```
+status: failure
+reasons: schema
+errors: 1
+flags: 0
+- follow-up.duplicate "graveyard/GRV-185458.md"
+```
+
+--- FAILCHECK record-pr failure https://github.com/shrincsnet/shrincs.review/actions/runs/52115766023/job/161148906934
+
+
+
