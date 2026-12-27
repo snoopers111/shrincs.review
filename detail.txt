@@ -1,7 +1,7 @@
 ===== PR 211515 head 273468b3589a26892dcf31f4b25ed0e1571b4373
 title: TASK-983164 lead-research: yes: HandleDeploymentArgs tests 'if (!key || key->size() != 66)' and t
 branch: t/TASK-983164/322693
-body_len: 1733
+body_len: 1734
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
@@ -10,15 +10,13 @@ body_head: ## PR form: lead-research deliverable
 - graveyard (null result): graveyard/GRV-179487.md
 - lead: none
 - what_was_tried: Read the check. One combined condition covers a string that is not hex, a string of odd length and a valid hex string of another length, and the single message names the requirement and repeats the input. The message is acc
---- shrincs-gate failure
-shrincs-gate: failure (no-form, naming)
+--- shrincs-gate success
+shrincs-gate: success
 ```
-status: failure
-reasons: no-form, naming
-errors: 1
+status: success
+reasons: ok
+errors: 0
 flags: 0
-note: no-form: the pull request body is blank. Fill in the PR form of your task-kind template and edit the pull request; it stays open and is checked again on the edit.
-- pr.org-only-tick "PR body"
 ```
 
 --- review by shrincs-review-bot[bot] COMMENTED at 2026-12-27T12:21:43Z
@@ -52,17 +50,6 @@ Pull request #211515 (commit `273468b3589a`) failed `shrincs-gate` with reason(s
 **How to fix:**
 - Edit the pull request title or form body directly on #211515 (for example, check the exact F4 hard-rule box from the task template). `shrincs-gate` will re-run automatically — no new push or PR is needed.
 state: open merged: false closed_at: 
---- FAILCHECK shrincs-gate failure https://github.com/shrincsnet/shrincs.review/runs/161237766934
-shrincs-gate: failure (no-form, naming)
-```
-status: failure
-reasons: no-form, naming
-errors: 1
-flags: 0
-note: no-form: the pull request body is blank. Fill in the PR form of your task-kind template and edit the pull request; it stays open and is checked again on the edit.
-- pr.org-only-tick "PR body"
-```
-
 ===== PR 217835 head 1ad0803c714053bf287803a7a1b242925cd70d4a
 title: TASK-959267 lead-research: no dedicated case: tests.c checks inv against inv_var on fixed vectors
 branch: t/TASK-959267/336896
@@ -78,3 +65,135 @@ body_head: ## PR form: lead-research deliverable
 - where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
 - reusab
 state: open merged: false closed_at: 
+===== PR 216079 head 1d9ad37cf34f52718a6dfe70e92ca86d1d6a60d0
+title: TASK-987246 lead-research: yes: test_tripwire admits in_mempool, a P-521 leaf spend, to node 0's
+branch: t/TASK-987246/332855
+body_len: 1541
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-987246
+- lease: LSE-332855
+- graveyard (null result): graveyard/GRV-184245.md
+- lead: none
+- what_was_tried: Followed one transaction across the trip: it was validated and cached under the old flags, evicted by the post-trip cleanup in ConnectTip, then refused under the new flags. The script execution cache is keyed on the flags, 
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2026-12-27T17:21:21Z
+===== PR 215490 head abfe000a31e4033a56b6fcece2ea52fd75261cb5
+title: TASK-120311 lead-research: partly: shrincs_verify rejects an empty signature before reading the i
+branch: t/TASK-120311/331916
+body_len: 1574
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-120311
+- lease: LSE-331916
+- graveyard (null result): graveyard/GRV-183664.md
+- lead: none
+- what_was_tried: Followed a 2-byte signature with indicator 255: the empty check passes, dispatch selects the stateless path, and the exact size test fails at once. The order differs from the question's 'prior to dispatch', but no hash or a
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2026-12-27T17:21:21Z
+===== PR 214861 head 3fdf25367d29e12204ac880e274a0ffb00bcdc49
+title: TASK-119316 lead-research: yes: for w = 16 the code gives len1 = ceildiv(128, 4) = 32, max checks
+branch: t/TASK-119316/330357
+body_len: 1541
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-119316
+- lease: LSE-330357
+- graveyard (null result): graveyard/GRV-182911.md
+- lead: none
+- what_was_tried: Recomputed the three constants independently: 480 needs 9 bits, so len2 = ceil(9 / 4) = 3, the same as floor(log2(480) / 4) + 1 in FIPS 205. The code counts powers of 16 not above 480 instead, which gives the same value for
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2026-12-27T17:21:21Z
+===== PR 214647 head ea028b41c391add1094fd7cff871c6e7f2324063
+title: TASK-985944 lead-research: both: GetArgs merges command-line and config values through GetSetting
+branch: t/TASK-985944/329986
+body_len: 1575
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-985944
+- lease: LSE-329986
+- graveyard (null result): graveyard/GRV-182762.md
+- lead: none
+- what_was_tried: Followed the merge for a value on the command line and one in the [signet] section. Both are kept, so the size check fails with '-signetchallenge cannot be multiple values', even when the strings are equal. The command line
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+===== PR 211525 head de58ab94b7560dcb3794278c90cb7a9b3d9aed85
+title: TASK-964170 lead-research: yes: there is no early exit from the machine body; every END path jump
+branch: t/TASK-964170/322691
+body_len: 1907
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-964170
+- lease: LSE-322691
+- graveyard (null result): graveyard/GRV-179498.md
+- lead: none
+- what_was_tried: Followed the generated control flow in code/small/gen/x86.go (blob 355f329a, the generator for the x86-64 assembly; enter at lines 467-486, the exits at about lines 511-560). The run function calls enter first and then inte
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+===== PR 211212 head b827ecec9c0573919ca9d744661f827b49366a55
+title: TASK-982880 lead-research: yes: Satisfier is implemented for &S with every method forwarding to (
+branch: t/TASK-982880/321983
+body_len: 1853
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-982880
+- lease: LSE-321983
+- graveyard (null result): graveyard/GRV-179127.md
+- lead: none
+- what_was_tried: Followed the generic types. Passing a reference makes S itself a reference type, which satisfies the trait through the blanket implementation; inside, the Mr arm borrows that reference, and each lookup is forwarded to the o
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2026-12-27T17:33:14Z
