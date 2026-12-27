@@ -1,3 +1,24 @@
+===== PR 214647 head 340c158632a90dac98c50c5a730c5fee0b3a0c54
+title: TASK-985944 lead-research: both: GetArgs merges command-line and config values through GetSetting
+branch: t/TASK-985944/329986
+body_len: 1575
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-985944
+- lease: LSE-329986
+- graveyard (null result): graveyard/GRV-182762.md
+- lead: none
+- what_was_tried: Followed the merge for a value on the command line and one in the [signet] section. Both are kept, so the size check fails with '-signetchallenge cannot be multiple values', even when the strings are equal. The command line
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
 ===== PR 211212 head d7cd773b9d88e3101a232da143e1a1d60e4dfe57
 title: TASK-982880 lead-research: yes: Satisfier is implemented for &S with every method forwarding to (
 branch: t/TASK-982880/321983
@@ -17,5 +38,33 @@ status: success
 reasons: ok
 errors: 0
 flags: 0
+```
+
+===== PR 206937 head da9c2b3bb169f2c6fd1b838c383cd499a2d014d3
+title: REV-038096 review of FND-268864: valid
+branch: r/REV-038096
+body_len: 3825
+body_head: ## PR form: review
+
+### Review
+- id: REV-038096
+- subject: FND-268864
+- subject_blob_sha: 079bbd0af7dce350d4fc7cc4f98e61042a5f7547
+- review_round: 1
+- task: TASK-979255
+- lease: LSE-313622
+- authors: [370362638]
+- verdict: valid
+- severity_assessment: low, as claimed. The tool overstates the smallest size under some limit pairs by a few dozen bytes; nothing that validates or signs changes.
+- reaso
+--- shrincs-gate failure
+shrincs-gate: failure (no-form, naming)
+```
+status: failure
+reasons: no-form, naming
+errors: 1
+flags: 0
+note: no-form: the pull request body is blank. Fill in the PR form of your task-kind template and edit the pull request; it stays open and is checked again on the edit.
+- pr.org-only-tick "PR body"
 ```
 
