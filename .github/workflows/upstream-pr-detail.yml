@@ -35,6 +35,7 @@ jobs:
             gh api "repos/shrincsnet/shrincs.review/commits/$h/check-runs?per_page=100" --jq '.check_runs[] | select(.name=="shrincs-gate") | "--- " + .name + " " + (.conclusion // .status) + "\n" + (.output.title // "") + "\n" + (.output.summary // "") + "\n" + (.output.text // "")' >> /tmp/detail.txt || true
             gh api "repos/shrincsnet/shrincs.review/pulls/$n/reviews?per_page=100" --jq '.[-3:][] | "--- review by " + .user.login + " " + .state + " at " + (.submitted_at // "") + "\n" + (.body // "")' >> /tmp/detail.txt || true
             gh api "repos/shrincsnet/shrincs.review/pulls/$n" --jq '"state: " + .state + " merged: " + (.merged|tostring) + " closed_at: " + (.closed_at // "")' >> /tmp/detail.txt || true
+            gh api "repos/shrincsnet/shrincs.review/commits/$h/check-runs?per_page=100" --jq '.check_runs[] | select(.conclusion != "success" and .conclusion != "skipped" and .conclusion != "neutral") | "--- FAILCHECK " + .name + " " + (.conclusion // .status) + " " + (.html_url // "") + "\n" + (.output.title // "") + "\n" + ((.output.summary // "") | .[0:1500]) + "\n" + ((.output.text // "") | .[0:1500])' >> /tmp/detail.txt || true
             gh api "repos/shrincsnet/shrincs.review/issues/$n/comments?per_page=100" --jq '.[-3:][] | "--- comment by " + .user.login + " at " + .created_at + "\n" + .body' >> /tmp/detail.txt || true
           done
       - name: Write to pr-index
