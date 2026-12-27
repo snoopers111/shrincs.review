@@ -1,45 +1,3 @@
-===== PR 216292 head 49b8f0225fcf250a7bbc24ba09139d6b7671d461
-title: TASK-985349 lead-research: not present: feature_p2mr.py builds only one-input spends and signs in
-branch: t/TASK-985349/333502
-body_len: 1497
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-985349
-- lease: LSE-333502
-- graveyard (null result): graveyard/GRV-184532.md
-- lead: none
-- what_was_tried: The lead asks for a new case; I checked whether anything equivalent exists. The BIP 341 message commits to the input index, so a replayed signature should fail, but no functional case shows it for P2MR. Building it needs an
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-===== PR 216092 head ea12ba8dd1c65db1522024499ed9a5dd150502d8
-title: TASK-984769 lead-research: yes: every 0x03 key wraps shrincs2, which is balanced with depth 5, an
-branch: t/TASK-984769/332873
-body_len: 1527
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-984769
-- lease: LSE-332873
-- graveyard (null result): graveyard/GRV-184250.md
-- lead: none
-- what_was_tried: Listed every hybrid key in the tree: the 0x03 ones all come from the balanced key and the 0x07 ones from an unbalanced key. The SHRINCS verifier does not depend on the key type for the tree shape, so the gap is coverage, no
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
 ===== PR 214861 head 4674a319c2952955ebee218e854ac6d93a180555
 title: TASK-119316 lead-research: yes: for w = 16 the code gives len1 = ceildiv(128, 4) = 32, max checks
 branch: t/TASK-119316/330357
@@ -82,6 +40,43 @@ errors: 0
 flags: 0
 ```
 
+===== PR 211525 head eadd0343de0adeeab0874aad7f85c57b03c11dce
+title: TASK-964170 lead-research: yes: there is no early exit from the machine body; every END path jump
+branch: t/TASK-964170/322691
+body_len: 1907
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-964170
+- lease: LSE-322691
+- graveyard (null result): graveyard/GRV-179498.md
+- lead: none
+- what_was_tried: Followed the generated control flow in code/small/gen/x86.go (blob 355f329a, the generator for the x86-64 assembly; enter at lines 467-486, the exits at about lines 511-560). The run function calls enter first and then inte
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+===== PR 211515 head 35c946be7091ea71509c55331adc2452782622dd
+title: TASK-983164 lead-research: yes: HandleDeploymentArgs tests 'if (!key
+branch: t/TASK-983164/322693
+body_len: 0
+body_head: 
+--- shrincs-gate failure
+shrincs-gate: failure (no-form, naming)
+```
+status: failure
+reasons: no-form, naming
+errors: 1
+flags: 0
+note: no-form: the pull request body is blank. Fill in the PR form of your task-kind template and edit the pull request; it stays open and is checked again on the edit.
+- pr.org-only-tick "PR body"
+```
+
 ===== PR 211212 head d7cd773b9d88e3101a232da143e1a1d60e4dfe57
 title: TASK-982880 lead-research: yes: Satisfier is implemented for &S with every method forwarding to (
 branch: t/TASK-982880/321983
@@ -103,18 +98,330 @@ errors: 0
 flags: 0
 ```
 
-===== PR 206772 head 8b4de5c9a0f92ac74f2a96f30ccc87ee2247cd7c
-title: TASK-124938 lead-research: there is nothing to clear: the reference caches no PRF output or top-t
-branch: t/TASK-124938/313170
-body_len: 2130
+===== PR 216829 head ff36d4ba96465441161fef02a98856601e268596
+title: TASK-988187 lead-research: no: the checker methods only compute a sighash from execdata and verif
+branch: t/TASK-988187/334842
+body_len: 1279
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-124938
-- lease: LSE-313170
-- graveyard (null result): graveyard/GRV-174300.md
+- task: TASK-988187
+- lease: LSE-334842
+- graveyard (null result): graveyard/GRV-185055.md
 - lead: none
-- what_was_tried: Looked for any place an old seed's outputs could persist. Key generation takes the 48-byte seed and derives sk_seed, sk_prf and pk_seed locally, then computes both roots by recursion; signing unpacks the secret key it is gi
+- what_was_tried: Searched every EvalScript call site and read the three checker bodies. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects t
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+===== PR 216817 head 447c97b22ade56c6bc226d4be4676d3ee85a3387
+title: TASK-985526 lead-research: yes: VerifyWitnessProgram copies witness.ToVectors() first, before any
+branch: t/TASK-985526/334837
+body_len: 1276
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-985526
+- lease: LSE-334837
+- graveyard (null result): graveyard/GRV-185054.md
+- lead: none
+- what_was_tried: Read the order of the copy and the early returns. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
+- 
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+===== PR 216815 head 5faffcd01faf91761865416a7f4142707ec7d2fd
+title: TASK-988177 lead-research: no: sendmany parses the amounts object with ParseOutputs, which keeps
+branch: t/TASK-988177/334831
+body_len: 1304
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-988177
+- lease: LSE-334831
+- graveyard (null result): graveyard/GRV-185053.md
+- lead: none
+- what_was_tried: Followed sendmany into CreateRecipients and ParseOutputs at the pinned commit. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned pr
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+===== PR 216814 head f6b4952635ba810acbb1a9ace07c653801d605ab
+title: TASK-988176 lead-research: no reachable case: the entry assert only matters for a value no caller
+branch: t/TASK-988176/334827
+body_len: 1283
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-988176
+- lease: LSE-334827
+- graveyard (null result): graveyard/GRV-185052.md
+- lead: none
+- what_was_tried: Listed every caller and where its sigversion argument comes from. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be 
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+===== PR 216812 head 332201cdf6d289919712aa9505e6ec81aef1e04a
+title: TASK-988173 lead-research: neither: SignStep calls Solver, which only checks witness version 2 an
+branch: t/TASK-988173/334820
+body_len: 1229
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-988173
+- lease: LSE-334820
+- graveyard (null result): graveyard/GRV-185051.md
+- lead: none
+- what_was_tried: Traced SignStep to the Solver branch. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
+- reusable_par
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+===== PR 216811 head 2ec179630e91dfa793e77e5a590fc4d491c801dc
+title: TASK-987020 lead-research: no: EvalScriptImpl counts only opcodes above OP_16 and only for BASE a
+branch: t/TASK-987020/334812
+body_len: 1250
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-987020
+- lease: LSE-334812
+- graveyard (null result): graveyard/GRV-185050.md
+- lead: none
+- what_was_tried: Read the counting rule and the opcode ordering. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
+- re
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+===== PR 216807 head 20763380e0e1d096681af7358d4c79e0adee3d0b
+title: TASK-987707 lead-research: no such vector; and at the vectors' consensus flags it would not fail:
+branch: t/TASK-987707/334809
+body_len: 1289
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-987707
+- lease: LSE-334809
+- graveyard (null result): graveyard/GRV-185048.md
+- lead: none
+- what_was_tried: Read the count decoding and the flags on the add_num vectors. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be buil
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+===== PR 216804 head 4f37731801a56601a210b62e32d40c39621225db
+title: TASK-987704 lead-research: no: the 0xc2 codeseparator vectors put OP_CODESEPARATOR first and then
+branch: t/TASK-987704/334808
+body_len: 1330
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-987704
+- lease: LSE-334808
+- graveyard (null result): graveyard/GRV-185047.md
+- lead: none
+- what_was_tried: Listed every vector whose script contains 0xab and decoded its opcodes in my own Python. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+===== PR 216626 head 5fbce979b151532ad2f6d18580bde9bf5d514cfb
+title: TASK-988025 lead-research: yes: the fee check uses ws.m_vsize, which is weight / 4 rounded up wit
+branch: t/TASK-988025/334398
+body_len: 1285
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-988025
+- lease: LSE-334398
+- graveyard (null result): graveyard/GRV-184868.md
+- lead: none
+- what_was_tried: Followed the fee check to the vsize formula and computed a minimal spend in my own Python. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need t
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+===== PR 216625 head 6862f7ac6beadf91534c0e2cb5df7e97e9f521e0
+title: TASK-988022 lead-research: yes: the 5,778-byte limit is per witness item, not per input, so the S
+branch: t/TASK-988022/334393
+body_len: 1281
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-988022
+- lease: LSE-334393
+- graveyard (null result): graveyard/GRV-184867.md
+- lead: none
+- what_was_tried: Read the per-item loop and summed both signatures against the item and weight limits. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pi
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+===== PR 216624 head 24a516228895eeac8d15eda462f4efb49269f865
+title: TASK-988017 lead-research: no split for the signature: witness items carry no push opcode, so a s
+branch: t/TASK-988017/334387
+body_len: 1254
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-988017
+- lease: LSE-334387
+- graveyard (null result): graveyard/GRV-184866.md
+- lead: none
+- what_was_tried: Checked where push minimality is tested and which flag set carries it. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects t
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+===== PR 216623 head 2bde889f8f22d16163923c907887b89ccc35f62d
+title: TASK-988018 lead-research: yes, and in blocks too: a 0xc2 leaf that leaves the public key under t
+branch: t/TASK-988018/334385
+body_len: 1274
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-988018
+- lease: LSE-334385
+- graveyard (null result): graveyard/GRV-184865.md
+- lead: none
+- what_was_tried: Traced the 0xc2 execution path from ExecuteWitnessScript to the final stack checks. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinn
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+===== PR 216620 head a683d883397bec5de121be7cad803ee385b5ac5d
+title: TASK-986356 lead-research: the vector is consistent: 999 items of 520 bytes plus the key push rea
+branch: t/TASK-986356/334379
+body_len: 1317
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-986356
+- lease: LSE-334379
+- graveyard (null result): graveyard/GRV-184864.md
+- lead: none
+- what_was_tried: Decoded both vectors with my own Python: counted witness items and compared the expected errors with the interpreter checks. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not c
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+===== PR 216615 head 9b8b34c31998b0c7955e056bac81ef173a31f727
+title: TASK-104050 lead-research: no: adaptor_preverify parses presig132 with the same parse_packed and
+branch: t/TASK-104050/334371
+body_len: 1267
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-104050
+- lease: LSE-334371
+- graveyard (null result): graveyard/GRV-184860.md
+- lead: none
+- what_was_tried: Traced adaptor_preverify input handling and compared it with verify. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to 
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+===== PR 216612 head ae6e1119fcba3e5f9463068f16d7a2a8ffd459ae
+title: TASK-108603 lead-research: no: hashing raw sig132 bytes on line 123 equals hashing re-serialized
+branch: t/TASK-108603/334370
+body_len: 1303
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-108603
+- lease: LSE-334370
+- graveyard (null result): graveyard/GRV-184859.md
+- lead: none
+- what_was_tried: Compared the raw-byte path with what a re-serialization would produce for every accepted input. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would n
 --- shrincs-gate success
 shrincs-gate: success
 ```
