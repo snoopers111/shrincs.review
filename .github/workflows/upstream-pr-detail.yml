@@ -33,6 +33,8 @@ jobs:
             echo "===== PR $n head $h" >> /tmp/detail.txt
             gh api "repos/shrincsnet/shrincs.review/pulls/$n" --jq '"title: " + .title + "\nbranch: " + .head.ref + "\nbody_len: " + ((.body // "") | length | tostring) + "\nbody_head: " + ((.body // "") | .[0:400])' >> /tmp/detail.txt || true
             gh api "repos/shrincsnet/shrincs.review/commits/$h/check-runs?per_page=100" --jq '.check_runs[] | select(.name=="shrincs-gate") | "--- " + .name + " " + (.conclusion // .status) + "\n" + (.output.title // "") + "\n" + (.output.summary // "") + "\n" + (.output.text // "")' >> /tmp/detail.txt || true
+            gh api "repos/shrincsnet/shrincs.review/pulls/$n/reviews?per_page=100" --jq '.[-3:][] | "--- review by " + .user.login + " " + .state + " at " + (.submitted_at // "") + "\n" + (.body // "")' >> /tmp/detail.txt || true
+            gh api "repos/shrincsnet/shrincs.review/pulls/$n" --jq '"state: " + .state + " merged: " + (.merged|tostring) + " closed_at: " + (.closed_at // "")' >> /tmp/detail.txt || true
             gh api "repos/shrincsnet/shrincs.review/issues/$n/comments?per_page=100" --jq '.[-3:][] | "--- comment by " + .user.login + " at " + .created_at + "\n" + .body' >> /tmp/detail.txt || true
           done
       - name: Write to pr-index
