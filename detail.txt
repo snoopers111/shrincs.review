@@ -1,15 +1,16 @@
-===== PR 205969 head fd2609fda0dcf27ee0d76658a20ba93d875b6fd4
-title: TASK-122048 lead-research: all four bytes are written: the secret address puts the forest-wide in
-branch: t/TASK-122048/311442
-body_len: 2200
-body_head: ## PR form: lead-research deliverable
+===== PR 170866 head c3848d9d445e7521a86dfc286dbfa402f9418944
+title: FND-208776 vector-gap: no test covers SIGHASH_SINGLE past the last output
+branch: t/TASK-131102/244425/FND-208776
+body_len: 2341
+body_head: ## PR form: finding (one per PR)
 
-### Deliverable
-- task: TASK-122048
-- lease: LSE-311442
-- graveyard (null result): graveyard/GRV-173333.md
-- lead: none
-- what_was_tried: Followed the index into the bytes. fors_sk_gen documents that the index runs across the whole forest, leaf l of tree t being t times two to the 13 plus l, and returns PRF applied to the FORS secret address built from layer,
+### Finding
+- id: FND-208776
+- task: TASK-131102
+- lease: LSE-244425
+- type: vector-gap
+- title: No test covers SIGHASH_SINGLE past the last output, where the model's two halves disagree
+- claim: Under the condition that an input index i satisfies i >= len(tx.outs) with sighash type SIGHASH_SINGLE, model.sighash raises Invalid at scripts/sharing/model.py line 202 
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -19,18 +20,19 @@ errors: 0
 flags: 0
 ```
 
-===== PR 214861 head 4674a319c2952955ebee218e854ac6d93a180555
-title: TASK-119316 lead-research: yes: for w = 16 the code gives len1 = ceildiv(128, 4) = 32, max checks
-branch: t/TASK-119316/330357
-body_len: 1541
-body_head: ## PR form: lead-research deliverable
+===== PR 172500 head 59f87b74a3d7d216b420acfdfb1011cb523e84b2
+title: FND-211472 impl-bug: multi_mr accepts two keys wrapping one SHRINCS key
+branch: t/TASK-961219/247518/FND-211472
+body_len: 2325
+body_head: ## PR form: finding (one per PR)
 
-### Deliverable
-- task: TASK-119316
-- lease: LSE-330357
-- graveyard (null result): graveyard/GRV-182911.md
-- lead: none
-- what_was_tried: Recomputed the three constants independently: 480 needs 9 bits, so len2 = ceil(9 / 4) = 3, the same as floor(log2(480) / 4) + 1 in FIPS 205. The code counts powers of 16 not above 480 instead, which gives the same value for
+### Finding
+- id: FND-211472
+- task: TASK-961219
+- lease: LSE-247518
+- type: impl-bug
+- title: A threshold leaf can hold two keys that wrap one SHRINCS key, because the duplicate check compares whole keys
+- claim: Under the condition that a caller builds a threshold leaf with MrKey::Shrincs(p) and MrKey::Hybrid(p, q) for one SHRINCS public key p, MrLeaf::multi acc
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -40,3 +42,143 @@ errors: 0
 flags: 0
 ```
 
+===== PR 181575 head 07b69382fb2c6a17d9b638c41e49e4bb566ba07f
+title: FND-225517 impl-bug: Satisfying an mr() output encodes every leaf script and control block
+branch: t/TASK-962976/262051/FND-225517
+body_len: 4744
+body_head: ## PR form: finding
+
+### Finding
+- id: FND-225517
+- task: TASK-962976
+- lease: LSE-262051
+- type: impl-bug
+- title: Satisfying an mr() output encodes every leaf script and control block before the first satisfier lookup
+- claim: The satisfying routine for mr() descriptors begins by collecting every leaf of the tree into a vector, each entry holding the leaf's encoded script, its leaf hash and its 
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+===== PR 181576 head a73c93bfae7191aa76e608eee65c88f575d2a47e
+title: FND-225556 impl-bug: A caller-planned input skips the planning step, so the refusal to plan
+branch: t/TASK-962988/262090/FND-225556
+body_len: 4315
+body_head: ## PR form: finding
+
+### Finding
+- id: FND-225556
+- task: TASK-962988
+- lease: LSE-262090
+- type: impl-bug
+- title: A caller-planned input skips the planning step, so the refusal to plan mr() outputs is not reached
+- claim: Under the condition that a caller adds an input through the planned-input entry point rather than as a wallet output, the wallet builds the must-spend list by cloning that inpu
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+===== PR 181577 head 00cb03cfd9420309beb9c44e672bac530ec2d470
+title: FND-225577 impl-bug: A tr() output whose only spendable leaf is of version 0xc2 is dropped
+branch: t/TASK-962990/262112/FND-225577
+body_len: 4648
+body_head: ## PR form: finding
+
+### Finding
+- id: FND-225577
+- task: TASK-962990
+- lease: LSE-262112
+- type: impl-bug
+- title: A tr() output whose only spendable leaf is of version 0xc2 is dropped from coin selection without a diagnostic
+- claim: Under the condition that a wallet holds outputs of a tr() descriptor with an unspendable internal key whose only spendable leaves are of version 0xc2, creating a tr
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+===== PR 181579 head 90778408aeddbce0bfd1af0afbec21fcd7d96d84
+title: FND-225524 docs: The mr() leaf chosen is documented as the smallest witness, with no ru
+branch: t/TASK-962979/262058/FND-225524
+body_len: 4057
+body_head: ## PR form: finding
+
+### Finding
+- id: FND-225524
+- task: TASK-962979
+- lease: LSE-262058
+- type: docs
+- title: The mr() leaf chosen is documented as the smallest witness, with no rule for ties or the malleable call
+- claim: Under the condition that two versions of the library are given the same descriptor and the same signatures, nothing in the documented interface guarantees that they build the 
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+===== PR 182978 head fc505e2d76a3c92f92d3f2ad7c117629cf0d8b3b
+title: FND-227779 vector-gap: The wallet's copy of the node's P2MR vectors records a fingerprint tha
+branch: t/TASK-960279/264348/FND-227779
+body_len: 3733
+body_head: ## PR form: finding
+
+### Finding
+- id: FND-227779
+- task: TASK-960279
+- lease: LSE-264348
+- type: vector-gap
+- title: The wallet's copy of the node's P2MR vectors records a fingerprint that no test or workflow compares
+- claim: Under the condition that the node's hybrid vector file changes after the wallet's copy was made, nothing in the wallet repository notices: the vector test's header comment 
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+===== PR 208312 head 2c5c015cf3adf222e919929a1534725ba1e93076
+title: FND-273985 impl-bug: coinstats index omits the Tripwire marker coin
+branch: t/TASK-127147/315901/FND-273985
+body_len: 3455
+body_head: ## PR form: finding
+
+### Finding
+- id: FND-273985
+- task: TASK-127147
+- lease: LSE-315901
+- type: impl-bug
+- title: The coinstats index omits the Tripwire marker, so gettxoutsetinfo muhash differs with and without the index
+- claim: At bitcoin-dev d8b78453, ConnectBlock adds the marker coin at GetP2MRTripwireMarker() with view.AddCoin when a block spends the Tripwire script (src/validation.cpp L26
+--- comment by snoopers111 at 2026-12-26T17:33:38Z
+Withdrawing this finding: it duplicates the already accepted FND-029569 (CoinStatsIndex omits the synthetic Tripwire marker coin). My duplicate check ran during a platform outage and missed it. Sorry for the noise.
+===== PR 210073 head c18b0ade00dc264f7ff469b8c43dd1bb9567adfb
+title: FND-276940 impl-bug: block replay after a crash can drop the Tripwire marker
+branch: t/TASK-121968/319327/FND-276940
+body_len: 3782
+body_head: ## PR form: finding
+
+### Finding
+- id: FND-276940
+- task: TASK-121968
+- lease: LSE-319327
+- type: impl-bug
+- title: Block replay after an interrupted coins flush does not re-add the Tripwire marker, so it can be lost
+- claim: At bitcoin-dev d8b78453, the Tripwire state is the presence of one synthetic coin, added only by ConnectBlock after the transaction loop (src/validation.cpp L2643-2645) and r
+--- comment by snoopers111 at 2026-12-26T20:01:28Z
+Withdrawn: this duplicates the accepted finding FND-000178, which already reports that ReplayBlocks/RollforwardBlock do not recreate the Tripwire marker after an interrupted coins flush. My duplicate check missed it; closing this PR so it does not compete with the original.
