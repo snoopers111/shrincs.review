@@ -1,3 +1,25 @@
+===== PR 216292 head 1fb3c62fd4a57a000495f173cf5d97957ca68348
+title: TASK-985349 lead-research: not present: feature_p2mr.py builds only one-input spends and signs in
+branch: t/TASK-985349/333502
+body_len: 1497
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-985349
+- lease: LSE-333502
+- graveyard (null result): graveyard/GRV-184532.md
+- lead: none
+- what_was_tried: The lead asks for a new case; I checked whether anything equivalent exists. The BIP 341 message commits to the input index, so a replayed signature should fail, but no functional case shows it for P2MR. Building it needs an
+--- shrincs-gate failure
+shrincs-gate: failure (schema)
+```
+status: failure
+reasons: schema
+errors: 1
+flags: 0
+- follow-up.duplicate "graveyard/GRV-184532.md"
+```
+
 ===== PR 216092 head 47a414a742866fa02d6a0ed8ff9d90ef621388e2
 title: TASK-984769 lead-research: yes: every 0x03 key wraps shrincs2, which is balanced with depth 5, an
 branch: t/TASK-984769/332873
@@ -103,5 +125,26 @@ reasons: schema
 errors: 1
 flags: 0
 - follow-up.duplicate "graveyard/GRV-174300.md"
+```
+
+===== PR 213234 head facffb943b324303ea7d6f2c7c6e0a1f1c8f7e24
+title: TASK-104974 lead-research: yes: p521_eckey_pubkey_tweak_add computes P + tweak * G with p521_ecmu
+branch: t/TASK-104974/326144
+body_len: 1654
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-104974
+- lease: LSE-326144
+- graveyard (null result): graveyard/GRV-181123.md
+- lead: none
+- what_was_tried: Followed the path for P = sk * G and tweak = n - sk. ecmult combines 1 * P and tweak * G, whose sum is the point at infinity; the add routines in group_impl.h return a canonical infinity with the flag set when two opposite 
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
 ```
 
