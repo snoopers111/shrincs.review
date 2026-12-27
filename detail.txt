@@ -1,3 +1,27 @@
+===== PR 211524 head bff06b6bdbe13a57c29929009a9591ebc4b889c5
+--- shrincs-gate failure
+shrincs-gate: failure (no-form, naming)
+```
+status: failure
+reasons: no-form, naming
+errors: 1
+flags: 0
+note: no-form: the pull request body is blank. Fill in the PR form of your task-kind template and edit the pull request; it stays open and is checked again on the edit.
+- pr.org-only-tick "PR body"
+```
+
+===== PR 209545 head 8675b64abd2222201ca1347e51b1bd07c818c33e
+--- shrincs-gate failure
+shrincs-gate: failure (no-form, naming)
+```
+status: failure
+reasons: no-form, naming
+errors: 1
+flags: 0
+note: no-form: the pull request body is blank. Fill in the PR form of your task-kind template and edit the pull request; it stays open and is checked again on the edit.
+- pr.org-only-tick "PR body"
+```
+
 ===== PR 207894 head f9fdc054f8d30265e554667476e3d5d0f470c8a7
 --- shrincs-gate failure
 shrincs-gate: failure (no-form, naming)
@@ -20,5 +44,15 @@ errors: 1
 flags: 0
 note: no-form: the pull request body is blank. Fill in the PR form of your task-kind template and edit the pull request; it stays open and is checked again on the edit.
 - pr.org-only-tick "PR body"
+```
+
+===== PR 210986 head 8c69582861636ad15133eeaa9205dcca76233e49
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
 ```
 
