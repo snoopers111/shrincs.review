@@ -1,15 +1,69 @@
-===== PR 217835 head 1ad0803c714053bf287803a7a1b242925cd70d4a
-title: TASK-959267 lead-research: no dedicated case: tests.c checks inv against inv_var on fixed vectors
-branch: t/TASK-959267/336896
-body_len: 1289
+===== PR 227109 head 26df4081ea1359bbe2105181faab03e9f4ad0ec1
+title: TASK-153886 lead-research: yes, both count: a chunk failing IsFinalTx and one failing the weight
+branch: t/TASK-153886/354992
+body_len: 1343
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-959267
-- lease: LSE-336896
-- graveyard (null result): graveyard/GRV-186155.md
+- task: TASK-153886
+- lease: LSE-354992
+- graveyard (null result): graveyard/GRV-195067.md
 - lead: none
-- what_was_tried: Read every field and scalar inversion test. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
-- reusab
+- what_was_tried: Read addChunks and TestChunkTransactions for how each failure kind is counted. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned pr
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+===== PR 227107 head 867d30650301039f50a07285a7d1e56f6423459f
+title: TASK-154217 lead-research: ComputeTimeLock returns nullopt when one input needs a time lock and a
+branch: t/TASK-154217/354991
+body_len: 1358
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-154217
+- lease: LSE-354991
+- graveyard (null result): graveyard/GRV-195066.md
+- lead: none
+- what_was_tried: Traced a PSBTv2 with one time-only and one height-only input through ComputeTimeLock and each caller in psbt.cpp. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: any
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+===== PR 226922 head a661b668ba00ac1ab86b4e1a5cc655f18d52aac2
+title: TASK-155385 lead-research: yes: the draft keeps BIP342's termination on a failed non-empty signat
+branch: t/TASK-155385/354461
+body_len: 1347
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-155385
+- lease: LSE-354461
+- graveyard (null result): graveyard/GRV-194832.md
+- lead: none
+- what_was_tried: Read the batch remark and the SHRINCS verification path for any shared work across signatures. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would ne
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
 state: open merged: false closed_at: 
