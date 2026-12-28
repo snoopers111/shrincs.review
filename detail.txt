@@ -1,27 +1,4 @@
-===== PR 228911 head 4dfd47752299b27a84c5f276c61fd9dac6a1af72
-title: TASK-162524 lead-research: by abort, not by conditioning: the grinding search returns None when n
-branch: t/TASK-162524/359213
-body_len: 1268
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-162524
-- lease: LSE-359213
-- graveyard (null result): graveyard/GRV-196994.md
-- lead: none
-- what_was_tried: Followed the exhaustion case from the specification into the experiment definition. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would need the pinn
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 228913 head 09b41819e1c715b82ec482d397f0e163ea7bece1
+===== PR 228913 head 044821aa977a7fa2d223758b5097cf40d8adfdda
 title: TASK-162537 lead-research: no explicit bound: spec.v's xmss_pubkey_from_sig is total and has no i
 branch: t/TASK-162537/359215
 body_len: 1287
@@ -35,20 +12,6 @@ body_head: ## PR form: lead-research deliverable
 - what_was_tried: Compared the helper's domain with every call site. Read only; nothing of the pinned projects was built or run.
 - where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
 -
-state: open merged: false closed_at: 
-===== PR 228915 head 5443cb98e4bcc7b90cfeebc80d0e3616853b2757
-title: TASK-162539 lead-research: yes: the secret key is 82 bytes with cached roots, the public key is r
-branch: t/TASK-162539/359219
-body_len: 1285
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-162539
-- lease: LSE-359219
-- graveyard (null result): graveyard/GRV-196996.md
-- lead: none
-- what_was_tried: Checked where the roots come from in the model and in the theorem's hypotheses. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would need the pinned p
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -59,77 +22,7 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 228919 head 6134b63f733ddc478b21108e949b9d10722c1f0e
-title: TASK-162542 lead-research: yes: spec.v writes each tweakable hash as sha256 of pk_seed, zeros 48
-branch: t/TASK-162542/359220
-body_len: 1286
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-162542
-- lease: LSE-359220
-- graveyard (null result): graveyard/GRV-196997.md
-- lead: none
-- what_was_tried: Read the hash definitions and the block boundary they imply. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 228921 head 2bc0f65668c2878a5bc11c67904b2d96d6961a0b
-title: TASK-162544 lead-research: both: the security conjunct of shrincs_full_correct_and_secure is stat
-branch: t/TASK-162544/359222
-body_len: 1259
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-162544
-- lease: LSE-359222
-- graveyard (null result): graveyard/GRV-196998.md
-- lead: none
-- what_was_tried: Read the quantifier of the security statement. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
-- reu
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 228923 head ac380bb159c7c53019699af44bfa9495d222860d
-title: TASK-157159 lead-research: yes: an unupgraded node treats a P2MR output as an unknown witness pro
-branch: t/TASK-157159/359223
-body_len: 1249
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-157159
-- lease: LSE-359223
-- graveyard (null result): graveyard/GRV-196999.md
-- lead: none
-- what_was_tried: Read the backward-compatibility section of both drafts. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or r
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 228925 head ed09866a0787df28a247c27f49b27e83293bb09b
+===== PR 228925 head 60c34d0251035eb4706ea03fc9da3085faa4c89d
 title: TASK-157162 lead-research: yes: VerifyWitnessProgram reaches leaf execution only in the version 1
 branch: t/TASK-157162/359226
 body_len: 1230
@@ -144,79 +37,7 @@ body_head: ## PR form: lead-research deliverable
 - where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
 - reusable_part
 state: open merged: false closed_at: 
-===== PR 228927 head e65218b71479726f674d9ed7a757110470b6faa1
-title: TASK-157163 lead-research: yes: the signature message commits to the spent scriptPubKey, so a sig
-branch: t/TASK-157163/359233
-body_len: 1266
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-157163
-- lease: LSE-359233
-- graveyard (null result): graveyard/GRV-197001.md
-- lead: none
-- what_was_tried: Traced the scriptPubKey into the message. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
-- reusable
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 228928 head 9013037516618a61845ff6fdeeb57f3866626868
-title: TASK-157164 lead-research: uniform, with one correction: all three checkers call HandleMissingDat
-branch: t/TASK-157164/359236
-body_len: 1256
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-157164
-- lease: LSE-359236
-- graveyard (null result): graveyard/GRV-197002.md
-- lead: none
-- what_was_tried: Compared the three checkers' early-exit paths. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
-- reu
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 228930 head 2f1a7215da6e7ef9d0862c979a22df012251bb07
-title: TASK-157076 lead-research: yes: BIP 360 requires the last bit of c[0] to be 1, so 0xc2 is rejecte
-branch: t/TASK-157076/359240
-body_len: 1232
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-157076
-- lease: LSE-359240
-- graveyard (null result): graveyard/GRV-197003.md
-- lead: none
-- what_was_tried: Read the control byte rule and its stated purpose. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
--
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 228933 head f1996ae28dd966199c8d5b05a154672794da5823
+===== PR 228933 head 300ab43d112d738a6cc2396428b1d7293fb69817
 title: TASK-157170 lead-research: yes: a P2MR output commits directly to the script tree root and has no
 branch: t/TASK-157170/359245
 body_len: 1243
@@ -231,3 +52,7 @@ body_head: ## PR form: lead-research deliverable
 - where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
 - reu
 state: open merged: false closed_at: 
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52358435381/job/161943871031
+
+
+
