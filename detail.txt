@@ -1,4 +1,4 @@
-===== PR 227610 head 41bce457cc96f0fc0bf4dd3717c2b283c7324a97
+===== PR 227610 head 2449c9a206dfc4cf225cbd775f2987590444ea53
 title: TASK-152549 lead-research: yes, already known: a custom nonce from (d, m) reused under d' = d + t
 branch: t/TASK-152549/356008
 body_len: 1334
@@ -11,8 +11,17 @@ body_head: ## PR form: lead-research deliverable
 - lead: none
 - what_was_tried: Solved s1 = k + e1 d and s2 = k + e2 (d + tweak) for d with my own algebra and checked which inputs the default nonce binds. Read only; nothing of the pinned projects was built or run.
 - where_it_broke: Nothing broke. Not c
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
 state: open merged: false closed_at: 
-===== PR 227611 head f51f57e3830354d6feaf4e0800be5449b6de0496
+===== PR 227611 head 4084ccd568045773b0e4ad86e867e45b1d9469f5
 title: TASK-154963 lead-research: outside the specification: BIP 363 mentions hypertree pruning only as
 branch: t/TASK-154963/356009
 body_len: 1354
@@ -25,8 +34,17 @@ body_head: ## PR form: lead-research deliverable
 - lead: none
 - what_was_tried: Read every mention of pruning and of the stateless budget in BIP 363. Read only; nothing of the pinned projects was built or run.
 - where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
 state: open merged: false closed_at: 
-===== PR 227612 head e9d806e881804d85881d4f72ab6beb5818f5b579
+===== PR 227612 head 85d36ab6a17ff43c7ad919daa764c02da1557de0
 title: TASK-156559 lead-research: the case does not arise in the drafts: bip-tapscript-c2 defines no sig
 branch: t/TASK-156559/356010
 body_len: 1299
@@ -39,205 +57,6 @@ body_head: ## PR form: lead-research deliverable
 - lead: none
 - what_was_tried: Checked which opcodes can verify a signature and what message they sign. Read only; nothing of the pinned projects was built or run.
 - where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects
-state: open merged: false closed_at: 
-===== PR 227643 head b762e4797efcdeaa292fde15ce778684bec73d3a
-title: TASK-125666 lead-research: no: all 64 round constants in src/sha256.c and in proof/sha256.v equal
-branch: t/TASK-125666/356011
-body_len: 1314
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-125666
-- lease: LSE-356011
-- graveyard (null result): graveyard/GRV-195574.md
-- lead: none
-- what_was_tried: Recomputed the constants with exact integer arithmetic and compared both sources value by value. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would 
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: closed merged: true closed_at: 2026-12-28T15:15:28Z
-===== PR 227644 head 440345ce9dfaa31b4f270636a51aae2622894253
-title: TASK-153542 lead-research: at about 66 or 67 stateless inputs across the whole package: each sing
-branch: t/TASK-153542/356015
-body_len: 1363
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-153542
-- lease: LSE-356015
-- graveyard (null result): graveyard/GRV-195575.md
-- lead: none
-- what_was_tried: Computed input weight for a single-key 0xc2 leaf with a stateless signature and applied the package checks. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything 
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: closed merged: true closed_at: 2026-12-28T14:59:05Z
-===== PR 227646 head 19068e6b4e476aa9baec8227e2b52fbdbfdb017f
-title: TASK-156021 lead-research: yes: OP_PICK and OP_ROLL build CScriptNum from the top item, whose con
-branch: t/TASK-156021/356016
-body_len: 1216
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-156021
-- lease: LSE-356016
-- graveyard (null result): graveyard/GRV-195577.md
-- lead: none
-- what_was_tried: Traced OP_PICK with a 6,000-byte top item. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
-- reusabl
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: closed merged: true closed_at: 2026-12-28T14:59:05Z
-===== PR 227648 head e35aec0d799dcf9cd0cbeb1a2044bb857d7f2136
-title: TASK-156022 lead-research: it would remove the Memo allocation for large items, but the saving cl
-branch: t/TASK-156022/356019
-body_len: 1313
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-156022
-- lease: LSE-356019
-- graveyard (null result): graveyard/GRV-195578.md
-- lead: none
-- what_was_tried: Compared the object layouts of the current Data and the proposed alternative. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would need the pinned pro
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: closed merged: true closed_at: 2026-12-28T14:59:05Z
-===== PR 227649 head f2f76f992efb2394d04ad9db8686e4321ec3e4bc
-title: TASK-156026 lead-research: the count is right for this code: OP_2DUP and OP_3DUP copy into locals
-branch: t/TASK-156026/356027
-body_len: 1262
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-156026
-- lease: LSE-356027
-- graveyard (null result): graveyard/GRV-195579.md
-- lead: none
-- what_was_tried: Counted shared_ptr copies and destructions per opcode. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or ru
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: closed merged: true closed_at: 2026-12-28T14:59:05Z
-===== PR 227651 head 4b1f25a7b1e03011c55508b8ce62261f5db0c7bc
-title: TASK-156016 lead-research: yes: the stacks are local std::vector<SharedStackItem> objects, EvalSc
-branch: t/TASK-156016/356030
-body_len: 1284
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-156016
-- lease: LSE-356030
-- graveyard (null result): graveyard/GRV-195580.md
-- lead: none
-- what_was_tried: Followed ownership of items from the witness through every exit of script execution. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would need the pin
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: closed merged: true closed_at: 2026-12-28T14:59:05Z
-===== PR 227652 head cc1134780ca7cc72b16db625254d405e549325a3
-title: TASK-156029 lead-research: they serialize somewhat, since each locked increment on one cache line
-branch: t/TASK-156029/356039
-body_len: 1292
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-156029
-- lease: LSE-356039
-- graveyard (null result): graveyard/GRV-195581.md
-- lead: none
-- what_was_tried: Bounded the number of refcount operations a 4 MWU script can perform. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: closed merged: true closed_at: 2026-12-28T14:59:05Z
-===== PR 227655 head e46d24e3e0864b56cc433c5e4a1a880cb7853faf
-title: TASK-156030 lead-research: it would, but the pinned code shares nothing across threads: every Sha
-branch: t/TASK-156030/356044
-body_len: 1320
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-156030
-- lease: LSE-356044
-- graveyard (null result): graveyard/GRV-195582.md
-- lead: none
-- what_was_tried: Checked where SharedStackItem objects are created and whether any outlive one script run. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would need th
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: closed merged: true closed_at: 2026-12-28T14:59:05Z
-===== PR 227782 head dee03ee69f37dee94df41155425dc623e729b78e
-title: TASK-153041 lead-research: yes, they stay: the reorg filter checks only finality, sequence locks
-branch: t/TASK-153041/356639
-body_len: 1401
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-153041
-- lease: LSE-356639
-- graveyard (null result): graveyard/GRV-195846.md
-- lead: none
-- what_was_tried: Traced a mempool P2MR spend through a reorg from H - 1 to H - 2 and checked which rules a block at H - 1 would apply. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered:
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -248,53 +67,7 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 227783 head 2cdeda622c63edb63c616799d14637ef8216a22a
-title: TASK-153557 lead-research: because a TRUC child may not exceed 1,000 vB, and one stateless SHRINC
-branch: t/TASK-153557/356640
-body_len: 1325
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-153557
-- lease: LSE-356640
-- graveyard (null result): graveyard/GRV-195847.md
-- lead: none
-- what_was_tried: Computed the vsize of a one-input stateless child and traced the TRUC child size checks. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would need the
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 227784 head 61064c48ab0b5a50abd4f403a7d96965638f9005
-title: TASK-153593 lead-research: because AcceptPackage first submits each new transaction alone: a pare
-branch: t/TASK-153593/356641
-body_len: 1310
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-153593
-- lease: LSE-356641
-- graveyard (null result): graveyard/GRV-195848.md
-- lead: none
-- what_was_tried: Traced the package {parent, child} with the parent already present. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to b
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 227785 head bad9e806fc6a3a30ef36052e08ac3abc6f086b2d
+===== PR 227785 head 45ca22af3e29d50ab79e4c8e338e8ccb9d4e680f
 title: TASK-127430 lead-research: the premise needs a correction: the state counter enters every statefu
 branch: t/TASK-127430/356645
 body_len: 1321
@@ -307,20 +80,6 @@ body_head: ## PR form: lead-research deliverable
 - lead: none
 - what_was_tried: Read every stateful address type and the grinding hash. Read only; nothing of the pinned projects was built or run.
 - where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or r
-state: open merged: false closed_at: 
-===== PR 227786 head 08024f2a1e6e29b11ccc40b45ee040b1a9aa5b0a
-title: TASK-123013 lead-research: no: path length is not the main cost; the specification's table gives
-branch: t/TASK-123013/356647
-body_len: 1328
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-123013
-- lease: LSE-356647
-- graveyard (null result): graveyard/GRV-195850.md
-- lead: none
-- what_was_tried: Compared the specification's signing costs for equal leaf counts and different shapes. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would need the p
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -331,18 +90,45 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 227787 head e8499376f15214e3e4094e39644357714b58eccc
-title: TASK-156282 lead-research: yes: over all 256 indicator bytes the lengths S and S + 1 never collid
-branch: t/TASK-156282/356649
-body_len: 1256
+===== PR 227893 head cec30e307a3bcb0c7d37cfeea61e9c600afaec4d
+title: REV-039856 review of FND-309760: valid
+branch: r/REV-039856
+body_len: 1670
+body_head: ## PR form: review
+
+### Review
+- id: REV-039856
+- subject: FND-309760
+- subject_blob_sha: 1794d518f5863e5f568cd91e4a82a199d2a6c4f7
+- review_round: 1
+- task: TASK-994834
+- lease: LSE-356985
+- authors: [370362638]
+- verdict: valid
+- narrower claim (valid-narrower only): none
+- severity_assessment: informational (analysis or clarity with no new effect on a property; the leak itself is rated in FND-17
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+===== PR 227941 head adb67ef8ddb15fce6eeb5afa99795a9f38662aef
+title: TASK-162015 lead-research: yes, they agree: bdk-hashcover rejects a branch longer than 128 nodes
+branch: t/TASK-162015/356974
+body_len: 1233
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-156282
-- lease: LSE-356649
-- graveyard (null result): graveyard/GRV-195851.md
+- task: TASK-162015
+- lease: LSE-356974
+- graveyard (null result): graveyard/GRV-195988.md
 - lead: none
-- what_was_tried: Enumerated S and S + 1 for every indicator byte. Read only; nothing of the pinned projects was built or run.
+- what_was_tried: Compared both depth bounds at 128 and 129 nodes. Read only; nothing of the pinned projects was built or run.
 - where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
 - r
 --- shrincs-gate success
@@ -355,19 +141,19 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 227788 head 0385086269f8c373c3ab0f792bf6cfbe2bbec55b
-title: TASK-156285 lead-research: yes: the budget check is m_validation_weight_left < 0, so exactly 0 pa
-branch: t/TASK-156285/356655
-body_len: 1261
+===== PR 227942 head d1dec8b4d6cdb92ed90c8e7e7bf88067c0dd0316
+title: TASK-162034 lead-research: yes, consensus accepts any non-empty signature for an unknown key leng
+branch: t/TASK-162034/356976
+body_len: 1354
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-156285
-- lease: LSE-356655
-- graveyard (null result): graveyard/GRV-195852.md
+- task: TASK-162034
+- lease: LSE-356976
+- graveyard (null result): graveyard/GRV-195989.md
 - lead: none
-- what_was_tried: Checked the comparison operator against the draft's wording. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built
+- what_was_tried: Traced a leaf with a 67-byte key through parse_script and compared with the c2 key table. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need th
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -378,19 +164,19 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 227790 head f3734a595d9f77c30ef6f37e6d3541b977fc4707
-title: TASK-156277 lead-research: the precomputed hashes are rebuilt for each validation pass, as Connec
-branch: t/TASK-156277/356659
-body_len: 1316
+===== PR 227943 head 51930a92b01f79e3743e092f84f023623bce26d5
+title: TASK-162013 lead-research: only if two draft versions were deployed at once: 0.13.0, the pinned v
+branch: t/TASK-162013/356978
+body_len: 1291
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-156277
-- lease: LSE-356659
-- graveyard (null result): graveyard/GRV-195853.md
+- task: TASK-162013
+- lease: LSE-356978
+- graveyard (null result): graveyard/GRV-195990.md
 - lead: none
-- what_was_tried: Followed where PrecomputedTransactionData is created and which results survive across calls. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would need
+- what_was_tried: Compared the two versions' rule sets and checked which one bdk-hashcover implements. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pin
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -401,19 +187,19 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 227792 head 2c89fe3558b71b9fb1a317fabf1ab956766d4315
-title: TASK-156293 lead-research: yes, as the draft states: a signature with every chain at full length
-branch: t/TASK-156293/356665
-body_len: 1297
+===== PR 227945 head ac7cd283052dc1fee2aedbb32b9aa0cbd359e9c9
+title: TASK-162030 lead-research: yes, it hardcodes 0xc0, but only after requiring control byte exactly
+branch: t/TASK-162030/357041
+body_len: 1287
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-156293
-- lease: LSE-356665
-- graveyard (null result): graveyard/GRV-195854.md
+- task: TASK-162030
+- lease: LSE-357041
+- graveyard (null result): graveyard/GRV-195991.md
 - lead: none
-- what_was_tried: Read the draft's worst-case statement against its table. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or 
+- what_was_tried: Checked whether any accepted control byte could hash under a different leaf version. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pin
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -424,19 +210,19 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 227794 head 6dc1bc1089f5bb6f50dd16d78fe1fb2909890eda
-title: TASK-156296 lead-research: yes, by design: policy limits 0xc2 witness items to 5,778 bytes, a sta
-branch: t/TASK-156296/356674
-body_len: 1259
+===== PR 227946 head d6865bcde145b5c14e315c21a3772d3477c91c4e
+title: TASK-162031 lead-research: yes, by design: verify_p2mr_input accepts only MrLeaf templates (pk_mr
+branch: t/TASK-162031/357043
+body_len: 1298
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-156296
-- lease: LSE-356674
-- graveyard (null result): graveyard/GRV-195855.md
+- task: TASK-162031
+- lease: LSE-357043
+- graveyard (null result): graveyard/GRV-195992.md
 - lead: none
-- what_was_tried: Compared the policy limit with the consensus element limit. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built 
+- what_was_tried: Read the template parser and the verify entry point. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -447,19 +233,113 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 227795 head deee6a0dd8738ad7f476f5e9f1a31aabf1bbdc61
-title: TASK-156291 lead-research: they are competing drafts for the same leaf version: bip-tapscript-c2
-branch: t/TASK-156291/356677
-body_len: 1293
+===== PR 227948 head 5fe59769cf7546da8c6e90d1f4459b622a890db0
+title: TASK-156337 lead-research: yes: OP_SIZE pushes the minimal {0x70, 0x17}, so OP_EQUAL against {0x7
+branch: t/TASK-156337/356980
+body_len: 1300
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-156291
-- lease: LSE-356677
-- graveyard (null result): graveyard/GRV-195856.md
+- task: TASK-156337
+- lease: LSE-356980
+- graveyard (null result): graveyard/GRV-195994.md
 - lead: none
-- what_was_tried: Read the draft's comparison with the other 0xc2 proposals. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built o
+- what_was_tried: Encoded 6,000 by hand and traced both comparisons. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
+-
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+===== PR 227949 head 4b688d5d105389cef27ad355ad4cfc64242a5c88
+title: TASK-156364 lead-research: yes: OP_CHECKSIGADD reads -2147483647 as a 4-byte number and pushes -2
+branch: t/TASK-156364/356992
+body_len: 1265
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-156364
+- lease: LSE-356992
+- graveyard (null result): graveyard/GRV-195995.md
+- lead: none
+- what_was_tried: Encoded both results with the CScriptNum serialization rules. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be buil
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+===== PR 227951 head ff3f628c59505e7b9e04f22eeba619b1be20ecd0
+title: TASK-156338 lead-research: yes: OP_SIZE of a 6,000-byte item pushes {0x70, 0x17}, a 2-byte number
+branch: t/TASK-156338/356996
+body_len: 1239
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-156338
+- lease: LSE-356996
+- graveyard (null result): graveyard/GRV-195996.md
+- lead: none
+- what_was_tried: Traced the composition with the byte encodings. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
+- re
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+===== PR 227952 head 904bd477727bf5e57dd4ec1b03833c6eeacc5897
+title: TASK-156419 lead-research: it cannot happen under this draft: 0xc2 defines no OP_CAT, and the dra
+branch: t/TASK-156419/357004
+body_len: 1269
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-156419
+- lease: LSE-357004
+- graveyard (null result): graveyard/GRV-195997.md
+- lead: none
+- what_was_tried: Read the draft's rules for element-creating opcodes. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+===== PR 227953 head 58906d606c6bf27f2f8f8eff12f74acb2b78b4b6
+title: TASK-156387 lead-research: no opcode can mutate a shared item: Data::bytes is a const valtype, Sh
+branch: t/TASK-156387/357009
+body_len: 1269
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-156387
+- lease: LSE-357009
+- graveyard (null result): graveyard/GRV-195998.md
+- lead: none
+- what_was_tried: Checked the type's interface for any non-const access to the bytes. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to b
 --- shrincs-gate success
 shrincs-gate: success
 ```
