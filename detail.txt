@@ -1,4 +1,4 @@
-===== PR 228494 head c6bc5075f210618b8af5b294955054c407e62004
+===== PR 228494 head 38586a4f3bddc8620ef0ba6f522fc02c82210006
 title: TASK-162518 lead-research: yes, already known: spec.v hashes pk_seed, zeros(48), ADRS[:10], diges
 branch: t/TASK-162518/358222
 body_len: 1278
@@ -11,8 +11,17 @@ body_head: ## PR form: lead-research deliverable
 - lead: none
 - what_was_tried: Compared both preimage layouts byte by byte and checked which reference the proof names. Read only; nothing of the pinned projects was built or run.
 - where_it_broke: Nothing broke. Not covered: anything that would need the
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
 state: open merged: false closed_at: 
-===== PR 228495 head 003dd35c935ef9481b9b1bcf6e2e3cca34294b85
+===== PR 228495 head 2e81fd1d4d0df052da073bdeb7eba34dd17c1876
 title: TASK-162517 lead-research: it models the byte as a boolean, but only after keygen and signing acc
 branch: t/TASK-162517/358225
 body_len: 1335
@@ -25,8 +34,17 @@ body_head: ## PR form: lead-research deliverable
 - lead: none
 - what_was_tried: Compared the packed word for each valid shape and traced the rejection of the reserved ones. Read only; nothing of the pinned projects was built or run.
 - where_it_broke: Nothing broke. Not covered: anything that would need
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
 state: open merged: false closed_at: 
-===== PR 228497 head 8251584b2637250a47f3722351aa5e2d557e928b
+===== PR 228497 head 605831bd223a40ab237fb533f1071559c8cd868d
 title: TASK-162520 lead-research: BIP 363 does hash only ADRS[:10] plus the 32-byte digest; the STCRP ga
 branch: t/TASK-162520/358227
 body_len: 1293
@@ -39,6 +57,15 @@ body_head: ## PR form: lead-research deliverable
 - lead: none
 - what_was_tried: Read the H_grind definition and the game's parameters. Read only; nothing of the pinned projects was built or run.
 - where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or ru
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
 state: open merged: false closed_at: 
 ===== PR 228500 head 755422c75e505a61bd4510fbd9d41ece20a9c40b
 title: TASK-162521 lead-research: it derives it: spec.v defines WOTS_C_CONSTANT_SUM as ceildiv(WOTS_C_CH
@@ -64,7 +91,7 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 228501 head 3816b61fe168169af4a3ac6a71abf0ac7f497492
+===== PR 228501 head 7f187e47288095a98d8eb21cd9cd0fedb6aa94f6
 title: TASK-162516 lead-research: the proof does not cover custom shapes: its README limits the theorem
 branch: t/TASK-162516/358297
 body_len: 1282
@@ -77,8 +104,17 @@ body_head: ## PR form: lead-research deliverable
 - lead: none
 - what_was_tried: Compared the proved scope with the shapes a verifier accepts. Read only; nothing of the pinned projects was built or run.
 - where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be buil
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
 state: open merged: false closed_at: 
-===== PR 228504 head 4e4958fe68837b869ee560a6ec9df37ae7e84917
+===== PR 228504 head 0811ffb99961d32d709ebf2a87cce45e0ef70bfe
 title: TASK-156833 lead-research: the draft defines no Falcon key type; for its own schemes the transact
 branch: t/TASK-156833/358239
 body_len: 1318
@@ -91,8 +127,17 @@ body_head: ## PR form: lead-research deliverable
 - lead: none
 - what_was_tried: Checked what separates transaction signatures from other uses for each defined type. Read only; nothing of the pinned projects was built or run.
 - where_it_broke: Nothing broke. Not covered: anything that would need the pin
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
 state: open merged: false closed_at: 
-===== PR 228506 head 522b9cef59dee65178f46afe55a5fb3550bb002e
+===== PR 228506 head 29e05d303aa1e18b85e4984a7d9a2142f01dc2f1
 title: TASK-156841 lead-research: the draft gives each key type its own key_version precisely so the mes
 branch: t/TASK-156841/358256
 body_len: 1268
@@ -105,6 +150,15 @@ body_head: ## PR form: lead-research deliverable
 - lead: none
 - what_was_tried: Read the key_version rationale against the prefix rule. Read only; nothing of the pinned projects was built or run.
 - where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or r
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
 state: open merged: false closed_at: 
 ===== PR 228509 head 064c58ded4e07a44608869076da196977ea50811
 title: TASK-156879 lead-research: the draft only fixes 0xc2's set, copied from BIP 342 so that new opcod
@@ -120,7 +174,7 @@ body_head: ## PR form: lead-research deliverable
 - what_was_tried: Checked for any statement about later leaf versions. Read only; nothing of the pinned projects was built or run.
 - where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
 state: open merged: false closed_at: 
-===== PR 228510 head 2c9ec4e203033f0ea7b2448bd2a3faabd306d84d
+===== PR 228510 head 4b2da446bbf763bf0c3ecabc1ec81d27c0ba9974
 title: TASK-156823 lead-research: the draft defines no Falcon type, so it says nothing about the header
 branch: t/TASK-156823/358268
 body_len: 1240
@@ -133,8 +187,17 @@ body_head: ## PR form: lead-research deliverable
 - lead: none
 - what_was_tried: Checked whether any Falcon rule exists in the pinned drafts. Read only; nothing of the pinned projects was built or run.
 - where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
 state: open merged: false closed_at: 
-===== PR 228512 head 5ac3c360c4c377eaa78052f3800649cc83913908
+===== PR 228512 head 74beef134fc1c64c22cb0f96d6466bb90e29dfdd
 title: TASK-156882 lead-research: yes: a P2TR output keeps its key path, which a quantum attacker could
 branch: t/TASK-156882/358275
 body_len: 1252
@@ -149,7 +212,7 @@ body_head: ## PR form: lead-research deliverable
 - where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
 - r
 state: open merged: false closed_at: 
-===== PR 228513 head 340e6761d3fb45144bf9d269c38cb92f9e36ad7c
+===== PR 228513 head aa785e3d8f70d44df4f9e4d536550d7581843c13
 title: TASK-156891 lead-research: yes, at launch the only post-quantum type in 0xc2 is SHA-256-based SHR
 branch: t/TASK-156891/358286
 body_len: 1292
@@ -162,4 +225,13 @@ body_head: ## PR form: lead-research deliverable
 - lead: none
 - what_was_tried: Listed the defined types and the drafts' reasoning on hash assumptions. Read only; nothing of the pinned projects was built or run.
 - where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects 
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
 state: open merged: false closed_at: 
