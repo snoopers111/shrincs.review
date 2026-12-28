@@ -1,27 +1,4 @@
-===== PR 228509 head 5a4065a7e124811af598c90d7ad13611c5317040
-title: TASK-156879 lead-research: the draft only fixes 0xc2's set, copied from BIP 342 so that new opcod
-branch: t/TASK-156879/358262
-body_len: 1260
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-156879
-- lease: LSE-358262
-- graveyard (null result): graveyard/GRV-196548.md
-- lead: none
-- what_was_tried: Checked for any statement about later leaf versions. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 228512 head 74beef134fc1c64c22cb0f96d6466bb90e29dfdd
+===== PR 228512 head d58fa6435c7b17e7f8a5da2d157bc8ed54ce43f5
 title: TASK-156882 lead-research: yes: a P2TR output keeps its key path, which a quantum attacker could
 branch: t/TASK-156882/358275
 body_len: 1252
@@ -35,4 +12,17 @@ body_head: ## PR form: lead-research deliverable
 - what_was_tried: Compared key-path exposure in both output types. Read only; nothing of the pinned projects was built or run.
 - where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
 - r
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
 state: open merged: false closed_at: 
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52348840544/job/161910916220
+
+
+
