@@ -1,15 +1,85 @@
-===== PR 228055 head 827170be63cf75faaa657d7c5e28c2ea0ead5349
-title: TASK-162022 lead-research: yes, by design: max_weight_to_satisfy returns the bound of the most ex
-branch: t/TASK-162022/357304
-body_len: 1314
+===== PR 228182 head 1b97569d1f6954a236bcf7e007996f1cd468de3b
+title: TASK-162026 lead-research: yes on a chain that runs bitcoin-hashstone rules: there 0xd2 in a 0xc0
+branch: t/TASK-162026/357627
+body_len: 1345
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-162022
-- lease: LSE-357304
-- graveyard (null result): graveyard/GRV-196115.md
+- task: TASK-162026
+- lease: LSE-357627
+- graveyard (null result): graveyard/GRV-196256.md
 - lead: none
-- what_was_tried: Read both estimators and how each picks a leaf. Read only; nothing of the pinned projects was built or run.
+- what_was_tried: Compared how each chain's rules treat byte 0xd2 in a 0xc0 leaf. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be bu
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+===== PR 228184 head 4dedb96429064913ad6fb4aa6ec26f9e626dc37b
+title: TASK-162032 lead-research: yes: parse_script accepts only OP_CHECKSHRINCS for the first SHRINCS k
+branch: t/TASK-162032/357629
+body_len: 1289
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-162032
+- lease: LSE-357629
+- graveyard (null result): graveyard/GRV-196257.md
+- lead: none
+- what_was_tried: Checked which opcodes the template parser accepts. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
+-
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+===== PR 228186 head f86fc2d2ce60979a4d64b2344ef1105f976d477b
+title: TASK-162036 lead-research: yes: parse_script requires OP_CHECKSHRINCS after a 48-byte key, so <48
+branch: t/TASK-162036/357631
+body_len: 1307
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-162036
+- lease: LSE-357631
+- graveyard (null result): graveyard/GRV-196258.md
+- lead: none
+- what_was_tried: Traced the leaf through the parser and the node's key dispatch. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be bu
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+===== PR 228187 head c671cd6d9a84d9d26ae3f1f962ebfb9876e37359
+title: TASK-162024 lead-research: yes: verify_p2mr_commitment computes the leaf hash and TapBranch hashe
+branch: t/TASK-162024/357718
+body_len: 1253
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-162024
+- lease: LSE-357718
+- graveyard (null result): graveyard/GRV-196259.md
+- lead: none
+- what_was_tried: Listed every operation in the commitment check. Read only; nothing of the pinned projects was built or run.
 - where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
 - re
 --- shrincs-gate success
@@ -22,112 +92,19 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 228056 head 06da40a61797bb12411121954861995e576b980f
-title: TASK-162016 lead-research: yes: the control block length 1 + 32 m is passed through varint_len, w
-branch: t/TASK-162016/357306
-body_len: 1263
+===== PR 228188 head dd9ee007d05f369219d491d1a49ee450d925852b
+title: TASK-162035 lead-research: yes: with an empty key the check fails with TAPSCRIPT_EMPTY_PUBKEY wha
+branch: t/TASK-162035/357719
+body_len: 1230
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-162016
-- lease: LSE-357306
-- graveyard (null result): graveyard/GRV-196116.md
+- task: TASK-162035
+- lease: LSE-357719
+- graveyard (null result): graveyard/GRV-196260.md
 - lead: none
-- what_was_tried: Computed the prefix at depths 7 and 8 with the crate's formula. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be bu
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 228057 head 02b72879a972614b36d9055e75563e8348be4101
-title: TASK-162017 lead-research: correctly: each signature counts varint_len(size) + size, so 548 to 5,
-branch: t/TASK-162017/357308
-body_len: 1264
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-162017
-- lease: LSE-357308
-- graveyard (null result): graveyard/GRV-196117.md
-- lead: none
-- what_was_tried: Evaluated the formula at 251, 252 and 253 items and at the SHRINCS size range. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would need the pinned pr
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 228058 head 61a7c9c479bf2b79aa28c106993e96afc00363b8
-title: TASK-162020 lead-research: yes: the recursive helpers only run on trees that passed parsing, wher
-branch: t/TASK-162020/357309
-body_len: 1283
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-162020
-- lease: LSE-357309
-- graveyard (null result): graveyard/GRV-196118.md
-- lead: none
-- what_was_tried: Bounded the recursion depth from string input to every recursive helper. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 228060 head c53c4f14e4d06395b192c469f2f93c10b4b67fca
-title: TASK-162019 lead-research: they collide only harmlessly: two leaves give the same control block o
-branch: t/TASK-162019/357310
-body_len: 1241
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-162019
-- lease: LSE-357310
-- graveyard (null result): graveyard/GRV-196119.md
-- lead: none
-- what_was_tried: Worked through a tree {A, A} and identical deeper subtrees. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built 
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 228061 head 19e0d524c2d4d59188e02fef56d4d91bf1b7a139
-title: TASK-156588 lead-research: yes: decode_point fails when x = int(enc) mod 2^527 is at least p, so
-branch: t/TASK-156588/357311
-body_len: 1258
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-156588
-- lease: LSE-357311
-- graveyard (null result): graveyard/GRV-196120.md
-- lead: none
-- what_was_tried: Read decode_point for values at and above p. Read only; nothing of the pinned projects was built or run.
+- what_was_tried: Traced both orders of empty key and empty signature. Read only; nothing of the pinned projects was built or run.
 - where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
-- reusa
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -138,43 +115,20 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 228062 head e162f3e9ce18e0310814d5ac61ca99266da61f9e
-title: TASK-156551 lead-research: within the drafts nothing else is needed: 0xc2 has no stack-signature
-branch: t/TASK-156551/357317
-body_len: 1262
+===== PR 228189 head 5a49d1d3aceb97bc12860c311525dae9397a5e69
+title: TASK-156681 lead-research: the draft defines no OP_CHECKSIGFROMSTACK, so it sets no context for o
+branch: t/TASK-156681/357633
+body_len: 1239
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-156551
-- lease: LSE-357317
-- graveyard (null result): graveyard/GRV-196121.md
+- task: TASK-156681
+- lease: LSE-357633
+- graveyard (null result): graveyard/GRV-196261.md
 - lead: none
-- what_was_tried: Checked what a P-521 check signs and which opcodes exist. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 228064 head b5976f579be3cd3ec9152f4c2007fd08c8f37148
-title: TASK-156592 lead-research: it keeps the opcode space aligned: 0xc2 lists exactly BIP 342's OP_SUC
-branch: t/TASK-156592/357324
-body_len: 1225
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-156592
-- lease: LSE-357324
-- graveyard (null result): graveyard/GRV-196122.md
-- lead: none
-- what_was_tried: Compared the OP_SUCCESSx list with BIP 342's. Read only; nothing of the pinned projects was built or run.
+- what_was_tried: Checked the opcode list and the context rationale. Read only; nothing of the pinned projects was built or run.
 - where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
-- reus
+-
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -185,43 +139,20 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 228065 head 1c52d3362caf906faee147dd537ee7a681552017
-title: TASK-156549 lead-research: the premise is outside the drafts: 0xc2 defines no OP_CHECKSIGFROMSTAC
-branch: t/TASK-156549/357327
-body_len: 1290
+===== PR 228190 head c7cd9f1dd690ba5f2275df2ebaf3406a3c32a473
+title: TASK-156687 lead-research: outside the draft: 0xc2 defines neither OP_CAT nor OP_PAIRCOMMIT; it o
+branch: t/TASK-156687/357638
+body_len: 1311
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-156549
-- lease: LSE-357327
-- graveyard (null result): graveyard/GRV-196123.md
+- task: TASK-156687
+- lease: LSE-357638
+- graveyard (null result): graveyard/GRV-196262.md
 - lead: none
-- what_was_tried: Checked for any opcode that verifies a signature over a stack value. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to 
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 228066 head 84572a578947018c26f71ed7aa120bec8e19384e
-title: TASK-156548 lead-research: there is no such trade-off in the pinned drafts: 0xc2 has no CSFS, and
-branch: t/TASK-156548/357334
-body_len: 1258
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-156548
-- lease: LSE-357334
-- graveyard (null result): graveyard/GRV-196124.md
-- lead: none
-- what_was_tried: Checked the context rule and the state requirement. Read only; nothing of the pinned projects was built or run.
+- what_was_tried: Read the draft's constraints on future opcodes. Read only; nothing of the pinned projects was built or run.
 - where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
-
+- re
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -232,19 +163,89 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 228067 head 6695692d065502165b48df50d570f0e35c0c85ae
-title: TASK-156563 lead-research: yes, if a signer reused the state: codesep_pos is part of the signed m
-branch: t/TASK-156563/357339
-body_len: 1280
+===== PR 228191 head 6a390bf4d3979f2eecac2eac994b680a424bfd23
+title: TASK-156686 lead-research: the draft defines neither opcode; under its rules a digest opcode read
+branch: t/TASK-156686/357644
+body_len: 1287
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-156563
-- lease: LSE-357339
-- graveyard (null result): graveyard/GRV-196125.md
+- task: TASK-156686
+- lease: LSE-357644
+- graveyard (null result): graveyard/GRV-196263.md
 - lead: none
-- what_was_tried: Traced two messages for one transaction that differ only in codesep_pos. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects
+- what_was_tried: Applied the draft's future-opcode rules to the described design. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be b
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+===== PR 228194 head 49e2f23e1bb08904ffb598f04b09ace42767c1fc
+title: TASK-156714 lead-research: yes, by design: a non-empty key of any length other than 32, 48 and 66
+branch: t/TASK-156714/357670
+body_len: 1268
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-156714
+- lease: LSE-357670
+- graveyard (null result): graveyard/GRV-196264.md
+- lead: none
+- what_was_tried: Read the unknown key type rule and its policy counterpart. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built o
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+===== PR 228195 head 90ff5fddc7c40cee7e8fc916331dca8dbea2439f
+title: TASK-156736 lead-research: yes in principle: the key type is chosen from the runtime length of th
+branch: t/TASK-156736/357694
+body_len: 1265
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-156736
+- lease: LSE-357694
+- graveyard (null result): graveyard/GRV-196265.md
+- lead: none
+- what_was_tried: Read the length-based dispatch and the prefix remark. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+===== PR 228196 head 9e4aeb732f2414b1ad7dd8f998fd70f55e0d4089
+title: TASK-156747 lead-research: yes: n = 2147483647 is 4 bytes, so OP_CHECKSIGADD accepts it and pushe
+branch: t/TASK-156747/357710
+body_len: 1270
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-156747
+- lease: LSE-357710
+- graveyard (null result): graveyard/GRV-196266.md
+- lead: none
+- what_was_tried: Encoded both values and traced two chained checks. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
+-
 --- shrincs-gate success
 shrincs-gate: success
 ```
