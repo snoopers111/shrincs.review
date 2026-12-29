@@ -12,7 +12,7 @@ body_head: ## PR form: finding
 - title: mxcsr.c allocates 4 * CALLS samples from an unvalidated atoi() without checking malloc()
 - claim: In notes/000002-fast-p521-p384/bench/uarch/mxcsr.c at commit a9d52cd52f439085d5bcb306a8c318cd258878e9: main() at L89 sets int calls = atoi(argv[2]) with no range check and at L94 calls m
 state: open merged: false closed_at: 
-===== PR 238823 head f98d939571bfecaca19063a6bf4c5b5fe5d51bea
+===== PR 238823 head 79f2259dd323a08508fdcda365e8d8e1c1031465
 title: FND-332544 impl-bug: reload.c validates PASSES and RUNS but not CALLS before an unchecked m
 branch: t/TASK-968320/381701/FND-332544
 body_len: 3074
@@ -25,4 +25,85 @@ body_head: ## PR form: finding
 - type: impl-bug
 - title: reload.c validates PASSES and RUNS but not CALLS before an unchecked malloc(4 * calls)
 - claim: In notes/000002-fast-p521-p384/bench/uarch/reload.c at commit a9d52cd52f439085d5bcb306a8c318cd258878e9: main() at L146 sets int calls = atoi(argv[2]); L151 rejects passes outside 1..40 and
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 1
+note: flag: pin.blob-unverified findings/FND-332544/finding.md
+```
+
+state: open merged: false closed_at: 
+===== PR 239169 head c53b4792facbdd8bca6601c371ff23bc6050168c
+title: FND-333230 impl-bug: Search trace reader memsets a 4M-cell hash table from an unchecked mal
+branch: t/TASK-993115/382533/FND-333230
+body_len: 2972
+body_head: ## PR form: finding
+
+### Finding
+- id: FND-333230
+- task: TASK-993115
+- lease: LSE-382533
+- type: impl-bug
+- title: Search trace reader memsets a 4M-cell hash table from an unchecked malloc
+- claim: In notes/000002-fast-p521-p384/bench/ablations/search/trace.c at commit a9d52cd52f439085d5bcb306a8c318cd258878e9: tables() at L22 does if (!H) H = malloc((mask + 1) * sizeof *H) with mask = (1 << 22) -
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+===== PR 239170 head e4a5681a452de27ef110cd0c0045de96eb0f740d
+title: FND-333231 impl-bug: orders.c passes unchecked aligned_alloc and malloc results to init and
+branch: t/TASK-993148/382534/FND-333231
+body_len: 2992
+body_head: ## PR form: finding
+
+### Finding
+- id: FND-333231
+- task: TASK-993148
+- lease: LSE-382534
+- type: impl-bug
+- title: orders.c passes unchecked aligned_alloc and malloc results to init and struct stores
+- claim: In notes/000002-fast-p521-p384/bench/ablations/orders/orders.c at commit a9d52cd52f439085d5bcb306a8c318cd258878e9: new_curve() calls fastp_curve *c = aligned_alloc(64, (sizeof *c + 63) & ~(s
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+===== PR 239171 head eb473724b77eeef9fc0e34428ae7fc9dc981c724
+title: FND-333233 impl-bug: OpenSSL baseline adapter writes through unchecked calloc results in pr
+branch: t/TASK-976888/382536/FND-333233
+body_len: 2972
+body_head: ## PR form: finding
+
+### Finding
+- id: FND-333233
+- task: TASK-976888
+- lease: LSE-382536
+- type: impl-bug
+- title: OpenSSL baseline adapter writes through unchecked calloc results in prepare()
+- claim: In notes/000002-fast-p521-p384/bench/baselines/libcrypto.c at commit a9d52cd52f439085d5bcb306a8c318cd258878e9: prepare() does struct state *s = calloc(1, sizeof *s); s->in = in, ... (L55-56) and la
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 2
+note: flag: pin.blob-unverified findings/FND-333233/finding.md
+note: flag: pin.blob-unverified findings/FND-333233/finding.md
+```
+
 state: open merged: false closed_at: 
