@@ -1,88 +1,40 @@
-===== PR 231339 head b05fbc3a6553692fd72feb21e93fe5db97e2f9a2
-title: TASK-160666 lead-research: leaf versions are the 128 even values of c[0] & 0xfe; with the low bit
-branch: t/TASK-160666/364181
-body_len: 1251
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-160666
-- lease: LSE-364181
-- graveyard (null result): graveyard/GRV-199366.md
-- lead: none
-- what_was_tried: Mapped all control bytes to outcomes under both flag sets. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built o
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 231340 head 8ed9a40f8db0af7a9105fe9da1162288c095179a
-title: TASK-161855 lead-research: unchanged: witness sigops are counted only for version-0 programs, so
-branch: t/TASK-161855/364183
-body_len: 1252
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-161855
-- lease: LSE-364183
-- graveyard (null result): graveyard/GRV-199367.md
-- lead: none
-- what_was_tried: Traced a 0xc2 witness through the sigop counting. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
-- 
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 231342 head 710b87a9a7778514598737c6eea1ae2c85dbb8f7
-title: TASK-153918 lead-research: no false alarms from Hashstone itself: it is a buried height deploymen
-branch: t/TASK-153918/364185
-body_len: 1222
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-153918
-- lease: LSE-364185
-- graveyard (null result): graveyard/GRV-199368.md
-- lead: none
-- what_was_tried: Checked whether Hashstone uses a version bit. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
-- reus
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 231344 head 54630775d9ce1024f8f994149aad20714ec2307a
-title: TASK-161821 lead-research: the same as for any soft fork: unupgraded miners do not relay or mine
-branch: t/TASK-161821/364259
+===== PR 231720 head e9706445368da3df94e7cd50362d7866153eef8a
+title: TASK-160604 lead-research: yes: TapLeaf and TapBranch are BIP 340 tagged hashes with different ta
+branch: t/TASK-160604/364697
 body_len: 1232
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-161821
-- lease: LSE-364259
-- graveyard (null result): graveyard/GRV-199369.md
+- task: TASK-160604
+- lease: LSE-364697
+- graveyard (null result): graveyard/GRV-199684.md
 - lead: none
-- what_was_tried: Compared SPV assumptions with the soft-fork model. Read only; nothing of the pinned projects was built or run.
+- what_was_tried: Compared the preimages of both hashes. Read only; nothing of the pinned projects was built or run.
 - where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
--
+- reusable_pa
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2026-12-29T01:10:10Z
+===== PR 231900 head 0f46fa9b0b2226314906045f37e1b0c034d67c14
+title: TASK-159184 lead-research: they are coupled on purpose: one buried deployment turns on SCRIPT_VER
+branch: t/TASK-159184/364700
+body_len: 1250
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-159184
+- lease: LSE-364700
+- graveyard (null result): graveyard/GRV-199685.md
+- lead: none
+- what_was_tried: Followed both flags through block and mempool paths. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -93,20 +45,19 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 231345 head 2bef333febaeaf5ae3fe68e5bd26e6a4364a8cd6
-title: TASK-156830 lead-research: no conflict: bip-tapscript-c2 defines only secp256k1, P-521 and SHRINC
-branch: t/TASK-156830/364262
-body_len: 1239
+===== PR 231901 head 0aff3640116629e81f5e96f754f8b16495f479fc
+title: TASK-153908 lead-research: no edge problem: regtest sets HashstoneHeight 1, so the genesis block
+branch: t/TASK-153908/364703
+body_len: 1232
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-156830
-- lease: LSE-364262
-- graveyard (null result): graveyard/GRV-199370.md
+- task: TASK-153908
+- lease: LSE-364703
+- graveyard (null result): graveyard/GRV-199686.md
 - lead: none
-- what_was_tried: Checked whether ML-DSA is a defined key type. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
-- reus
+- what_was_tried: Compared the height with the other buried deployments. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or ru
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -117,20 +68,20 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 231347 head a58c3a8da68271251722a07573a0156e254fca93
-title: TASK-159836 lead-research: yes: the reference computes tagged_hash as SHA256(SHA256(tag) || SHA25
-branch: t/TASK-159836/364189
-body_len: 1210
+===== PR 231903 head 20132c16c3be5d081d618bfd575e958df13f854b
+title: TASK-159207 lead-research: at this pin yes: the mempool clears the P2MR flags before activation e
+branch: t/TASK-159207/364706
+body_len: 1237
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-159836
-- lease: LSE-364189
-- graveyard (null result): graveyard/GRV-199371.md
+- task: TASK-159207
+- lease: LSE-364706
+- graveyard (null result): graveyard/GRV-199687.md
 - lead: none
-- what_was_tried: Read the reference tagged hash. Read only; nothing of the pinned projects was built or run.
+- what_was_tried: Compared both pins for a non-standard mempool. Read only; nothing of the pinned projects was built or run.
 - where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
-- reusable_parts: Sa
+- reu
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -141,20 +92,20 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 231349 head 22b1784eead5e870b54c38c776ced67d0555ca80
-title: TASK-159840 lead-research: BIP 360 states 128-bit collision and 256-bit preimage resistance for t
-branch: t/TASK-159840/364198
-body_len: 1227
+===== PR 231904 head 57bf6ff36cfc324792d36213deae1f4b320cfcf5
+title: TASK-161256 lead-research: they cannot be confused: libsecp521r1 marks infinity with an explicit
+branch: t/TASK-161256/364708
+body_len: 1235
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-159840
-- lease: LSE-364198
-- graveyard (null result): graveyard/GRV-199372.md
+- task: TASK-161256
+- lease: LSE-364708
+- graveyard (null result): graveyard/GRV-199688.md
 - lead: none
-- what_was_tried: Read the security section. Read only; nothing of the pinned projects was built or run.
+- what_was_tried: Checked how each represents infinity. Read only; nothing of the pinned projects was built or run.
 - where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
-- reusable_parts: Collisi
+- reusable_par
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -165,66 +116,18 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 231351 head f6dd2395b58cd95342c0866edbba48a75fd41fa3
-title: TASK-159847 lead-research: it cannot be reinterpreted: leaf and branch hashes use different BIP 3
-branch: t/TASK-159847/364212
-body_len: 1212
+===== PR 231906 head 78dcb7035cf62467de00ca488c75397fccf6a435
+title: TASK-160101 lead-research: it is a stated trade-off: each P-521 check adds exactly 201 witness by
+branch: t/TASK-160101/364711
+body_len: 1219
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-159847
-- lease: LSE-364212
-- graveyard (null result): graveyard/GRV-199373.md
+- task: TASK-160101
+- lease: LSE-364711
+- graveyard (null result): graveyard/GRV-199689.md
 - lead: none
-- what_was_tried: Compared the inputs of both tagged hashes. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
-- reusabl
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 231352 head 05a26d00980de308b9184299ff867a44aa0e7e01
-title: TASK-159848 lead-research: yes: P2MR uses the BIP 342 message unchanged, and every P2MR spend is
-branch: t/TASK-159848/364216
-body_len: 1220
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-159848
-- lease: LSE-364216
-- graveyard (null result): graveyard/GRV-199374.md
-- lead: none
-- what_was_tried: Traced the spend type for a P2MR input. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
-- reusable_p
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 231353 head d1bb31fb92ba0c0fa660ad7d3f9841928e20e590
-title: TASK-159852 lead-research: each input signs its own message type: P2MR inputs use the BIP 341/342
-branch: t/TASK-159852/364223
-body_len: 1225
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-159852
-- lease: LSE-364223
-- graveyard (null result): graveyard/GRV-199375.md
-- lead: none
-- what_was_tried: Checked which message each input type uses. Read only; nothing of the pinned projects was built or run.
+- what_was_tried: Read the rationale against the measurement. Read only; nothing of the pinned projects was built or run.
 - where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
 - reusab
 --- shrincs-gate success
@@ -237,20 +140,115 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 231355 head 3ae06ebce461ad5f6a069edef3785491b6094bf8
-title: TASK-159858 lead-research: the 10,000-byte limit does not apply: P2MR executes leaves under BIP 3
-branch: t/TASK-159858/364246
-body_len: 1205
+===== PR 231907 head 795089e412b461e88e8f4e4ec52a5ff554cbe6bf
+title: TASK-160111 lead-research: yes: the node recognizes 48- and 66-byte keys only when the leaf versi
+branch: t/TASK-160111/364723
+body_len: 1217
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-159858
-- lease: LSE-364246
-- graveyard (null result): graveyard/GRV-199443.md
+- task: TASK-160111
+- lease: LSE-364723
+- graveyard (null result): graveyard/GRV-199690.md
 - lead: none
-- what_was_tried: Checked where MAX_SCRIPT_SIZE is enforced. Read only; nothing of the pinned projects was built or run.
+- what_was_tried: Traced a 48-byte key in a 0xc0 leaf. Read only; nothing of the pinned projects was built or run.
 - where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
-- reusabl
+- reusable_part
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+===== PR 231908 head f31eab82a19b2ca99012bb46db57d6213de7a6c3
+title: TASK-160097 lead-research: bip-tapscript-c2 plans for it: 0xc2 keeps BIP 342's OP_SUCCESSx set, s
+branch: t/TASK-160097/364728
+body_len: 1263
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-160097
+- lease: LSE-364728
+- graveyard (null result): graveyard/GRV-199691.md
+- lead: none
+- what_was_tried: Read how future opcodes are meant to be added. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
+- reu
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+===== PR 231910 head c1f498198810eee578f21b1a3d5cb2a8a3bae250
+title: TASK-160093 lead-research: P2MR has no internal key to expose: BIP 360 removes it and the tap twe
+branch: t/TASK-160093/364733
+body_len: 1237
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-160093
+- lease: LSE-364733
+- graveyard (null result): graveyard/GRV-199692.md
+- lead: none
+- what_was_tried: Checked what a Taproot-only opcode would read in P2MR. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or ru
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+===== PR 231912 head 3a15c7e636b1f88ba389516e7b5d4f25e7a6fcbe
+title: TASK-160116 lead-research: no separate cap is needed: each input's budget is 50 plus its witness
+branch: t/TASK-160116/364737
+body_len: 1225
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-160116
+- lease: LSE-364737
+- graveyard (null result): graveyard/GRV-199693.md
+- lead: none
+- what_was_tried: Bounded per-block work by the per-input budgets. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
+- r
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+===== PR 231914 head e3ad748939e16ea6ce6008221159393eb3f0aabf
+title: TASK-159968 lead-research: 750 applies only to 48-byte SHRINCS keys: a 32-byte key is always char
+branch: t/TASK-159968/364745
+body_len: 1236
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-159968
+- lease: LSE-364745
+- graveyard (null result): graveyard/GRV-199694.md
+- lead: none
+- what_was_tried: Traced a 32-byte key with sig[0] = 0xff. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
+- reusable_
 --- shrincs-gate success
 shrincs-gate: success
 ```
