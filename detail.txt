@@ -21,7 +21,7 @@ errors: 0
 flags: 0
 ```
 
-state: open merged: false closed_at: 
+state: closed merged: true closed_at: 2026-12-29T12:54:34Z
 ===== PR 236708 head c243a3cf487e503df7effefb5554b5f0bd1d3597
 title: TASK-160223 lead-research: yes: the initial stack loop rejects any element above MaxScriptElement
 branch: t/TASK-160223/376278
@@ -45,7 +45,7 @@ errors: 0
 flags: 0
 ```
 
-state: open merged: false closed_at: 
+state: closed merged: true closed_at: 2026-12-29T12:54:34Z
 ===== PR 236710 head 67e85405a027ccf442433b99968d7e7f927d2e8c
 title: TASK-160227 lead-research: as BIP342: OP_IF in tapscript fails with TAPSCRIPT_MINIMALIF for any a
 branch: t/TASK-160227/376283
@@ -69,7 +69,7 @@ errors: 0
 flags: 0
 ```
 
-state: open merged: false closed_at: 
+state: closed merged: true closed_at: 2026-12-29T12:54:34Z
 ===== PR 236712 head 0b54425a901bfcf00f1d1e36010b195e4cf683b7
 title: TASK-160234 lead-research: yes: OP_CHECKSIG checks stack.size() < 2 before reading sig and pubkey
 branch: t/TASK-160234/376301
@@ -117,7 +117,7 @@ errors: 0
 flags: 0
 ```
 
-state: open merged: false closed_at: 
+state: closed merged: true closed_at: 2026-12-29T12:54:34Z
 ===== PR 236701 head 8f847cddc6a7080904019843cbdbd7adc386ae19
 title: TASK-964374 lead-research: yes: each GET unit ends in a reduction to a number below p (avx2 'as a
 branch: t/TASK-964374/376268
@@ -141,7 +141,7 @@ errors: 0
 flags: 0
 ```
 
-state: open merged: false closed_at: 
+state: closed merged: true closed_at: 2026-12-29T12:54:34Z
 ===== PR 236697 head 6ee86c426981bf8111c3297c37e580dddad1e466
 title: TASK-968639 lead-research: yes: with away, an even k' below 256 is replaced by k' + n, and the ge
 branch: t/TASK-968639/376265
@@ -164,7 +164,7 @@ errors: 0
 flags: 0
 ```
 
-state: open merged: false closed_at: 
+state: closed merged: true closed_at: 2026-12-29T12:54:34Z
 ===== PR 236702 head 826021391deba8a358130a1c6c609f771b8eec6f
 title: TASK-971145 lead-research: by construction yes: SCAN, LOAD, STORE, DIGITS and INVERT load short p
 branch: t/TASK-971145/376270
@@ -188,7 +188,7 @@ errors: 0
 flags: 0
 ```
 
-state: open merged: false closed_at: 
+state: closed merged: true closed_at: 2026-12-29T12:54:34Z
 ===== PR 236698 head 97c076483ee4adebffbc6585bcd97dfd822276af
 title: TASK-974516 lead-research: the scratch space w is the first field of the Go structs so that the a
 branch: t/TASK-974516/376266
@@ -211,7 +211,7 @@ errors: 0
 flags: 0
 ```
 
-state: open merged: false closed_at: 
+state: closed merged: true closed_at: 2026-12-29T12:54:34Z
 ===== PR 236703 head 68cc38aa3899731053c547ae5ffe4c7cc850b086
 title: TASK-976989 lead-research: bounded: columns384.go builds the biased subtractions as sums and oppo
 branch: t/TASK-976989/376273
@@ -235,7 +235,7 @@ flags: 1
 note: flag: pin.blob-unverified graveyard/GRV-204557.md
 ```
 
-state: open merged: false closed_at: 
+state: closed merged: true closed_at: 2026-12-29T12:54:34Z
 ===== PR 236696 head f20c571eca1b1ed618ad0777b9fad262d4ccb238
 title: TASK-993381 lead-research: deliberate, not dead: architecturally STMXCSR overwrites the slot, but
 branch: t/TASK-993381/376263
@@ -259,4 +259,4 @@ flags: 1
 note: flag: pin.blob-unverified graveyard/GRV-204552.md
 ```
 
-state: open merged: false closed_at: 
+state: closed merged: true closed_at: 2026-12-29T12:54:34Z
