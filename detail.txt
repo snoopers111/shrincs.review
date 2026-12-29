@@ -1,16 +1,110 @@
-===== PR 237163 head 17fdb0d9b8ac9097576d5efa49baec0a1f72a9d2
-title: FND-328675 vector-gap: The shared 0xc2 and P2MR script vectors fix lock time, sequence and ve
-branch: t/TASK-993610/377442/FND-328675
-body_len: 3564
+===== PR 238442 head 5a65af007b4ea771e89d4f50f666f189285b800e
+title: FND-331708 impl-bug: C benchmark qsort comparator in bench.c returns nonzero for equal samp
+branch: t/TASK-971422/380740/FND-331708
+body_len: 3548
 body_head: ## PR form: finding
 
 ### Finding
-- id: FND-328675
-- task: TASK-993610
-- lease: LSE-377442
-- type: vector-gap
-- title: The shared 0xc2 and P2MR script vectors fix lock time, sequence and version and never run a timelock opcode
-- claim: In the pinned shared script vector file, every one of the 168 transactions has version 2, lock time 0 and one input sequence of 0 (170 inputs in total), every spent 
+- id: FND-331708
+- task: TASK-971422
+- lease: LSE-380740
+- type: impl-bug
+- title: C benchmark qsort comparator in bench.c returns nonzero for equal samples
+- claim: In notes/000002-fast-p521-p384/code/small/tests/bench.c at commit a9d52cd52f439085d5bcb306a8c318cd258878e9, less() at line 15 returns -1 when the first double is smaller than the second and 1 otherwise
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+===== PR 238443 head 06d78af21c8095cae4cd84fbe8c599032de147b5
+title: FND-331709 impl-bug: public-input benchmark qsort comparator in bench_public.c returns nonz
+branch: t/TASK-968993/380741/FND-331709
+body_len: 3605
+body_head: ## PR form: finding
+
+### Finding
+- id: FND-331709
+- task: TASK-968993
+- lease: LSE-380741
+- type: impl-bug
+- title: public-input benchmark qsort comparator in bench_public.c returns nonzero for equal samples
+- claim: In notes/000002-fast-p521-p384/code/small/tools/bench_public.c at commit a9d52cd52f439085d5bcb306a8c318cd258878e9, less() at line 21 returns -1 when the first double is smaller than t
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+===== PR 238444 head 6995e76142ac7f85b91811c7ae57a390beb026f2
+title: FND-331711 impl-bug: tuning benchmark qsort comparator in wait.c returns nonzero for equal
+branch: t/TASK-971471/380743/FND-331711
+body_len: 3568
+body_head: ## PR form: finding
+
+### Finding
+- id: FND-331711
+- task: TASK-971471
+- lease: LSE-380743
+- type: impl-bug
+- title: tuning benchmark qsort comparator in wait.c returns nonzero for equal samples
+- claim: In notes/000002-fast-p521-p384/bench/tuning/wait.c at commit a9d52cd52f439085d5bcb306a8c318cd258878e9, less() at line 34 returns -1 when the first double is smaller than the second and 1 otherwise.
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 1
+note: flag: pin.blob-unverified findings/FND-331711/finding.md
+```
+
+state: open merged: false closed_at: 
+===== PR 238445 head b5f88c962f2e4694a2b13f7a7f17b921a5406270
+title: FND-331712 impl-bug: AArch64 DIT benchmark qsort comparator in a64_dit.c returns nonzero fo
+branch: t/TASK-968690/380746/FND-331712
+body_len: 3586
+body_head: ## PR form: finding
+
+### Finding
+- id: FND-331712
+- task: TASK-968690
+- lease: LSE-380746
+- type: impl-bug
+- title: AArch64 DIT benchmark qsort comparator in a64_dit.c returns nonzero for equal samples
+- claim: In notes/000002-fast-p521-p384/bench/uarch/a64_dit.c at commit a9d52cd52f439085d5bcb306a8c318cd258878e9, less() at line 27 returns -1 when the first double is smaller than the second and 1 
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 1
+note: flag: pin.blob-unverified findings/FND-331712/finding.md
+```
+
+state: open merged: false closed_at: 
+===== PR 238519 head 69980e3ace95e1f4e209ae2157ccfd42c68375a4
+title: FND-331966 impl-bug: Step tracer reads objdump output without a popen check and copies A64
+branch: t/TASK-975181/381013/FND-331966
+body_len: 3645
+body_head: ## PR form: finding
+
+### Finding
+- id: FND-331966
+- task: TASK-975181
+- lease: LSE-381013
+- type: impl-bug
+- title: Step tracer reads objdump output without a popen check and copies A64 lines into a 200-byte buffer
+- claim: In notes/000002-fast-p521-p384/code/small/tests/step_test.c at commit a9d52cd52f439085d5bcb306a8c318cd258878e9, read_listing() (L599-620) runs objdump through popen() at L606 a
 --- shrincs-gate success
 shrincs-gate: success
 ```
