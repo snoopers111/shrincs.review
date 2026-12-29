@@ -26,3 +26,27 @@ body_head: ## PR form: finding
 - title: reload.c validates PASSES and RUNS but not CALLS before an unchecked malloc(4 * calls)
 - claim: In notes/000002-fast-p521-p384/bench/uarch/reload.c at commit a9d52cd52f439085d5bcb306a8c318cd258878e9: main() at L146 sets int calls = atoi(argv[2]); L151 rejects passes outside 1..40 and
 state: open merged: false closed_at: 
+===== PR 239049 head e2cbb0183fa7f47beae42bdfe41b52860cba23b1
+title: FND-332996 impl-bug: image.c ignores fastp_init failure and prints a zero curve image with
+branch: t/TASK-993114/382251/FND-332996
+body_len: 3026
+body_head: ## PR form: finding
+
+### Finding
+- id: FND-332996
+- task: TASK-993114
+- lease: LSE-382251
+- type: impl-bug
+- title: image.c ignores fastp_init failure and prints a zero curve image with exit status 0
+- claim: In notes/000002-fast-p521-p384/proofs/NistP/Small/Text/image.c at commit a9d52cd52f439085d5bcb306a8c318cd258878e9, main() calls fastp_init(&storage, &w, atoi(argv[argc - 1]), 0) (L8) and igno
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 1
+note: flag: pin.blob-unverified findings/FND-332996/finding.md
+```
+
+state: open merged: false closed_at: 
