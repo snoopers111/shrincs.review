@@ -22,7 +22,7 @@ flags: 0
 ```
 
 state: closed merged: true closed_at: 2026-12-29T02:00:23Z
-===== PR 232219 head 3934648f57194be111127ab13903ed8178c50509
+===== PR 232219 head 941bc9f4171d36996676ea4845a93192e75f570c
 title: TASK-162059 lead-research: unknown key sizes cost 50 and succeed, as in BIP 342, and bip-tapscrip
 branch: t/TASK-162059/365643
 body_len: 1234
@@ -36,6 +36,15 @@ body_head: ## PR form: lead-research deliverable
 - what_was_tried: Read the rules for unknown keys and future types. Read only; nothing of the pinned projects was built or run.
 - where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
 - 
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
 state: open merged: false closed_at: 
 ===== PR 232220 head 4eb9017cb4d9c436b9f0ca0a4c5ffe8618ff8f6c
 title: TASK-162046 lead-research: consistent by design: p2mr_sighash passes no annex, and the crate's ve
@@ -61,7 +70,7 @@ flags: 0
 ```
 
 state: closed merged: true closed_at: 2026-12-29T02:09:32Z
-===== PR 232221 head 3f02ae13e91cd898972336d304b3589d5b7dd880
+===== PR 232221 head b91e3d560f0444d9850bb284bab8119ef6577bdf
 title: TASK-162230 lead-research: not at parity, and already recorded: the crate follows an older refere
 branch: t/TASK-162230/365646
 body_len: 1245
@@ -75,8 +84,17 @@ body_head: ## PR form: lead-research deliverable
 - what_was_tried: Compared the decoder's index width with BIP 363. Read only; nothing of the pinned projects was built or run.
 - where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
 - r
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
 state: open merged: false closed_at: 
-===== PR 232223 head 1ef7e04bdc45ef31fec4279795c4d643175c479b
+===== PR 232223 head 1007f298b91c9fde26fad71f80117d20750161ac
 title: TASK-160674 lead-research: no: compute_merkle_root visits each node once and is depth-capped at 1
 branch: t/TASK-160674/365647
 body_len: 1228
@@ -90,8 +108,17 @@ body_head: ## PR form: lead-research deliverable
 - what_was_tried: Counted hash calls per tree node. Read only; nothing of the pinned projects was built or run.
 - where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
 - reusable_parts: 
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
 state: open merged: false closed_at: 
-===== PR 232225 head 48212865ab34c8cb4a401dd7232e7eba87c40d30
+===== PR 232225 head 3d5bb3dfd829e2022642c63434aa03d9fab0dbe6
 title: TASK-160606 lead-research: the encoding matches P2TR script paths: P2MR uses the BIP 342 message,
 branch: t/TASK-160606/365648
 body_len: 1271
@@ -105,8 +132,17 @@ body_head: ## PR form: lead-research deliverable
 - what_was_tried: Compared spend_type for P2TR and P2MR script paths. Read only; nothing of the pinned projects was built or run.
 - where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
 
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
 state: open merged: false closed_at: 
-===== PR 232227 head 8f4f4c0f3bbad5a5269c851c3ec9e338c2e8aaab
+===== PR 232227 head 83844de526910940f148c240922bd004cf29af79
 title: TASK-160608 lead-research: the tapleaf hash covers only leaf version and script, so an opcode tha
 branch: t/TASK-160608/365658
 body_len: 1247
@@ -120,8 +156,17 @@ body_head: ## PR form: lead-research deliverable
 - what_was_tried: Checked what tapleaf_hash commits to. Read only; nothing of the pinned projects was built or run.
 - where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
 - reusable_par
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
 state: open merged: false closed_at: 
-===== PR 232272 head 8a16c7d37f00dfa3fbb7cd77bacb1879c964ca04
+===== PR 232272 head 2415ba890ee5d65280c25722b8351435b659fb0a
 title: TASK-160615 lead-research: BIP 360 states this trade-off: P2MR spends always reveal a script tree
 branch: t/TASK-160615/365673
 body_len: 1214
@@ -135,8 +180,17 @@ body_head: ## PR form: lead-research deliverable
 - what_was_tried: Read the privacy discussion. Read only; nothing of the pinned projects was built or run.
 - where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
 - reusable_parts: Accep
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
 state: open merged: false closed_at: 
-===== PR 232273 head debf11670d3511f087034ec8e7e1f05fa1c5d0a1
+===== PR 232273 head c17333a9fadc53fff68f016dac30038005961ddf
 title: TASK-160618 lead-research: the depth m and script length are visible in every P2MR spend, exactly
 branch: t/TASK-160618/365679
 body_len: 1232
@@ -150,8 +204,17 @@ body_head: ## PR form: lead-research deliverable
 - what_was_tried: Listed what a P2MR witness reveals. Read only; nothing of the pinned projects was built or run.
 - where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
 - reusable_parts
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
 state: open merged: false closed_at: 
-===== PR 232274 head 2f879d1c25055f70fe2969ad3f8046d51d9ec940
+===== PR 232274 head 9920c4b7c73531682859ac5104b27af8927fc6ad
 title: TASK-160622 lead-research: BIP 360 does not prescribe how wallets build trees, so tie-breaking is
 branch: t/TASK-160622/365683
 body_len: 1244
@@ -165,8 +228,17 @@ body_head: ## PR form: lead-research deliverable
 - what_was_tried: Looked for a normative tree-building rule. Read only; nothing of the pinned projects was built or run.
 - where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
 - reusabl
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
 state: open merged: false closed_at: 
-===== PR 232276 head c34f9a6d4a57afaeae4f09af55df7101042f36d8
+===== PR 232276 head bf6212c7c78a249a44e2cb8fe77058cf1d2c3247
 title: TASK-160627 lead-research: the same as in P2TR: if a wallet update changes leaf weights, revealed
 branch: t/TASK-160627/365690
 body_len: 1223
@@ -180,4 +252,13 @@ body_head: ## PR form: lead-research deliverable
 - what_was_tried: Checked whether the spec fixes tree shape. Read only; nothing of the pinned projects was built or run.
 - where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
 - reusabl
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
 state: open merged: false closed_at: 
