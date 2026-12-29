@@ -1,160 +1,92 @@
-===== PR 238613 head f97ff767a9d8a7497048372fcac8b84c0e858353
-title: FND-332117 impl-bug: faults.py divides os.cpu_count() eagerly, so setting JOBS cannot avoid
-branch: t/TASK-968371/381209/FND-332117
-body_len: 3539
+===== PR 238747 head de9db5c8fb7dda8ec5c9d21190a1ce80ebeb2107
+title: FND-332442 impl-bug: methods count.sh drops a file's CSV rows and exits 0 when clang fails,
+branch: t/TASK-968647/381580/FND-332442
+body_len: 3225
 body_head: ## PR form: finding
 
 ### Finding
-- id: FND-332117
-- task: TASK-968371
-- lease: LSE-381209
+- id: FND-332442
+- task: TASK-968647
+- lease: LSE-381580
 - type: impl-bug
-- title: faults.py divides os.cpu_count() eagerly, so setting JOBS cannot avoid a TypeError
-- claim: In notes/000002-fast-p521-p384/proofs/NistP/GoSmall/Trace/faults.py at commit a9d52cd52f439085d5bcb306a8c318cd258878e9, line 90 sizes its worker pool with int(os.environ.get('JOBS', max(1, os.
+- title: methods count.sh drops a file's CSV rows and exits 0 when clang fails, despite set -eu
+- claim: In notes/000002-fast-p521-p384/bench/ablations/methods/count.sh at commit a9d52cd52f439085d5bcb306a8c318cd258878e9, the script runs under #!/bin/sh with set -eu (L4) and, for each FILE arg
 --- shrincs-gate success
 shrincs-gate: success
 ```
 status: success
 reasons: ok
 errors: 0
-flags: 1
-note: flag: pin.blob-unverified findings/FND-332117/finding.md
+flags: 0
 ```
 
-state: open merged: false closed_at: 
-===== PR 238614 head 1453546a3ea05163a2911036f9a8f0cf986d2683
-title: FND-332118 impl-bug: faults_der.py divides os.cpu_count() without a None check and has no o
-branch: t/TASK-968989/381210/FND-332118
-body_len: 3443
+state: closed merged: true closed_at: 2026-12-29T18:47:41Z
+===== PR 238821 head 56678908d0a8de6e67cf2b627729759eb9a7acd4
+title: FND-332541 impl-bug: bench.c writes through unchecked aligned_alloc and realloc results siz
+branch: t/TASK-971172/381698/FND-332541
+body_len: 3343
 body_head: ## PR form: finding
 
 ### Finding
-- id: FND-332118
-- task: TASK-968989
-- lease: LSE-381210
+- id: FND-332541
+- task: TASK-971172
+- lease: LSE-381698
 - type: impl-bug
-- title: faults_der.py divides os.cpu_count() without a None check and has no override
-- claim: In notes/000002-fast-p521-p384/proofs/NistP/GoSmall/Words/faults_der.py at commit a9d52cd52f439085d5bcb306a8c318cd258878e9, line 24 sizes its worker pool with ThreadPoolExecutor(os.cpu_count() // 4
+- title: bench.c writes through unchecked aligned_alloc and realloc results sized from -L or sysfs
+- claim: In notes/000002-fast-p521-p384/bench/bench.c at commit a9d52cd52f439085d5bcb306a8c318cd258878e9: The cache set-up at L600-611 takes the L2 size in KiB from -L or from /sys/.../index2/si
 --- shrincs-gate success
 shrincs-gate: success
 ```
 status: success
 reasons: ok
 errors: 0
-flags: 1
-note: flag: pin.blob-unverified findings/FND-332118/finding.md
+flags: 2
+note: flag: pin.blob-unverified findings/FND-332541/finding.md
+note: flag: pin.blob-unverified findings/FND-332541/finding.md
 ```
 
 state: open merged: false closed_at: 
-===== PR 238616 head 46bec709f870a004e39138caab855a1d4fdf9b73
-title: FND-332119 impl-bug: refused.py divides os.cpu_count() eagerly, so setting JOBS cannot avoi
-branch: t/TASK-974590/381211/FND-332119
-body_len: 3499
+===== PR 238822 head 6925055aaa0af2227e4535219659bb82bf8522ef
+title: FND-332542 impl-bug: mxcsr.c allocates 4 * CALLS samples from an unvalidated atoi() without
+branch: t/TASK-968314/381699/FND-332542
+body_len: 3157
 body_head: ## PR form: finding
 
 ### Finding
-- id: FND-332119
-- task: TASK-974590
-- lease: LSE-381211
+- id: FND-332542
+- task: TASK-968314
+- lease: LSE-381699
 - type: impl-bug
-- title: refused.py divides os.cpu_count() eagerly, so setting JOBS cannot avoid a TypeError
-- claim: In notes/000002-fast-p521-p384/proofs/NistP/GoSmall/gate/refused.py at commit a9d52cd52f439085d5bcb306a8c318cd258878e9, line 31 sizes its worker pool with int(os.environ.get('JOBS', max(1, os
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 1
-note: flag: pin.blob-unverified findings/FND-332119/finding.md
-```
-
+- title: mxcsr.c allocates 4 * CALLS samples from an unvalidated atoi() without checking malloc()
+- claim: In notes/000002-fast-p521-p384/bench/uarch/mxcsr.c at commit a9d52cd52f439085d5bcb306a8c318cd258878e9: main() at L89 sets int calls = atoi(argv[2]) with no range check and at L94 calls m
 state: open merged: false closed_at: 
-===== PR 238617 head 634b72391b99d4bfde2f557f9232488a8dd3f360
-title: FND-332120 impl-bug: mutants.py divides os.cpu_count() eagerly, so setting JOBS cannot avoi
-branch: t/TASK-977138/381212/FND-332120
-body_len: 3481
+===== PR 238823 head f98d939571bfecaca19063a6bf4c5b5fe5d51bea
+title: FND-332544 impl-bug: reload.c validates PASSES and RUNS but not CALLS before an unchecked m
+branch: t/TASK-968320/381701/FND-332544
+body_len: 3074
 body_head: ## PR form: finding
 
 ### Finding
-- id: FND-332120
-- task: TASK-977138
-- lease: LSE-381212
+- id: FND-332544
+- task: TASK-968320
+- lease: LSE-381701
 - type: impl-bug
-- title: mutants.py divides os.cpu_count() eagerly, so setting JOBS cannot avoid a TypeError
-- claim: In notes/000002-fast-p521-p384/proofs/sail/mutants.py at commit a9d52cd52f439085d5bcb306a8c318cd258878e9, line 70 sizes its worker pool with int(os.environ.get('JOBS', os.cpu_count() // 4 or 
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 1
-note: flag: pin.blob-unverified findings/FND-332120/finding.md
-```
-
+- title: reload.c validates PASSES and RUNS but not CALLS before an unchecked malloc(4 * calls)
+- claim: In notes/000002-fast-p521-p384/bench/uarch/reload.c at commit a9d52cd52f439085d5bcb306a8c318cd258878e9: main() at L146 sets int calls = atoi(argv[2]); L151 rejects passes outside 1..40 and
 state: open merged: false closed_at: 
-===== PR 238618 head 7430e3bcf3d93a6444bce287961f763d33ef8586
-title: FND-332121 impl-bug: sysv_faults.py divides os.cpu_count() eagerly, so setting JOBS cannot
-branch: t/TASK-968986/381213/FND-332121
-body_len: 3463
+===== PR 238933 head 4f3d6e63af916a18f8d9c8721366f4ac657e9334
+title: FND-332766 impl-bug: Inversion ablation fills static big slow[99] from slow.txt without a b
+branch: t/TASK-968313/381967/FND-332766
+body_len: 3035
 body_head: ## PR form: finding
 
 ### Finding
-- id: FND-332121
-- task: TASK-968986
-- lease: LSE-381213
+- id: FND-332766
+- task: TASK-968313
+- lease: LSE-381967
 - type: impl-bug
-- title: sysv_faults.py divides os.cpu_count() eagerly, so setting JOBS cannot avoid a TypeError
-- claim: In notes/000002-fast-p521-p384/proofs/tools/sysv_faults.py at commit a9d52cd52f439085d5bcb306a8c318cd258878e9, line 179 sizes its worker pool with int(os.environ.get('JOBS', os.cpu_count(
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 1
-note: flag: pin.blob-unverified findings/FND-332121/finding.md
-```
-
-state: open merged: false closed_at: 
-===== PR 238686 head 1a15c0105e9407b7509abe7ee7160f295c2ecf1e
-title: FND-332204 impl-bug: reach.c writes code into an unchecked executable mmap
-branch: t/TASK-968663/381297/FND-332204
-body_len: 3097
-body_head: ## PR form: finding
-
-### Finding
-- id: FND-332204
-- task: TASK-968663
-- lease: LSE-381297
-- type: impl-bug
-- title: reach.c writes code into an unchecked executable mmap
-- claim: In notes/000002-fast-p521-p384/bench/clock/reach.c at commit a9d52cd52f439085d5bcb306a8c318cd258878e9: At line 29 main() calls mmap(0, N * ROOM, PROT_READ | PROT_WRITE | PROT_EXEC, ...) and stores the result in code. Noth
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 1
-note: flag: pin.blob-unverified findings/FND-332204/finding.md
-```
-
-state: open merged: false closed_at: 
-===== PR 238688 head b9e894e107cdad83ed7a19db0f39d70e35d59cdc
-title: FND-332240 impl-bug: guard_test.c uses its two mmap results without checking MAP_FAILED
-branch: t/TASK-968657/381368/FND-332240
-body_len: 3182
-body_head: ## PR form: finding
-
-### Finding
-- id: FND-332240
-- task: TASK-968657
-- lease: LSE-381368
-- type: impl-bug
-- title: guard_test.c uses its two mmap results without checking MAP_FAILED
-- claim: In notes/000002-fast-p521-p384/code/small/tests/guard_test.c at commit a9d52cd52f439085d5bcb306a8c318cd258878e9: place() at L30 sets r->at = (uint8_t *)mmap(0, ROOM + 2 * page, PROT_NONE, ...) + page and then
+- title: Inversion ablation fills static big slow[99] from slow.txt without a bound
+- claim: In notes/000002-fast-p521-p384/bench/ablations/methods/invert.h at commit a9d52cd52f439085d5bcb306a8c318cd258878e9: test_routine() declares static big slow[99] (L374), opens ../../../code/small/testda
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -165,19 +97,44 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 238689 head 6c32f76aab9ab2bf5f19c6abc83cdb7679d3347b
-title: FND-332241 impl-bug: AArch64 step oracle cpu-a64.c ignores a failed MAP_FIXED mmap and mall
-branch: t/TASK-968669/381369/FND-332241
-body_len: 3120
+===== PR 238937 head 98173b412cdae2b3836595661f9a08f6425834f5
+title: FND-332767 impl-bug: counted.c memsets and writes calloc and malloc results sized from SECO
+branch: t/TASK-968660/381968/FND-332767
+body_len: 3113
 body_head: ## PR form: finding
 
 ### Finding
-- id: FND-332241
-- task: TASK-968669
-- lease: LSE-381369
+- id: FND-332767
+- task: TASK-968660
+- lease: LSE-381968
 - type: impl-bug
-- title: AArch64 step oracle cpu-a64.c ignores a failed MAP_FIXED mmap and malloc
-- claim: In notes/000015-processor-model/test/bytes/step/cpu-a64.c at commit a9d52cd52f439085d5bcb306a8c318cd258878e9: main() at L22 calls mmap((void *)DATA, 0x3000, 3, MAP_FIXED | ...) and passes the result m t
+- title: counted.c memsets and writes calloc and malloc results sized from SECONDS without NULL checks
+- claim: In notes/000002-fast-p521-p384/bench/clock/counted.c at commit a9d52cd52f439085d5bcb306a8c318cd258878e9: In the together mode, n_steps = seconds * 1e6 / STEP_US is derived from the 
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 2
+note: flag: pin.blob-unverified findings/FND-332767/finding.md
+note: flag: pin.blob-unverified findings/FND-332767/finding.md
+```
+
+state: open merged: false closed_at: 
+===== PR 238939 head fa5d8b94054e02d65f20546b6ac6d9b1ad323c96
+title: FND-332770 impl-bug: executed-counts step.c passes an unchecked fopen() result to fwrite()
+branch: t/TASK-968969/381971/FND-332770
+body_len: 3006
+body_head: ## PR form: finding
+
+### Finding
+- id: FND-332770
+- task: TASK-968969
+- lease: LSE-381971
+- type: impl-bug
+- title: executed-counts step.c passes an unchecked fopen() result to fwrite()
+- claim: In notes/000002-fast-p521-p384/writeup/arguments/executed-counts/step.c at commit a9d52cd52f439085d5bcb306a8c318cd258878e9: After single-stepping the routine and comparing its result, main() runs FILE *fil
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -188,19 +145,19 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 238690 head 67b85f845040b3ca4b6e4ee3257c49a6c1329a37
-title: FND-332243 impl-bug: x86-64 step oracle cpu-x64.c ignores a failed RWX MAP_FIXED mmap and m
-branch: t/TASK-968629/381372/FND-332243
-body_len: 3151
+===== PR 238941 head 37d4abbc923b1fa0ff14e1884dd9ee3019111f84
+title: FND-332774 impl-bug: layouts.c writes through unchecked malloc and aligned_alloc results
+branch: t/TASK-975498/381975/FND-332774
+body_len: 2947
 body_head: ## PR form: finding
 
 ### Finding
-- id: FND-332243
-- task: TASK-968629
-- lease: LSE-381372
+- id: FND-332774
+- task: TASK-975498
+- lease: LSE-381975
 - type: impl-bug
-- title: x86-64 step oracle cpu-x64.c ignores a failed RWX MAP_FIXED mmap and malloc
-- claim: In notes/000015-processor-model/test/bytes/step/cpu-x64.c at commit a9d52cd52f439085d5bcb306a8c318cd258878e9: main() at L23 calls mmap((void *)DATA, 0x3000, 7, MAP_FIXED | ...), i.e. PROT_READ | PROT
+- title: layouts.c writes through unchecked malloc and aligned_alloc results
+- claim: In notes/000002-fast-p521-p384/bench/ablations/layouts/layouts.c at commit a9d52cd52f439085d5bcb306a8c318cd258878e9: new_form() does form *f = malloc(sizeof *f); *f = (form){...} (L128-129) without a NULL ch
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -208,6 +165,54 @@ status: success
 reasons: ok
 errors: 0
 flags: 0
+```
+
+state: open merged: false closed_at: 
+===== PR 238943 head 2cea7673a10cb6009119da19d213ce5737d9f3a9
+title: FND-332775 impl-bug: clock.c memsets unchecked malloc results that its own sampler later tr
+branch: t/TASK-975617/381976/FND-332775
+body_len: 2946
+body_head: ## PR form: finding
+
+### Finding
+- id: FND-332775
+- task: TASK-975617
+- lease: LSE-381976
+- type: impl-bug
+- title: clock.c memsets unchecked malloc results that its own sampler later treats as possibly NULL
+- claim: In notes/000002-fast-p521-p384/bench/clock/clock.c at commit a9d52cd52f439085d5bcb306a8c318cd258878e9: reserve() loops over cases and bins and does cells[c][b].clock = malloc(CAP * 4 
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 1
+note: flag: pin.blob-unverified findings/FND-332775/finding.md
+```
+
+state: open merged: false closed_at: 
+===== PR 238944 head 73b43fba91e3782c687ec0aef9d996c0dbdea32e
+title: FND-332776 impl-bug: Benchmark adapter small.c writes through unchecked calloc results in p
+branch: t/TASK-975974/381977/FND-332776
+body_len: 2904
+body_head: ## PR form: finding
+
+### Finding
+- id: FND-332776
+- task: TASK-975974
+- lease: LSE-381977
+- type: impl-bug
+- title: Benchmark adapter small.c writes through unchecked calloc results in prepare()
+- claim: In notes/000002-fast-p521-p384/bench/small.c at commit a9d52cd52f439085d5bcb306a8c318cd258878e9: prepare() does struct state *s = calloc(1, sizeof *s); and s->in = in, s->n = n (L61-63), then for 
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 1
+note: flag: pin.blob-unverified findings/FND-332776/finding.md
 ```
 
 state: open merged: false closed_at: 
