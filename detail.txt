@@ -260,3 +260,263 @@ flags: 0
 ```
 
 state: closed merged: true closed_at: 2026-12-29T08:07:48Z
+===== PR 235204 head 9c37e787030c5405316e1bb9ef05d3b06eb7a904
+title: TASK-161834 lead-research: indexers on unupgraded backends see v2 outputs as unknown witness prog
+branch: t/TASK-161834/371738
+body_len: 1262
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-161834
+- lease: LSE-371738
+- graveyard (null result): graveyard/GRV-203171.md
+- lead: none
+- what_was_tried: Followed a P2MR spend through an unupgraded backend. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2026-12-29T08:43:36Z
+===== PR 235206 head 70fc2451139d9859ecae5c93eb2e866044e66d7d
+title: TASK-160193 lead-research: no standard transaction changes validity: before activation the standa
+branch: t/TASK-160193/371739
+body_len: 1265
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-160193
+- lease: LSE-371739
+- graveyard (null result): graveyard/GRV-203172.md
+- lead: none
+- what_was_tried: Checked which pre-activation spends a standard mempool can hold. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be b
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2026-12-29T08:43:36Z
+===== PR 235208 head 0728f9068e666eb7214f573ebe21fdb226f211ee
+title: TASK-159182 lead-research: consistent across reorgs: block flags come from each block's own heigh
+branch: t/TASK-159182/371741
+body_len: 1250
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-159182
+- lease: LSE-371741
+- graveyard (null result): graveyard/GRV-203173.md
+- lead: none
+- what_was_tried: Traced flags for blocks on both sides of a reorg. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
+- 
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2026-12-29T08:43:36Z
+===== PR 235209 head 95f60489428a272d07b79b4371b3b4eb7f725c82
+title: TASK-159296 lead-research: rest-r2 handles it: after a reorg the mempool re-checks entries agains
+branch: t/TASK-159296/371743
+body_len: 1254
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-159296
+- lease: LSE-371743
+- graveyard (null result): graveyard/GRV-203174.md
+- lead: none
+- what_was_tried: Followed a reorg that moves the tip below the activation height. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be b
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2026-12-29T08:43:36Z
+===== PR 235211 head f1168e2a7e4481884b9d28ea43bd97dca6291478
+title: TASK-158951 lead-research: a queued 0xc2 SHRINCS spend is only valid under the new rules; before
+branch: t/TASK-158951/371745
+body_len: 1252
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-158951
+- lease: LSE-371745
+- graveyard (null result): graveyard/GRV-203175.md
+- lead: none
+- what_was_tried: Checked what a reorg can change for a queued spend. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
+
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2026-12-29T08:43:37Z
+===== PR 235213 head b83b5bb2d1156c72e2f3d58ad3fa1e5e0616a559
+title: TASK-152242 lead-research: a stated trade-off, not an oversight: 201 is the witness bytes one P-5
+branch: t/TASK-152242/371746
+body_len: 1215
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-152242
+- lease: LSE-371746
+- graveyard (null result): graveyard/GRV-203176.md
+- lead: none
+- what_was_tried: Read both specs' cost statements. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
+- reusable_parts: 
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2026-12-29T08:43:36Z
+===== PR 235215 head 16b9f5242603d3dbae03a220c91fee71ab91a561
+title: TASK-102516 lead-research: yes in source: with native 128-bit integers secp256k1_u128_accum_u64 i
+branch: t/TASK-102516/371751
+body_len: 1272
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-102516
+- lease: LSE-371751
+- graveyard (null result): graveyard/GRV-203177.md
+- lead: none
+- what_was_tried: Read the native 128-bit helpers. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
+- reusable_parts: C
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2026-12-29T08:43:36Z
+===== PR 235216 head 934cbcc05864450ef1e1384135260ec947030c3c
+title: TASK-152206 lead-research: the spec allows it and shows equivalence: computing R' = s*G - e*P and
+branch: t/TASK-152206/371754
+body_len: 1229
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-152206
+- lease: LSE-371754
+- graveyard (null result): graveyard/GRV-203178.md
+- lead: none
+- what_was_tried: Checked both directions of the equivalence. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
+- reusab
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2026-12-29T08:43:36Z
+===== PR 235218 head 0708bc487cd48b3013b97e7c3060aed83e1fe981
+title: TASK-152319 lead-research: no divergence because 0x7e is always checked first: decode fails if bi
+branch: t/TASK-152319/371759
+body_len: 1235
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-152319
+- lease: LSE-371759
+- graveyard (null result): graveyard/GRV-203179.md
+- lead: none
+- what_was_tried: Compared both x extractions under the mask check. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
+- 
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2026-12-29T08:43:37Z
+===== PR 235219 head f5cf6a5b2e3a4eb649f40e1b4cae4518250169bd
+title: TASK-152415 lead-research: r and pk enter schnorr/challenge as separate framed parts in fixed ord
+branch: t/TASK-152415/371766
+body_len: 1237
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-152415
+- lease: LSE-371766
+- graveyard (null result): graveyard/GRV-203180.md
+- lead: none
+- what_was_tried: Wrote out the challenge transcript with r = pk. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or run.
+- re
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2026-12-29T08:43:36Z
+===== PR 235221 head 4118325c34a82d1d6024f183e56c85e0508c4540
+title: TASK-152404 lead-research: yes: an empty part still contributes u64(0), eight zero bytes, so part
+branch: t/TASK-152404/371770
+body_len: 1247
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-152404
+- lease: LSE-371770
+- graveyard (null result): graveyard/GRV-203182.md
+- lead: none
+- what_was_tried: Compared transcripts with empty parts in different positions. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be buil
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2026-12-29T08:43:36Z
