@@ -1,16 +1,16 @@
-===== PR 239379 head 1c1f14cfe7f56a59d0993c665abb0042850a5fde
-title: FND-333773 impl-bug: Hashstone secp521r1 keypair_sec and keypair_pub still clear the output
-branch: t/TASK-104019/383166/FND-333773
-body_len: 3960
+===== PR 239826 head 4df564c1db6d477e5a537b6b448cb48c459e78fc
+title: FND-333995 impl-bug: Hashstone secp521r1 Schnorr and adaptor signers still zero-fill failed
+branch: t/TASK-103093/383411/FND-333995
+body_len: 3900
 body_head: ## PR form: finding
 
 ### Finding
-- id: FND-333773
-- task: TASK-104019
-- lease: LSE-383166
+- id: FND-333995
+- task: TASK-103093
+- lease: LSE-383411
 - type: impl-bug
-- title: Hashstone secp521r1 keypair_sec and keypair_pub still clear the output before copying from the keypair
-- claim: At bitcoin-hashstone/bitcoin commit ef3f209768f628f0eea45066aed37f47af6f518e, src/secp521r1/p521/src/p521_impl.h reorders two entry points against accidental overlap: ec_pu
+- title: Hashstone secp521r1 Schnorr and adaptor signers still zero-fill failed outputs into well-formed signatures
+- claim: At bitcoin-hashstone/bitcoin commit ef3f209768f628f0eea45066aed37f47af6f518e, src/secp521r1/p521/src/p521_impl.h secp521r1_ec_pubkey_serialize fills a failed packed66 o
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -21,27 +21,26 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 238822 head c31b43fefb02e48401cf44532f4416344ac98a2b
-title: FND-332542 impl-bug: mxcsr.c allocates 4 * CALLS samples from an unvalidated atoi() without
-branch: t/TASK-968314/381699/FND-332542
-body_len: 3157
+===== PR 239859 head 800a14dcfc0f1f49e32081811fa821ad71750c88
+title: FND-335090 impl-bug: Hashstone secp521r1 ec_pubkey_create and keypair_create clear the outp
+branch: t/TASK-103434/384631/FND-335090
+body_len: 4027
 body_head: ## PR form: finding
 
 ### Finding
-- id: FND-332542
-- task: TASK-968314
-- lease: LSE-381699
+- id: FND-335090
+- task: TASK-103434
+- lease: LSE-384631
 - type: impl-bug
-- title: mxcsr.c allocates 4 * CALLS samples from an unvalidated atoi() without checking malloc()
-- claim: In notes/000002-fast-p521-p384/bench/uarch/mxcsr.c at commit a9d52cd52f439085d5bcb306a8c318cd258878e9: main() at L89 sets int calls = atoi(argv[2]) with no range check and at L94 calls m
+- title: Hashstone secp521r1 ec_pubkey_create and keypair_create clear the output before reading the secret key
+- claim: At bitcoin-hashstone/bitcoin commit ef3f209768f628f0eea45066aed37f47af6f518e, src/secp521r1/p521/src/p521_impl.h reorders ec_pubkey_parse (L297-300) and ec_pubkey_tweak_add
 --- shrincs-gate success
 shrincs-gate: success
 ```
 status: success
 reasons: ok
 errors: 0
-flags: 1
-note: flag: pin.blob-unverified findings/FND-332542/finding.md
+flags: 0
 ```
 
-state: closed merged: true closed_at: 2026-12-29T19:55:39Z
+state: open merged: false closed_at: 
