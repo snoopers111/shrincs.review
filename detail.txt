@@ -60,7 +60,7 @@ errors: 0
 flags: 0
 ```
 
-state: open merged: false closed_at: 
+state: closed merged: true closed_at: 2026-12-29T02:09:32Z
 ===== PR 232221 head 3f02ae13e91cd898972336d304b3589d5b7dd880
 title: TASK-162230 lead-research: not at parity, and already recorded: the crate follows an older refere
 branch: t/TASK-162230/365646
