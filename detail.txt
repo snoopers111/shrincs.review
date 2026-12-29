@@ -1,16 +1,160 @@
-===== PR 238442 head 5a65af007b4ea771e89d4f50f666f189285b800e
-title: FND-331708 impl-bug: C benchmark qsort comparator in bench.c returns nonzero for equal samp
-branch: t/TASK-971422/380740/FND-331708
-body_len: 3548
+===== PR 238613 head f97ff767a9d8a7497048372fcac8b84c0e858353
+title: FND-332117 impl-bug: faults.py divides os.cpu_count() eagerly, so setting JOBS cannot avoid
+branch: t/TASK-968371/381209/FND-332117
+body_len: 3539
 body_head: ## PR form: finding
 
 ### Finding
-- id: FND-331708
-- task: TASK-971422
-- lease: LSE-380740
+- id: FND-332117
+- task: TASK-968371
+- lease: LSE-381209
 - type: impl-bug
-- title: C benchmark qsort comparator in bench.c returns nonzero for equal samples
-- claim: In notes/000002-fast-p521-p384/code/small/tests/bench.c at commit a9d52cd52f439085d5bcb306a8c318cd258878e9, less() at line 15 returns -1 when the first double is smaller than the second and 1 otherwise
+- title: faults.py divides os.cpu_count() eagerly, so setting JOBS cannot avoid a TypeError
+- claim: In notes/000002-fast-p521-p384/proofs/NistP/GoSmall/Trace/faults.py at commit a9d52cd52f439085d5bcb306a8c318cd258878e9, line 90 sizes its worker pool with int(os.environ.get('JOBS', max(1, os.
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 1
+note: flag: pin.blob-unverified findings/FND-332117/finding.md
+```
+
+state: open merged: false closed_at: 
+===== PR 238614 head 1453546a3ea05163a2911036f9a8f0cf986d2683
+title: FND-332118 impl-bug: faults_der.py divides os.cpu_count() without a None check and has no o
+branch: t/TASK-968989/381210/FND-332118
+body_len: 3443
+body_head: ## PR form: finding
+
+### Finding
+- id: FND-332118
+- task: TASK-968989
+- lease: LSE-381210
+- type: impl-bug
+- title: faults_der.py divides os.cpu_count() without a None check and has no override
+- claim: In notes/000002-fast-p521-p384/proofs/NistP/GoSmall/Words/faults_der.py at commit a9d52cd52f439085d5bcb306a8c318cd258878e9, line 24 sizes its worker pool with ThreadPoolExecutor(os.cpu_count() // 4
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 1
+note: flag: pin.blob-unverified findings/FND-332118/finding.md
+```
+
+state: open merged: false closed_at: 
+===== PR 238616 head 46bec709f870a004e39138caab855a1d4fdf9b73
+title: FND-332119 impl-bug: refused.py divides os.cpu_count() eagerly, so setting JOBS cannot avoi
+branch: t/TASK-974590/381211/FND-332119
+body_len: 3499
+body_head: ## PR form: finding
+
+### Finding
+- id: FND-332119
+- task: TASK-974590
+- lease: LSE-381211
+- type: impl-bug
+- title: refused.py divides os.cpu_count() eagerly, so setting JOBS cannot avoid a TypeError
+- claim: In notes/000002-fast-p521-p384/proofs/NistP/GoSmall/gate/refused.py at commit a9d52cd52f439085d5bcb306a8c318cd258878e9, line 31 sizes its worker pool with int(os.environ.get('JOBS', max(1, os
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 1
+note: flag: pin.blob-unverified findings/FND-332119/finding.md
+```
+
+state: open merged: false closed_at: 
+===== PR 238617 head 634b72391b99d4bfde2f557f9232488a8dd3f360
+title: FND-332120 impl-bug: mutants.py divides os.cpu_count() eagerly, so setting JOBS cannot avoi
+branch: t/TASK-977138/381212/FND-332120
+body_len: 3481
+body_head: ## PR form: finding
+
+### Finding
+- id: FND-332120
+- task: TASK-977138
+- lease: LSE-381212
+- type: impl-bug
+- title: mutants.py divides os.cpu_count() eagerly, so setting JOBS cannot avoid a TypeError
+- claim: In notes/000002-fast-p521-p384/proofs/sail/mutants.py at commit a9d52cd52f439085d5bcb306a8c318cd258878e9, line 70 sizes its worker pool with int(os.environ.get('JOBS', os.cpu_count() // 4 or 
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 1
+note: flag: pin.blob-unverified findings/FND-332120/finding.md
+```
+
+state: open merged: false closed_at: 
+===== PR 238618 head 7430e3bcf3d93a6444bce287961f763d33ef8586
+title: FND-332121 impl-bug: sysv_faults.py divides os.cpu_count() eagerly, so setting JOBS cannot
+branch: t/TASK-968986/381213/FND-332121
+body_len: 3463
+body_head: ## PR form: finding
+
+### Finding
+- id: FND-332121
+- task: TASK-968986
+- lease: LSE-381213
+- type: impl-bug
+- title: sysv_faults.py divides os.cpu_count() eagerly, so setting JOBS cannot avoid a TypeError
+- claim: In notes/000002-fast-p521-p384/proofs/tools/sysv_faults.py at commit a9d52cd52f439085d5bcb306a8c318cd258878e9, line 179 sizes its worker pool with int(os.environ.get('JOBS', os.cpu_count(
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 1
+note: flag: pin.blob-unverified findings/FND-332121/finding.md
+```
+
+state: open merged: false closed_at: 
+===== PR 238686 head 1a15c0105e9407b7509abe7ee7160f295c2ecf1e
+title: FND-332204 impl-bug: reach.c writes code into an unchecked executable mmap
+branch: t/TASK-968663/381297/FND-332204
+body_len: 3097
+body_head: ## PR form: finding
+
+### Finding
+- id: FND-332204
+- task: TASK-968663
+- lease: LSE-381297
+- type: impl-bug
+- title: reach.c writes code into an unchecked executable mmap
+- claim: In notes/000002-fast-p521-p384/bench/clock/reach.c at commit a9d52cd52f439085d5bcb306a8c318cd258878e9: At line 29 main() calls mmap(0, N * ROOM, PROT_READ | PROT_WRITE | PROT_EXEC, ...) and stores the result in code. Noth
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 1
+note: flag: pin.blob-unverified findings/FND-332204/finding.md
+```
+
+state: open merged: false closed_at: 
+===== PR 238688 head b9e894e107cdad83ed7a19db0f39d70e35d59cdc
+title: FND-332240 impl-bug: guard_test.c uses its two mmap results without checking MAP_FAILED
+branch: t/TASK-968657/381368/FND-332240
+body_len: 3182
+body_head: ## PR form: finding
+
+### Finding
+- id: FND-332240
+- task: TASK-968657
+- lease: LSE-381368
+- type: impl-bug
+- title: guard_test.c uses its two mmap results without checking MAP_FAILED
+- claim: In notes/000002-fast-p521-p384/code/small/tests/guard_test.c at commit a9d52cd52f439085d5bcb306a8c318cd258878e9: place() at L30 sets r->at = (uint8_t *)mmap(0, ROOM + 2 * page, PROT_NONE, ...) + page and then
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -21,19 +165,19 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 238443 head 06d78af21c8095cae4cd84fbe8c599032de147b5
-title: FND-331709 impl-bug: public-input benchmark qsort comparator in bench_public.c returns nonz
-branch: t/TASK-968993/380741/FND-331709
-body_len: 3605
+===== PR 238689 head 6c32f76aab9ab2bf5f19c6abc83cdb7679d3347b
+title: FND-332241 impl-bug: AArch64 step oracle cpu-a64.c ignores a failed MAP_FIXED mmap and mall
+branch: t/TASK-968669/381369/FND-332241
+body_len: 3120
 body_head: ## PR form: finding
 
 ### Finding
-- id: FND-331709
-- task: TASK-968993
-- lease: LSE-380741
+- id: FND-332241
+- task: TASK-968669
+- lease: LSE-381369
 - type: impl-bug
-- title: public-input benchmark qsort comparator in bench_public.c returns nonzero for equal samples
-- claim: In notes/000002-fast-p521-p384/code/small/tools/bench_public.c at commit a9d52cd52f439085d5bcb306a8c318cd258878e9, less() at line 21 returns -1 when the first double is smaller than t
+- title: AArch64 step oracle cpu-a64.c ignores a failed MAP_FIXED mmap and malloc
+- claim: In notes/000015-processor-model/test/bytes/step/cpu-a64.c at commit a9d52cd52f439085d5bcb306a8c318cd258878e9: main() at L22 calls mmap((void *)DATA, 0x3000, 3, MAP_FIXED | ...) and passes the result m t
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -44,67 +188,19 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 238444 head 6995e76142ac7f85b91811c7ae57a390beb026f2
-title: FND-331711 impl-bug: tuning benchmark qsort comparator in wait.c returns nonzero for equal
-branch: t/TASK-971471/380743/FND-331711
-body_len: 3568
+===== PR 238690 head 67b85f845040b3ca4b6e4ee3257c49a6c1329a37
+title: FND-332243 impl-bug: x86-64 step oracle cpu-x64.c ignores a failed RWX MAP_FIXED mmap and m
+branch: t/TASK-968629/381372/FND-332243
+body_len: 3151
 body_head: ## PR form: finding
 
 ### Finding
-- id: FND-331711
-- task: TASK-971471
-- lease: LSE-380743
+- id: FND-332243
+- task: TASK-968629
+- lease: LSE-381372
 - type: impl-bug
-- title: tuning benchmark qsort comparator in wait.c returns nonzero for equal samples
-- claim: In notes/000002-fast-p521-p384/bench/tuning/wait.c at commit a9d52cd52f439085d5bcb306a8c318cd258878e9, less() at line 34 returns -1 when the first double is smaller than the second and 1 otherwise.
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 1
-note: flag: pin.blob-unverified findings/FND-331711/finding.md
-```
-
-state: open merged: false closed_at: 
-===== PR 238445 head b5f88c962f2e4694a2b13f7a7f17b921a5406270
-title: FND-331712 impl-bug: AArch64 DIT benchmark qsort comparator in a64_dit.c returns nonzero fo
-branch: t/TASK-968690/380746/FND-331712
-body_len: 3586
-body_head: ## PR form: finding
-
-### Finding
-- id: FND-331712
-- task: TASK-968690
-- lease: LSE-380746
-- type: impl-bug
-- title: AArch64 DIT benchmark qsort comparator in a64_dit.c returns nonzero for equal samples
-- claim: In notes/000002-fast-p521-p384/bench/uarch/a64_dit.c at commit a9d52cd52f439085d5bcb306a8c318cd258878e9, less() at line 27 returns -1 when the first double is smaller than the second and 1 
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 1
-note: flag: pin.blob-unverified findings/FND-331712/finding.md
-```
-
-state: open merged: false closed_at: 
-===== PR 238519 head 69980e3ace95e1f4e209ae2157ccfd42c68375a4
-title: FND-331966 impl-bug: Step tracer reads objdump output without a popen check and copies A64
-branch: t/TASK-975181/381013/FND-331966
-body_len: 3645
-body_head: ## PR form: finding
-
-### Finding
-- id: FND-331966
-- task: TASK-975181
-- lease: LSE-381013
-- type: impl-bug
-- title: Step tracer reads objdump output without a popen check and copies A64 lines into a 200-byte buffer
-- claim: In notes/000002-fast-p521-p384/code/small/tests/step_test.c at commit a9d52cd52f439085d5bcb306a8c318cd258878e9, read_listing() (L599-620) runs objdump through popen() at L606 a
+- title: x86-64 step oracle cpu-x64.c ignores a failed RWX MAP_FIXED mmap and malloc
+- claim: In notes/000015-processor-model/test/bytes/step/cpu-x64.c at commit a9d52cd52f439085d5bcb306a8c318cd258878e9: main() at L23 calls mmap((void *)DATA, 0x3000, 7, MAP_FIXED | ...), i.e. PROT_READ | PROT
 --- shrincs-gate success
 shrincs-gate: success
 ```
