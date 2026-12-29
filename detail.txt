@@ -11,20 +11,6 @@ body_head: ## PR form: finding
 - type: vector-gap
 - title: The shared 0xc2 and P2MR script vectors fix lock time, sequence and version and never run a timelock opcode
 - claim: In the pinned shared script vector file, every one of the 168 transactions has version 2, lock time 0 and one input sequence of 0 (170 inputs in total), every spent 
-state: open merged: false closed_at: 
-===== PR 237198 head f0cac74119bd007026f00415c58bffa1dd7c0edf
-title: FND-328779 vector-gap: No test creates Silent Payments outputs for two distinct scan keys, le
-branch: t/TASK-105697/377552/FND-328779
-body_len: 3458
-body_head: ## PR form: finding
-
-### Finding
-- id: FND-328779
-- task: TASK-105697
-- lease: LSE-377552
-- type: vector-gap
-- title: No test creates Silent Payments outputs for two distinct scan keys, leaving the counter restart untested
-- claim: In the pinned library, secp521r1_silentpayments_sender_create_outputs sorts the recipients, then for each recipient whose scan key differs from the previous one recompu
 --- shrincs-gate success
 shrincs-gate: success
 ```
