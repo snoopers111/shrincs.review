@@ -1,4 +1,4 @@
-===== PR 246656 head 5bd95974a17f9a1d41f18660582aaca72bf669df
+===== PR 246656 head 4afb89b0489dd828c7e3932f1eb4fca669c70b91
 title: TASK-106149 lead-research: holds: the 30-divstep batch at modinv32_impl.h L256-275 carries f, g,
 branch: t/TASK-106149/401733
 body_len: 1802
@@ -10,15 +10,13 @@ body_head: ## PR form: lead-research deliverable
 - graveyard (null result): graveyard/GRV-214292.md
 - lead: none
 - what_was_tried: Read the divstep batch, then ran p521_modinv32 through fe_inv under VERIFY so the L256 and L275 precision checks were evaluated on live reduction inputs. Ran my own C harness hm.c (about 45 lines) that includes the pinned f
---- shrincs-gate failure
-shrincs-gate: failure (paths)
+--- shrincs-gate success
+shrincs-gate: success
 ```
-status: failure
-reasons: paths
-errors: 2
+status: success
+reasons: ok
+errors: 0
 flags: 0
-- paths.not-allowed "graveyard/evidence/hm.c"
-- paths.not-allowed "graveyard/evidence/hm.out"
 ```
 
 --- review by shrincs-review-bot[bot] COMMENTED at 2026-12-30T16:01:32Z
@@ -39,22 +37,7 @@ Pull request #246656 (commit `5bd95974a17f`) failed `shrincs-gate` with reason(s
 
 **Time limit:** if `shrincs-gate` keeps failing on the same commit for 12 hours, this pull request is closed automatically, and its lease, if still active or fulfilled, is released as `time-exhausted` (a fulfilled lease is kept when another pull request that closes it is open or merged).
 state: open merged: false closed_at: 
---- FAILCHECK check-rust (rules) in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52786857046/job/163389791682
-
-
-
---- FAILCHECK shrincs-gate failure https://github.com/shrincsnet/shrincs.review/runs/163389718521
-shrincs-gate: failure (paths)
-```
-status: failure
-reasons: paths
-errors: 2
-flags: 0
-- paths.not-allowed "graveyard/evidence/hm.c"
-- paths.not-allowed "graveyard/evidence/hm.out"
-```
-
-===== PR 246657 head 1f578951ec52d9c3d133d1731b63a3b67cd5fce6
+===== PR 246657 head ef8aaff5952ae80899acfafc087505da026c4b86
 title: TASK-106167 lead-research: holds: update_de_30 at modinv32_impl.h L327-330 narrows the running ac
 branch: t/TASK-106167/401735
 body_len: 1761
@@ -66,15 +49,13 @@ body_head: ## PR form: lead-research deliverable
 - graveyard (null result): graveyard/GRV-214293.md
 - lead: none
 - what_was_tried: Read the narrowing step and ran p521_modinv32 through fe_inv under VERIFY so the L329 top-limb fit checks ran on live accumulator values. Ran my own C harness hm.c (about 45 lines) that includes the pinned field_21x25 and m
---- shrincs-gate failure
-shrincs-gate: failure (paths)
+--- shrincs-gate success
+shrincs-gate: success
 ```
-status: failure
-reasons: paths
-errors: 2
+status: success
+reasons: ok
+errors: 0
 flags: 0
-- paths.not-allowed "graveyard/evidence/hm.c"
-- paths.not-allowed "graveyard/evidence/hm.out"
 ```
 
 --- review by shrincs-review-bot[bot] COMMENTED at 2026-12-30T16:01:36Z
@@ -95,22 +76,7 @@ Pull request #246657 (commit `1f578951ec52`) failed `shrincs-gate` with reason(s
 
 **Time limit:** if `shrincs-gate` keeps failing on the same commit for 12 hours, this pull request is closed automatically, and its lease, if still active or fulfilled, is released as `time-exhausted` (a fulfilled lease is kept when another pull request that closes it is open or merged).
 state: open merged: false closed_at: 
---- FAILCHECK check-rust (rules) in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52786866162/job/163389805082
-
-
-
---- FAILCHECK shrincs-gate failure https://github.com/shrincsnet/shrincs.review/runs/163389762725
-shrincs-gate: failure (paths)
-```
-status: failure
-reasons: paths
-errors: 2
-flags: 0
-- paths.not-allowed "graveyard/evidence/hm.c"
-- paths.not-allowed "graveyard/evidence/hm.out"
-```
-
-===== PR 246659 head cda6ae65b2c71e11c9e6ad2e5a5ea378c692e1c7
+===== PR 246659 head 76c2aff91b69a18ef8ba24b30e0be9aa412b0255
 title: TASK-106162 lead-research: holds: the field modinfo constant has modulus.v[0] = 2^30 - 1 and modu
 branch: t/TASK-106162/401737
 body_len: 1765
@@ -122,15 +88,13 @@ body_head: ## PR form: lead-research deliverable
 - graveyard (null result): graveyard/GRV-214294.md
 - lead: none
 - what_was_tried: Read the modinfo constant and the cancellation step, then computed modulus.v[0] * modulus_inv30 mod 2^30 from the pinned constants. Ran my own C harness hm.c (about 45 lines) that includes the pinned field_21x25 and modinv3
---- shrincs-gate failure
-shrincs-gate: failure (paths)
+--- shrincs-gate success
+shrincs-gate: success
 ```
-status: failure
-reasons: paths
-errors: 2
+status: success
+reasons: ok
+errors: 0
 flags: 0
-- paths.not-allowed "graveyard/evidence/hm.c"
-- paths.not-allowed "graveyard/evidence/hm.out"
 ```
 
 --- review by shrincs-review-bot[bot] COMMENTED at 2026-12-30T16:01:42Z
@@ -151,22 +115,7 @@ Pull request #246659 (commit `cda6ae65b2c7`) failed `shrincs-gate` with reason(s
 
 **Time limit:** if `shrincs-gate` keeps failing on the same commit for 12 hours, this pull request is closed automatically, and its lease, if still active or fulfilled, is released as `time-exhausted` (a fulfilled lease is kept when another pull request that closes it is open or merged).
 state: open merged: false closed_at: 
---- FAILCHECK check-rust (rules) in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52786878198/job/163389846086
-
-
-
---- FAILCHECK shrincs-gate failure https://github.com/shrincsnet/shrincs.review/runs/163389830776
-shrincs-gate: failure (paths)
-```
-status: failure
-reasons: paths
-errors: 2
-flags: 0
-- paths.not-allowed "graveyard/evidence/hm.c"
-- paths.not-allowed "graveyard/evidence/hm.out"
-```
-
-===== PR 246660 head f09d2c4a86388c4af4aba9cae995c43c3fa4f744
+===== PR 246660 head 3c985c46776e7fc1e733f0b97f99ff094bf82aae
 title: TASK-106181 lead-research: holds: p521_modinv32 at L397-431 copies the input into local g = *x an
 branch: t/TASK-106181/401739
 body_len: 1771
@@ -178,15 +127,13 @@ body_head: ## PR form: lead-research deliverable
 - graveyard (null result): graveyard/GRV-214295.md
 - lead: none
 - what_was_tried: Read the local-copy structure and ran p521_fe_inv in place so the output aliased the input, twice per value, checking the round trip. Ran my own C harness hm.c (about 45 lines) that includes the pinned field_21x25 and modin
---- shrincs-gate failure
-shrincs-gate: failure (paths)
+--- shrincs-gate success
+shrincs-gate: success
 ```
-status: failure
-reasons: paths
-errors: 2
+status: success
+reasons: ok
+errors: 0
 flags: 0
-- paths.not-allowed "graveyard/evidence/hm.c"
-- paths.not-allowed "graveyard/evidence/hm.out"
 ```
 
 --- review by shrincs-review-bot[bot] COMMENTED at 2026-12-30T16:01:43Z
@@ -207,18 +154,3 @@ Pull request #246660 (commit `f09d2c4a8638`) failed `shrincs-gate` with reason(s
 
 **Time limit:** if `shrincs-gate` keeps failing on the same commit for 12 hours, this pull request is closed automatically, and its lease, if still active or fulfilled, is released as `time-exhausted` (a fulfilled lease is kept when another pull request that closes it is open or merged).
 state: open merged: false closed_at: 
---- FAILCHECK check-rust (rules) in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52786890164/job/163389903486
-
-
-
---- FAILCHECK shrincs-gate failure https://github.com/shrincsnet/shrincs.review/runs/163389837824
-shrincs-gate: failure (paths)
-```
-status: failure
-reasons: paths
-errors: 2
-flags: 0
-- paths.not-allowed "graveyard/evidence/hm.c"
-- paths.not-allowed "graveyard/evidence/hm.out"
-```
-
