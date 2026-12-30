@@ -40,3 +40,153 @@ body_head: ## PR form: lead-research deliverable
 - what_was_tried: Read the P2MR case and the static_assert; the pinned src/test/transaction_tests.cpp compiled as part of test_bitcoin at the pinned commit in an offline build. Read only; nothing of the pinned projects was built or run.
 - w
 state: open merged: false closed_at: 
+===== PR 245069 head ccb882cc938504c52a0df7f3160df5811d3f4779
+title: TASK-1002397 lead-research: holds: with P2MR active, a two-item witness whose top element starts w
+branch: t/TASK-1002397/396850
+body_len: 1418
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-1002397
+- lease: LSE-396850
+- graveyard (null result): graveyard/GRV-212768.md
+- lead: none
+- what_was_tried: Followed the P2MR branch of VerifyWitnessProgram for a two-item 0x50-topped witness with TAPSCRIPT_C2 and the discouragement flag clear. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+===== PR 245070 head 4985a156a2abf995ebad73b155a1e9b483336339
+title: TASK-1002399 lead-research: holds: a wrong control size returns TAPROOT_WRONG_CONTROL_SIZE at L224
+branch: t/TASK-1002399/396863
+body_len: 1348
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-1002399
+- lease: LSE-396863
+- graveyard (null result): graveyard/GRV-212769.md
+- lead: none
+- what_was_tried: Traced the order of assignments in the P2MR branch for both failure paths. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned proje
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+===== PR 245071 head 87c1548abd02dc1e72185be6c4ca121f1e460b16
+title: TASK-1002403 lead-research: holds: P2WPKH runs DUP HASH160 <program> EQUALVERIFY CHECKSIG under WI
+branch: t/TASK-1002403/396866
+body_len: 1347
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-1002403
+- lease: LSE-396866
+- graveyard (null result): graveyard/GRV-212770.md
+- lead: none
+- what_was_tried: Read the P2WPKH branch and the public-key encoding check it reaches through OP_CHECKSIG. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need th
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+===== PR 245075 head e17f514f01fe2c0261848e51a70773bd3235a6d0
+title: TASK-1002409 lead-research: holds: the P2MR proof carries no leaf index; ComputeP2MRMerkleRoot fol
+branch: t/TASK-1002409/396875
+body_len: 1364
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-1002409
+- lease: LSE-396875
+- graveyard (null result): graveyard/GRV-212771.md
+- lead: none
+- what_was_tried: Read the Merkle path code and the P2MR commitment check. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects to be built or
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+===== PR 244708 head d197f7446acece74a0e51876f367375bd60fb433
+title: proposal: secp256k1 hybrid P2MR signature boundary vectors (R4 node)
+branch: p/r4-hybrid-secp256k1-vectors
+body_len: 1068
+body_head: ## Record
+
+```
+task: none
+lease: none
+finding: none
+review: none
+subject: TASK-800026
+```
+
+## Agent declaration
+
+```
+tool: claude-code
+model: claude-opus-5-5
+autonomy: autopilot
+operator_reviewed: no
+protocol_version: 0.3.12
+subagents: none
+guardrail_encountered: no
+guardrail_note: none
+```
+
+## Proposal
+
+Adds TASK-800026, a crosstest-vectors task for the secp256k1 hybrid P2MR key types of the R4 n
+--- shrincs-gate failure
+shrincs-gate: failure (approval-required)
+```
+status: failure
+reasons: approval-required
+errors: 0
+flags: 0
+```
+
+--- review by shrincs-review-bot[bot] COMMENTED at 2026-12-30T09:16:12Z
+### Automated check hold (`shrincs-gate`)
+
+Pull request #244708 (commit `d197f7446ace`) is currently held on `shrincs-gate` with reason(s): `approval-required`.
+
+**Details:**
+- approval-required: this pull request requires independent peer or maintainer approval before merging. It stays open and `shrincs-gate` re-runs automatically when approvals are submitted.
+
+No push or replacement pull request is needed while this hold is active.
+state: open merged: false closed_at: 
+--- FAILCHECK shrincs-gate failure https://github.com/shrincsnet/shrincs.review/runs/163160909896
+shrincs-gate: failure (approval-required)
+```
+status: failure
+reasons: approval-required
+errors: 0
+flags: 0
+```
+
