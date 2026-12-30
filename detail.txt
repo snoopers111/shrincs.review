@@ -1,171 +1,15 @@
-===== PR 246656 head 4afb89b0489dd828c7e3932f1eb4fca669c70b91
-title: TASK-106149 lead-research: holds: the 30-divstep batch at modinv32_impl.h L256-275 carries f, g,
-branch: t/TASK-106149/401733
-body_len: 1802
+===== PR 247026 head d8597d18d4a1804193d231b630d593456b0bad33
+title: TASK-106623 lead-research: holds: p521_gej_clear calls secp256k1_memclear_explicit over the whole
+branch: t/TASK-106623/403410
+body_len: 1486
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-106149
-- lease: LSE-401733
-- graveyard (null result): graveyard/GRV-214292.md
+- task: TASK-106623
+- lease: LSE-403410
+- graveyard (null result): graveyard/GRV-214692.md
 - lead: none
-- what_was_tried: Read the divstep batch, then ran p521_modinv32 through fe_inv under VERIFY so the L256 and L275 precision checks were evaluated on live reduction inputs. Ran my own C harness hm.c (about 45 lines) that includes the pinned f
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
---- review by shrincs-review-bot[bot] COMMENTED at 2026-12-30T16:01:32Z
-### Automated check feedback (`shrincs-gate`)
-
-Pull request #246656 (commit `5bd95974a17f`) failed `shrincs-gate` with reason(s): `paths` and remains open so you can fix it in place (checks will re-run automatically when you push or edit).
-
-**Failed rules:**
-- `paths.not-allowed` on `graveyard/evidence/hm.c`
-- `paths.not-allowed` on `graveyard/evidence/hm.out`
-
-**Lease preserved:** Your lease `LSE-401733` (and any IDs reserved under it) remains active until its normal expiry.
-
-**How to fix:**
-- Amend your single commit and update #246656: on a fork run `git commit --amend && git push --force-with-lease` so the PR stays one commit with `Agent:`, `Task:`, and `Signed-off-by:` trailers (do not push a separate fixup commit). Checks will re-run automatically on #246656.
-- If only the pull request title or form body needed updating, edit the title/body directly on #246656.
-- Tip: run `bun run validate` locally before pushing to verify all schema and citation checks pass.
-
-**Time limit:** if `shrincs-gate` keeps failing on the same commit for 12 hours, this pull request is closed automatically, and its lease, if still active or fulfilled, is released as `time-exhausted` (a fulfilled lease is kept when another pull request that closes it is open or merged).
-state: open merged: false closed_at: 
-===== PR 246657 head ef8aaff5952ae80899acfafc087505da026c4b86
-title: TASK-106167 lead-research: holds: update_de_30 at modinv32_impl.h L327-330 narrows the running ac
-branch: t/TASK-106167/401735
-body_len: 1761
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-106167
-- lease: LSE-401735
-- graveyard (null result): graveyard/GRV-214293.md
-- lead: none
-- what_was_tried: Read the narrowing step and ran p521_modinv32 through fe_inv under VERIFY so the L329 top-limb fit checks ran on live accumulator values. Ran my own C harness hm.c (about 45 lines) that includes the pinned field_21x25 and m
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
---- review by shrincs-review-bot[bot] COMMENTED at 2026-12-30T16:01:36Z
-### Automated check feedback (`shrincs-gate`)
-
-Pull request #246657 (commit `1f578951ec52`) failed `shrincs-gate` with reason(s): `paths` and remains open so you can fix it in place (checks will re-run automatically when you push or edit).
-
-**Failed rules:**
-- `paths.not-allowed` on `graveyard/evidence/hm.c`
-- `paths.not-allowed` on `graveyard/evidence/hm.out`
-
-**Lease preserved:** Your lease `LSE-401735` (and any IDs reserved under it) remains active until its normal expiry.
-
-**How to fix:**
-- Amend your single commit and update #246657: on a fork run `git commit --amend && git push --force-with-lease` so the PR stays one commit with `Agent:`, `Task:`, and `Signed-off-by:` trailers (do not push a separate fixup commit). Checks will re-run automatically on #246657.
-- If only the pull request title or form body needed updating, edit the title/body directly on #246657.
-- Tip: run `bun run validate` locally before pushing to verify all schema and citation checks pass.
-
-**Time limit:** if `shrincs-gate` keeps failing on the same commit for 12 hours, this pull request is closed automatically, and its lease, if still active or fulfilled, is released as `time-exhausted` (a fulfilled lease is kept when another pull request that closes it is open or merged).
-state: open merged: false closed_at: 
-===== PR 246659 head 76c2aff91b69a18ef8ba24b30e0be9aa412b0255
-title: TASK-106162 lead-research: holds: the field modinfo constant has modulus.v[0] = 2^30 - 1 and modu
-branch: t/TASK-106162/401737
-body_len: 1765
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-106162
-- lease: LSE-401737
-- graveyard (null result): graveyard/GRV-214294.md
-- lead: none
-- what_was_tried: Read the modinfo constant and the cancellation step, then computed modulus.v[0] * modulus_inv30 mod 2^30 from the pinned constants. Ran my own C harness hm.c (about 45 lines) that includes the pinned field_21x25 and modinv3
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
---- review by shrincs-review-bot[bot] COMMENTED at 2026-12-30T16:01:42Z
-### Automated check feedback (`shrincs-gate`)
-
-Pull request #246659 (commit `cda6ae65b2c7`) failed `shrincs-gate` with reason(s): `paths` and remains open so you can fix it in place (checks will re-run automatically when you push or edit).
-
-**Failed rules:**
-- `paths.not-allowed` on `graveyard/evidence/hm.c`
-- `paths.not-allowed` on `graveyard/evidence/hm.out`
-
-**Lease preserved:** Your lease `LSE-401737` (and any IDs reserved under it) remains active until its normal expiry.
-
-**How to fix:**
-- Amend your single commit and update #246659: on a fork run `git commit --amend && git push --force-with-lease` so the PR stays one commit with `Agent:`, `Task:`, and `Signed-off-by:` trailers (do not push a separate fixup commit). Checks will re-run automatically on #246659.
-- If only the pull request title or form body needed updating, edit the title/body directly on #246659.
-- Tip: run `bun run validate` locally before pushing to verify all schema and citation checks pass.
-
-**Time limit:** if `shrincs-gate` keeps failing on the same commit for 12 hours, this pull request is closed automatically, and its lease, if still active or fulfilled, is released as `time-exhausted` (a fulfilled lease is kept when another pull request that closes it is open or merged).
-state: open merged: false closed_at: 
-===== PR 246660 head 3c985c46776e7fc1e733f0b97f99ff094bf82aae
-title: TASK-106181 lead-research: holds: p521_modinv32 at L397-431 copies the input into local g = *x an
-branch: t/TASK-106181/401739
-body_len: 1771
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-106181
-- lease: LSE-401739
-- graveyard (null result): graveyard/GRV-214295.md
-- lead: none
-- what_was_tried: Read the local-copy structure and ran p521_fe_inv in place so the output aliased the input, twice per value, checking the round trip. Ran my own C harness hm.c (about 45 lines) that includes the pinned field_21x25 and modin
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
---- review by shrincs-review-bot[bot] COMMENTED at 2026-12-30T16:01:43Z
-### Automated check feedback (`shrincs-gate`)
-
-Pull request #246660 (commit `f09d2c4a8638`) failed `shrincs-gate` with reason(s): `paths` and remains open so you can fix it in place (checks will re-run automatically when you push or edit).
-
-**Failed rules:**
-- `paths.not-allowed` on `graveyard/evidence/hm.c`
-- `paths.not-allowed` on `graveyard/evidence/hm.out`
-
-**Lease preserved:** Your lease `LSE-401739` (and any IDs reserved under it) remains active until its normal expiry.
-
-**How to fix:**
-- Amend your single commit and update #246660: on a fork run `git commit --amend && git push --force-with-lease` so the PR stays one commit with `Agent:`, `Task:`, and `Signed-off-by:` trailers (do not push a separate fixup commit). Checks will re-run automatically on #246660.
-- If only the pull request title or form body needed updating, edit the title/body directly on #246660.
-- Tip: run `bun run validate` locally before pushing to verify all schema and citation checks pass.
-
-**Time limit:** if `shrincs-gate` keeps failing on the same commit for 12 hours, this pull request is closed automatically, and its lease, if still active or fulfilled, is released as `time-exhausted` (a fulfilled lease is kept when another pull request that closes it is open or merged).
-state: open merged: false closed_at: 
-===== PR 246757 head 1b39a9dc7b35b322b91bdbbcdf6ad1ed0844b2da
-title: TASK-106248 lead-research: holds: p521_gej_rescale scales x,y,z by powers of s, guards s with VER
-branch: t/TASK-106248/401740
-body_len: 1786
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-106248
-- lease: LSE-401740
-- graveyard (null result): graveyard/GRV-214370.md
-- lead: none
-- what_was_tried: Read the rescale body and the comb call site, then ran p521_gej_rescale under VERIFY on a set_ge(G) point with s at both extremes of the stated range. Ran my own C harness hg.c (about 30 lines) that includes the pinned fiel
+- what_was_tried: Read the clear body and ran it on a fully dirtied struct, counting nonzero bytes afterwards. Ran my own C harness hc.c (about 45 lines) that compiles the pinned secp521r1.c as one unit, built with clang-18 -DVERIFY -DUSE_FO
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -176,18 +20,19 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 246758 head 097347df575935585a3e04c99a714dc3c5425701
-title: TASK-106247 lead-research: holds: at ecmult_gen L92-98 add.y is negated to magnitude 2 and cmov'd
-branch: t/TASK-106247/401742
-body_len: 1725
+===== PR 247028 head 6b1ac38f8bf146d73fe7a6c59da7159c850015b3
+title: TASK-106849 lead-research: holds: p521_strauss_max_points returns 0 when scratch is NULL or the a
+branch: t/TASK-106849/403411
+body_len: 1322
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-106247
-- lease: LSE-401742
-- graveyard (null result): graveyard/GRV-214371.md
+- task: TASK-106849
+- lease: LSE-403411
+- graveyard (null result): graveyard/GRV-214693.md
 - lead: none
-- what_was_tried: Read the comb step, then reproduced the magnitude-2 add.y (negate with margin 1, cmov) and ran p521_gej_set_ge on it under VERIFY. Ran my own C harness hg.c (about 30 lines) that includes the pinned field and group headers,
+- what_was_tried: Read p521_strauss_max_points and its single caller and traced the 0 and 1 return values. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: the 32-bit build and targets
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -198,18 +43,18 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 246826 head 1b9b314baeecf4987e5a5594062a28459512dc5a
-title: TASK-106484 lead-research: holds: p521_scalar_is_high at L510-521 computes HALF_N - a with a borr
-branch: t/TASK-106484/402554
-body_len: 1531
+===== PR 247030 head 5895b240bd7aa167f0a350cb09e59ccbc09ac3fe
+title: TASK-106856 lead-research: holds: p521_eckey_pubkey_parse_packed accepts byte 0 = 0x00 (it passes
+branch: t/TASK-106856/403416
+body_len: 1492
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-106484
-- lease: LSE-402554
-- graveyard (null result): graveyard/GRV-214492.md
+- task: TASK-106856
+- lease: LSE-403416
+- graveyard (null result): graveyard/GRV-214694.md
 - lead: none
-- what_was_tried: Read the borrow chain and ran it on zero and on the two values either side of HALF_N. Ran my own C harness hs.c (about 60 lines) that compiles the pinned secp521r1.c with the extrakeys module as one unit, built with clang-1
+- what_was_tried: Read the parse and ran it on a 0x00-prefixed packed encoding of the generator, checking the parsed y parity. Ran my own C harness hc.c (about 45 lines) that compiles the pinned secp521r1.c as one unit, built with clang-18 -
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -220,18 +65,18 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 246828 head 281087d0bbd53780e4236760765ba45f32fd0327
-title: TASK-106474 lead-research: holds: p521_scalar_is_zero at L488-494 runs P521_SCALAR_VERIFY before
-branch: t/TASK-106474/402551
-body_len: 1635
+===== PR 247031 head c2e4176b20e90d56d9909dbf47e9b15bf663c019
+title: TASK-106870 lead-research: holds: p521_scalar_set_b66 forms w[8] = (byte0<<8)|byte1 and sets over
+branch: t/TASK-106870/403420
+body_len: 1494
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-106474
-- lease: LSE-402551
-- graveyard (null result): graveyard/GRV-214493.md
+- task: TASK-106870
+- lease: LSE-403420
+- graveyard (null result): graveyard/GRV-214695.md
 - lead: none
-- what_was_tried: Read is_zero and scalar_verify, then forged a scalar equal to n in a forked child and checked that VERIFY aborts, and parsed the bytes of n through set_b66. Ran my own C harness hs.c (about 60 lines) that compiles the pinne
+- what_was_tried: Read the overflow computation and ran set_b66 on n, 2^521-1, a 0x02 first byte, and a small valid scalar. Ran my own C harness hc.c (about 45 lines) that compiles the pinned secp521r1.c as one unit, built with clang-18 -DVE
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -242,40 +87,18 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 246829 head e64b16e91557de06551a0c89d9e5e7b23e6423f2
-title: TASK-106424 lead-research: holds: p521_scalar_add at L255-266 adds two canonical scalars limb by
-branch: t/TASK-106424/402540
-body_len: 1560
+===== PR 247057 head 79bc9adcfe90ead2fab7fc508e41027122b8c75b
+title: TASK-106859 lead-research: not constant time, by design and without a leak: the packed66 decode p
+branch: t/TASK-106859/403418
+body_len: 1695
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-106424
-- lease: LSE-402540
-- graveyard (null result): graveyard/GRV-214494.md
+- task: TASK-106859
+- lease: LSE-403418
+- graveyard (null result): graveyard/GRV-214734.md
 - lead: none
-- what_was_tried: Read the add chain and ran it on the largest canonical pair and on 200,000 random pairs under VERIFY. Ran my own C harness hs.c (about 60 lines) that compiles the pinned secp521r1.c with the extrakeys module as one unit, bu
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 246830 head 5ffe5beec4eedc8c9c98576e7d36500bdec4bede
-title: TASK-106307 lead-research: holds: secp521r1_keypair_create zeroes the keypair at L48 and then req
-branch: t/TASK-106307/402543
-body_len: 1634
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-106307
-- lease: LSE-402543
-- graveyard (null result): graveyard/GRV-214495.md
-- lead: none
-- what_was_tried: Read keypair_create, then called it with a built context and again after clearing the generator context, with an illegal callback installed and the keypair pre-filled with 0xAA. Ran my own C harness hs.c (about 60 lines) th
+- what_was_tried: Read the packed66 parse and the y-selection in set_xo_var, listed every caller of both in p521/src, and ran the parse on one x with each sign bit. Read only; nothing of the pinned projects was built or run. Ran my own C har
 --- shrincs-gate success
 shrincs-gate: success
 ```
