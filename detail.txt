@@ -1,39 +1,16 @@
-===== PR 239826 head 4df564c1db6d477e5a537b6b448cb48c459e78fc
-title: FND-333995 impl-bug: Hashstone secp521r1 Schnorr and adaptor signers still zero-fill failed
-branch: t/TASK-103093/383411/FND-333995
-body_len: 3900
+===== PR 241613 head edd573cf2939e77edbf2fea2114361dd1f3862bc
+title: FND-338921 impl-bug: Custom signet spacing above one day keeps restarted nodes in initial b
+branch: t/TASK-999054/388832/FND-338921
+body_len: 4303
 body_head: ## PR form: finding
 
 ### Finding
-- id: FND-333995
-- task: TASK-103093
-- lease: LSE-383411
+- id: FND-338921
+- task: TASK-999054
+- lease: LSE-388832
 - type: impl-bug
-- title: Hashstone secp521r1 Schnorr and adaptor signers still zero-fill failed outputs into well-formed signatures
-- claim: At bitcoin-hashstone/bitcoin commit ef3f209768f628f0eea45066aed37f47af6f518e, src/secp521r1/p521/src/p521_impl.h secp521r1_ec_pubkey_serialize fills a failed packed66 o
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 239859 head 800a14dcfc0f1f49e32081811fa821ad71750c88
-title: FND-335090 impl-bug: Hashstone secp521r1 ec_pubkey_create and keypair_create clear the outp
-branch: t/TASK-103434/384631/FND-335090
-body_len: 4027
-body_head: ## PR form: finding
-
-### Finding
-- id: FND-335090
-- task: TASK-103434
-- lease: LSE-384631
-- type: impl-bug
-- title: Hashstone secp521r1 ec_pubkey_create and keypair_create clear the output before reading the secret key
-- claim: At bitcoin-hashstone/bitcoin commit ef3f209768f628f0eea45066aed37f47af6f518e, src/secp521r1/p521/src/p521_impl.h reorders ec_pubkey_parse (L297-300) and ec_pubkey_tweak_add
+- title: Custom signet spacing above one day keeps restarted nodes in initial block download until the next block
+- claim: At shrincsnet/bitcoin-dev commit d8b78453361927175ce9c3c4465bd9294659f26a, src/chainparams.cpp ReadSigNetArgs (L123-133) accepts any -signetblocktime that divides two wee
 --- shrincs-gate success
 shrincs-gate: success
 ```
