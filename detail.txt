@@ -11,7 +11,3 @@ body_head: ## PR form: lead-research deliverable
 - lead: none
 - what_was_tried: Read the AMOUNT and FEE constants and their only uses in fund and spend; both are the fixed 100_000 and 80_000 values, never varied, so no large-value or zero-value sighash is exercised. Read only; the test was not run (a 
 state: open merged: false closed_at: 
---- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52827683335/job/163529111670
-
-
-
