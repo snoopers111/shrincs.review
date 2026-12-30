@@ -1,111 +1,13 @@
-===== PR 247026 head d8597d18d4a1804193d231b630d593456b0bad33
-title: TASK-106623 lead-research: holds: p521_gej_clear calls secp256k1_memclear_explicit over the whole
-branch: t/TASK-106623/403410
-body_len: 1486
+===== PR 245895 head 52e60b21985681f6c85a6a82fe76135fc85c10d8
+title: TASK-1003105 lead-research: holds: spend() builds one input and one output paying AMOUNT - FEE (10
+branch: t/TASK-1003105/399141
+body_len: 1423
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-106623
-- lease: LSE-403410
-- graveyard (null result): graveyard/GRV-214692.md
+- task: TASK-1003105
+- lease: LSE-399141
+- graveyard (null result): graveyard/GRV-213578.md
 - lead: none
-- what_was_tried: Read the clear body and ran it on a fully dirtied struct, counting nonzero bytes afterwards. Ran my own C harness hc.c (about 45 lines) that compiles the pinned secp521r1.c as one unit, built with clang-18 -DVERIFY -DUSE_FO
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 247028 head 6b1ac38f8bf146d73fe7a6c59da7159c850015b3
-title: TASK-106849 lead-research: holds: p521_strauss_max_points returns 0 when scratch is NULL or the a
-branch: t/TASK-106849/403411
-body_len: 1322
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-106849
-- lease: LSE-403411
-- graveyard (null result): graveyard/GRV-214693.md
-- lead: none
-- what_was_tried: Read p521_strauss_max_points and its single caller and traced the 0 and 1 return values. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: the 32-bit build and targets
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 247030 head 5895b240bd7aa167f0a350cb09e59ccbc09ac3fe
-title: TASK-106856 lead-research: holds: p521_eckey_pubkey_parse_packed accepts byte 0 = 0x00 (it passes
-branch: t/TASK-106856/403416
-body_len: 1492
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-106856
-- lease: LSE-403416
-- graveyard (null result): graveyard/GRV-214694.md
-- lead: none
-- what_was_tried: Read the parse and ran it on a 0x00-prefixed packed encoding of the generator, checking the parsed y parity. Ran my own C harness hc.c (about 45 lines) that compiles the pinned secp521r1.c as one unit, built with clang-18 -
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 247031 head c2e4176b20e90d56d9909dbf47e9b15bf663c019
-title: TASK-106870 lead-research: holds: p521_scalar_set_b66 forms w[8] = (byte0<<8)|byte1 and sets over
-branch: t/TASK-106870/403420
-body_len: 1494
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-106870
-- lease: LSE-403420
-- graveyard (null result): graveyard/GRV-214695.md
-- lead: none
-- what_was_tried: Read the overflow computation and ran set_b66 on n, 2^521-1, a 0x02 first byte, and a small valid scalar. Ran my own C harness hc.c (about 45 lines) that compiles the pinned secp521r1.c as one unit, built with clang-18 -DVE
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 247057 head 79bc9adcfe90ead2fab7fc508e41027122b8c75b
-title: TASK-106859 lead-research: not constant time, by design and without a leak: the packed66 decode p
-branch: t/TASK-106859/403418
-body_len: 1695
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-106859
-- lease: LSE-403418
-- graveyard (null result): graveyard/GRV-214734.md
-- lead: none
-- what_was_tried: Read the packed66 parse and the y-selection in set_xo_var, listed every caller of both in p521/src, and ran the parse on one x with each sign bit. Read only; nothing of the pinned projects was built or run. Ran my own C har
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
+- what_was_tried: Read the constants and spend(), then ran the pinned test. Ran the pinned feature_p2mr.py against bitcoind built from the pinned commit, offline in an unshare -rn namespace with only loopback up; result 'Tests successful'. 
 state: open merged: false closed_at: 
