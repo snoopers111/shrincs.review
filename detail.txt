@@ -1,16 +1,16 @@
-===== PR 241613 head edd573cf2939e77edbf2fea2114361dd1f3862bc
-title: FND-338921 impl-bug: Custom signet spacing above one day keeps restarted nodes in initial b
-branch: t/TASK-999054/388832/FND-338921
-body_len: 4303
+===== PR 241732 head 267522cc4780a2d67a2266d0cbdf4375cc3bbddf
+title: FND-339198 impl-bug: Custom signet spacing above eight hours turns off wallet anti-fee-snip
+branch: t/TASK-999060/389135/FND-339198
+body_len: 3606
 body_head: ## PR form: finding
 
 ### Finding
-- id: FND-338921
-- task: TASK-999054
-- lease: LSE-388832
+- id: FND-339198
+- task: TASK-999060
+- lease: LSE-389135
 - type: impl-bug
-- title: Custom signet spacing above one day keeps restarted nodes in initial block download until the next block
-- claim: At shrincsnet/bitcoin-dev commit d8b78453361927175ce9c3c4465bd9294659f26a, src/chainparams.cpp ReadSigNetArgs (L123-133) accepts any -signetblocktime that divides two wee
+- title: Custom signet spacing above eight hours turns off wallet anti-fee-sniping for most of each block interval
+- claim: At shrincsnet/bitcoin-dev commit d8b78453361927175ce9c3c4465bd9294659f26a, src/chainparams.cpp ReadSigNetArgs (L123-133) accepts any -signetblocktime that divides two we
 --- shrincs-gate success
 shrincs-gate: success
 ```
