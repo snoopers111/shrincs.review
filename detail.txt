@@ -154,3 +154,135 @@ Pull request #246660 (commit `f09d2c4a8638`) failed `shrincs-gate` with reason(s
 
 **Time limit:** if `shrincs-gate` keeps failing on the same commit for 12 hours, this pull request is closed automatically, and its lease, if still active or fulfilled, is released as `time-exhausted` (a fulfilled lease is kept when another pull request that closes it is open or merged).
 state: open merged: false closed_at: 
+===== PR 246757 head 1b39a9dc7b35b322b91bdbbcdf6ad1ed0844b2da
+title: TASK-106248 lead-research: holds: p521_gej_rescale scales x,y,z by powers of s, guards s with VER
+branch: t/TASK-106248/401740
+body_len: 1786
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-106248
+- lease: LSE-401740
+- graveyard (null result): graveyard/GRV-214370.md
+- lead: none
+- what_was_tried: Read the rescale body and the comb call site, then ran p521_gej_rescale under VERIFY on a set_ge(G) point with s at both extremes of the stated range. Ran my own C harness hg.c (about 30 lines) that includes the pinned fiel
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+===== PR 246758 head 097347df575935585a3e04c99a714dc3c5425701
+title: TASK-106247 lead-research: holds: at ecmult_gen L92-98 add.y is negated to magnitude 2 and cmov'd
+branch: t/TASK-106247/401742
+body_len: 1725
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-106247
+- lease: LSE-401742
+- graveyard (null result): graveyard/GRV-214371.md
+- lead: none
+- what_was_tried: Read the comb step, then reproduced the magnitude-2 add.y (negate with margin 1, cmov) and ran p521_gej_set_ge on it under VERIFY. Ran my own C harness hg.c (about 30 lines) that includes the pinned field and group headers,
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+===== PR 246826 head 1b9b314baeecf4987e5a5594062a28459512dc5a
+title: TASK-106484 lead-research: holds: p521_scalar_is_high at L510-521 computes HALF_N - a with a borr
+branch: t/TASK-106484/402554
+body_len: 1531
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-106484
+- lease: LSE-402554
+- graveyard (null result): graveyard/GRV-214492.md
+- lead: none
+- what_was_tried: Read the borrow chain and ran it on zero and on the two values either side of HALF_N. Ran my own C harness hs.c (about 60 lines) that compiles the pinned secp521r1.c with the extrakeys module as one unit, built with clang-1
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+===== PR 246828 head 281087d0bbd53780e4236760765ba45f32fd0327
+title: TASK-106474 lead-research: holds: p521_scalar_is_zero at L488-494 runs P521_SCALAR_VERIFY before
+branch: t/TASK-106474/402551
+body_len: 1635
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-106474
+- lease: LSE-402551
+- graveyard (null result): graveyard/GRV-214493.md
+- lead: none
+- what_was_tried: Read is_zero and scalar_verify, then forged a scalar equal to n in a forked child and checked that VERIFY aborts, and parsed the bytes of n through set_b66. Ran my own C harness hs.c (about 60 lines) that compiles the pinne
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+===== PR 246829 head e64b16e91557de06551a0c89d9e5e7b23e6423f2
+title: TASK-106424 lead-research: holds: p521_scalar_add at L255-266 adds two canonical scalars limb by
+branch: t/TASK-106424/402540
+body_len: 1560
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-106424
+- lease: LSE-402540
+- graveyard (null result): graveyard/GRV-214494.md
+- lead: none
+- what_was_tried: Read the add chain and ran it on the largest canonical pair and on 200,000 random pairs under VERIFY. Ran my own C harness hs.c (about 60 lines) that compiles the pinned secp521r1.c with the extrakeys module as one unit, bu
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+===== PR 246830 head 5ffe5beec4eedc8c9c98576e7d36500bdec4bede
+title: TASK-106307 lead-research: holds: secp521r1_keypair_create zeroes the keypair at L48 and then req
+branch: t/TASK-106307/402543
+body_len: 1634
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-106307
+- lease: LSE-402543
+- graveyard (null result): graveyard/GRV-214495.md
+- lead: none
+- what_was_tried: Read keypair_create, then called it with a built context and again after clearing the generator context, with an illegal callback installed and the keypair pre-filled with 0xAA. Ran my own C harness hs.c (about 60 lines) th
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
