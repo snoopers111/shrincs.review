@@ -1,4 +1,4 @@
-===== PR 245895 head 52e60b21985681f6c85a6a82fe76135fc85c10d8
+===== PR 245895 head f93ed052263018365c44fd9024f0d7aa7bca9772
 title: TASK-1003105 lead-research: holds: spend() builds one input and one output paying AMOUNT - FEE (10
 branch: t/TASK-1003105/399141
 body_len: 1423
@@ -11,3 +11,7 @@ body_head: ## PR form: lead-research deliverable
 - lead: none
 - what_was_tried: Read the constants and spend(), then ran the pinned test. Ran the pinned feature_p2mr.py against bitcoind built from the pinned commit, offline in an unshare -rn namespace with only loopback up; result 'Tests successful'. 
 state: open merged: false closed_at: 
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52802220170/job/163442318396
+
+
+
