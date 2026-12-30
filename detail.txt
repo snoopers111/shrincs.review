@@ -10,4 +10,13 @@ body_head: ## PR form: lead-research deliverable
 - graveyard (null result): graveyard/GRV-215449.md
 - lead: none
 - what_was_tried: Read the AMOUNT and FEE constants and their only uses in fund and spend; both are the fixed 100_000 and 80_000 values, never varied, so no large-value or zero-value sighash is exercised. Read only; the test was not run (a 
-state: open merged: false closed_at: 
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2026-12-30T20:07:42Z
