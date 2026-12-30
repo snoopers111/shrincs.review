@@ -1,15 +1,15 @@
-===== PR 247210 head 8a4365842afec2b0c05541122cb5d3f575f8f9f9
-title: TASK-1003852 lead-research: holds: demo.py indexes cli("decodescript", ...)["address"] directly wi
-branch: t/TASK-1003852/404296
-body_len: 1547
+===== PR 247442 head 3f2eabc1089f99bde3ec78fdb6828e03eb0b2ee4
+title: TASK-1004034 lead-research: holds: in SignStep the WITNESS_V2_P2MR arm returns false at the top of
+branch: t/TASK-1004034/405217
+body_len: 1492
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-1003852
-- lease: LSE-404296
-- graveyard (null result): graveyard/GRV-214859.md
+- task: TASK-1004034
+- lease: LSE-405217
+- graveyard (null result): graveyard/GRV-215065.md
 - lead: none
-- what_was_tried: A plain dict index raises KeyError on a missing key; cli returns the parsed JSON, and nothing between it and the index catches that. Ran the pinned bitcoind built from the pinned commit, offline in an unshare -rn namespace
+- what_was_tried: Followed SignStep from entry to the P2MR case: ret.clear at L648, Solver at L652, and the grouped NONSTANDARD/NULL_DATA/WITNESS_UNKNOWN/WITNESS_V2_P2MR case returning false at L660, with no sigdata write before it. Read on
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -20,7 +20,7 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
---- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52805389849/job/163453182005
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52813821210/job/163482056203
 
 
 
