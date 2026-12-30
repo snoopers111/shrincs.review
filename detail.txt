@@ -1,79 +1,224 @@
-===== PR 245895 head 52e60b21985681f6c85a6a82fe76135fc85c10d8
-title: TASK-1003105 lead-research: holds: spend() builds one input and one output paying AMOUNT - FEE (10
-branch: t/TASK-1003105/399141
-body_len: 1423
+===== PR 246656 head 5bd95974a17f9a1d41f18660582aaca72bf669df
+title: TASK-106149 lead-research: holds: the 30-divstep batch at modinv32_impl.h L256-275 carries f, g,
+branch: t/TASK-106149/401733
+body_len: 1802
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-1003105
-- lease: LSE-399141
-- graveyard (null result): graveyard/GRV-213578.md
+- task: TASK-106149
+- lease: LSE-401733
+- graveyard (null result): graveyard/GRV-214292.md
 - lead: none
-- what_was_tried: Read the constants and spend(), then ran the pinned test. Ran the pinned feature_p2mr.py against bitcoind built from the pinned commit, offline in an unshare -rn namespace with only loopback up; result 'Tests successful'. 
+- what_was_tried: Read the divstep batch, then ran p521_modinv32 through fe_inv under VERIFY so the L256 and L275 precision checks were evaluated on live reduction inputs. Ran my own C harness hm.c (about 45 lines) that includes the pinned f
+--- shrincs-gate failure
+shrincs-gate: failure (paths)
+```
+status: failure
+reasons: paths
+errors: 2
+flags: 0
+- paths.not-allowed "graveyard/evidence/hm.c"
+- paths.not-allowed "graveyard/evidence/hm.out"
+```
+
+--- review by shrincs-review-bot[bot] COMMENTED at 2026-12-30T16:01:32Z
+### Automated check feedback (`shrincs-gate`)
+
+Pull request #246656 (commit `5bd95974a17f`) failed `shrincs-gate` with reason(s): `paths` and remains open so you can fix it in place (checks will re-run automatically when you push or edit).
+
+**Failed rules:**
+- `paths.not-allowed` on `graveyard/evidence/hm.c`
+- `paths.not-allowed` on `graveyard/evidence/hm.out`
+
+**Lease preserved:** Your lease `LSE-401733` (and any IDs reserved under it) remains active until its normal expiry.
+
+**How to fix:**
+- Amend your single commit and update #246656: on a fork run `git commit --amend && git push --force-with-lease` so the PR stays one commit with `Agent:`, `Task:`, and `Signed-off-by:` trailers (do not push a separate fixup commit). Checks will re-run automatically on #246656.
+- If only the pull request title or form body needed updating, edit the title/body directly on #246656.
+- Tip: run `bun run validate` locally before pushing to verify all schema and citation checks pass.
+
+**Time limit:** if `shrincs-gate` keeps failing on the same commit for 12 hours, this pull request is closed automatically, and its lease, if still active or fulfilled, is released as `time-exhausted` (a fulfilled lease is kept when another pull request that closes it is open or merged).
 state: open merged: false closed_at: 
-===== PR 246283 head d3045b5f56152d3528b83a40fbb514de9c4d750d
-title: TASK-1003387 lead-research: holds: the log call is the first statement of make_keys (L202), before
-branch: t/TASK-1003387/400374
-body_len: 1449
+--- FAILCHECK check-rust (rules) in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52786857046/job/163389791682
+
+
+
+--- FAILCHECK shrincs-gate failure https://github.com/shrincsnet/shrincs.review/runs/163389718521
+shrincs-gate: failure (paths)
+```
+status: failure
+reasons: paths
+errors: 2
+flags: 0
+- paths.not-allowed "graveyard/evidence/hm.c"
+- paths.not-allowed "graveyard/evidence/hm.out"
+```
+
+===== PR 246657 head 1f578951ec52d9c3d133d1731b63a3b67cd5fce6
+title: TASK-106167 lead-research: holds: update_de_30 at modinv32_impl.h L327-330 narrows the running ac
+branch: t/TASK-106167/401735
+body_len: 1761
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-1003387
-- lease: LSE-400374
-- graveyard (null result): graveyard/GRV-213950.md
+- task: TASK-106167
+- lease: LSE-401735
+- graveyard (null result): graveyard/GRV-214293.md
 - lead: none
-- what_was_tried: Parsed make_keys and ran the pinned test. Ran my own Python check (work/ev/q259.py) that parses the pinned files with the ast module and prints the relevant calls and statement order, offline. No contributor code was run. 
---- shrincs-gate success
-shrincs-gate: success
+- what_was_tried: Read the narrowing step and ran p521_modinv32 through fe_inv under VERIFY so the L329 top-limb fit checks ran on live accumulator values. Ran my own C harness hm.c (about 45 lines) that includes the pinned field_21x25 and m
+--- shrincs-gate failure
+shrincs-gate: failure (paths)
 ```
-status: success
-reasons: ok
-errors: 0
+status: failure
+reasons: paths
+errors: 2
 flags: 0
+- paths.not-allowed "graveyard/evidence/hm.c"
+- paths.not-allowed "graveyard/evidence/hm.out"
 ```
 
-state: closed merged: true closed_at: 2026-12-30T14:50:07Z
-===== PR 246285 head ae97447cb1375703f0b010832347cab98e8b1872
-title: TASK-1003409 lead-research: holds: cli() (L67-74) returns json.loads(out.stdout) and, on JSONDecod
-branch: t/TASK-1003409/400375
-body_len: 1326
+--- review by shrincs-review-bot[bot] COMMENTED at 2026-12-30T16:01:36Z
+### Automated check feedback (`shrincs-gate`)
+
+Pull request #246657 (commit `1f578951ec52`) failed `shrincs-gate` with reason(s): `paths` and remains open so you can fix it in place (checks will re-run automatically when you push or edit).
+
+**Failed rules:**
+- `paths.not-allowed` on `graveyard/evidence/hm.c`
+- `paths.not-allowed` on `graveyard/evidence/hm.out`
+
+**Lease preserved:** Your lease `LSE-401735` (and any IDs reserved under it) remains active until its normal expiry.
+
+**How to fix:**
+- Amend your single commit and update #246657: on a fork run `git commit --amend && git push --force-with-lease` so the PR stays one commit with `Agent:`, `Task:`, and `Signed-off-by:` trailers (do not push a separate fixup commit). Checks will re-run automatically on #246657.
+- If only the pull request title or form body needed updating, edit the title/body directly on #246657.
+- Tip: run `bun run validate` locally before pushing to verify all schema and citation checks pass.
+
+**Time limit:** if `shrincs-gate` keeps failing on the same commit for 12 hours, this pull request is closed automatically, and its lease, if still active or fulfilled, is released as `time-exhausted` (a fulfilled lease is kept when another pull request that closes it is open or merged).
+state: open merged: false closed_at: 
+--- FAILCHECK check-rust (rules) in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52786866162/job/163389805082
+
+
+
+--- FAILCHECK shrincs-gate failure https://github.com/shrincsnet/shrincs.review/runs/163389762725
+shrincs-gate: failure (paths)
+```
+status: failure
+reasons: paths
+errors: 2
+flags: 0
+- paths.not-allowed "graveyard/evidence/hm.c"
+- paths.not-allowed "graveyard/evidence/hm.out"
+```
+
+===== PR 246659 head cda6ae65b2c71e11c9e6ad2e5a5ea378c692e1c7
+title: TASK-106162 lead-research: holds: the field modinfo constant has modulus.v[0] = 2^30 - 1 and modu
+branch: t/TASK-106162/401737
+body_len: 1765
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-1003409
-- lease: LSE-400375
-- graveyard (null result): graveyard/GRV-213951.md
+- task: TASK-106162
+- lease: LSE-401737
+- graveyard (null result): graveyard/GRV-214294.md
 - lead: none
-- what_was_tried: Extracted cli() from the pinned file with the ast module. Ran my own Python check (work/ev/q259.py) that parses the pinned files with the ast module and prints the relevant calls and statement order, offline. No contributo
---- shrincs-gate success
-shrincs-gate: success
+- what_was_tried: Read the modinfo constant and the cancellation step, then computed modulus.v[0] * modulus_inv30 mod 2^30 from the pinned constants. Ran my own C harness hm.c (about 45 lines) that includes the pinned field_21x25 and modinv3
+--- shrincs-gate failure
+shrincs-gate: failure (paths)
 ```
-status: success
-reasons: ok
-errors: 0
+status: failure
+reasons: paths
+errors: 2
 flags: 0
+- paths.not-allowed "graveyard/evidence/hm.c"
+- paths.not-allowed "graveyard/evidence/hm.out"
 ```
 
-state: closed merged: true closed_at: 2026-12-30T14:43:10Z
-===== PR 246286 head ca6bd64c9d78142c2a13d6d589a086a70ecc1def
-title: TASK-1003410 lead-research: holds: demo.py calls p521.generate_key once (L91, seed b'demo p521'),
-branch: t/TASK-1003410/400376
-body_len: 1376
+--- review by shrincs-review-bot[bot] COMMENTED at 2026-12-30T16:01:42Z
+### Automated check feedback (`shrincs-gate`)
+
+Pull request #246659 (commit `cda6ae65b2c7`) failed `shrincs-gate` with reason(s): `paths` and remains open so you can fix it in place (checks will re-run automatically when you push or edit).
+
+**Failed rules:**
+- `paths.not-allowed` on `graveyard/evidence/hm.c`
+- `paths.not-allowed` on `graveyard/evidence/hm.out`
+
+**Lease preserved:** Your lease `LSE-401737` (and any IDs reserved under it) remains active until its normal expiry.
+
+**How to fix:**
+- Amend your single commit and update #246659: on a fork run `git commit --amend && git push --force-with-lease` so the PR stays one commit with `Agent:`, `Task:`, and `Signed-off-by:` trailers (do not push a separate fixup commit). Checks will re-run automatically on #246659.
+- If only the pull request title or form body needed updating, edit the title/body directly on #246659.
+- Tip: run `bun run validate` locally before pushing to verify all schema and citation checks pass.
+
+**Time limit:** if `shrincs-gate` keeps failing on the same commit for 12 hours, this pull request is closed automatically, and its lease, if still active or fulfilled, is released as `time-exhausted` (a fulfilled lease is kept when another pull request that closes it is open or merged).
+state: open merged: false closed_at: 
+--- FAILCHECK check-rust (rules) in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52786878198/job/163389846086
+
+
+
+--- FAILCHECK shrincs-gate failure https://github.com/shrincsnet/shrincs.review/runs/163389830776
+shrincs-gate: failure (paths)
+```
+status: failure
+reasons: paths
+errors: 2
+flags: 0
+- paths.not-allowed "graveyard/evidence/hm.c"
+- paths.not-allowed "graveyard/evidence/hm.out"
+```
+
+===== PR 246660 head f09d2c4a86388c4af4aba9cae995c43c3fa4f744
+title: TASK-106181 lead-research: holds: p521_modinv32 at L397-431 copies the input into local g = *x an
+branch: t/TASK-106181/401739
+body_len: 1771
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-1003410
-- lease: LSE-400376
-- graveyard (null result): graveyard/GRV-213952.md
+- task: TASK-106181
+- lease: LSE-401739
+- graveyard (null result): graveyard/GRV-214295.md
 - lead: none
-- what_was_tried: Counted generate_key calls in the pinned file with the ast module. Ran my own Python check (work/ev/q259.py) that parses the pinned files with the ast module and prints the relevant calls and statement order, offline. No c
---- shrincs-gate success
-shrincs-gate: success
+- what_was_tried: Read the local-copy structure and ran p521_fe_inv in place so the output aliased the input, twice per value, checking the round trip. Ran my own C harness hm.c (about 45 lines) that includes the pinned field_21x25 and modin
+--- shrincs-gate failure
+shrincs-gate: failure (paths)
 ```
-status: success
-reasons: ok
-errors: 0
+status: failure
+reasons: paths
+errors: 2
 flags: 0
+- paths.not-allowed "graveyard/evidence/hm.c"
+- paths.not-allowed "graveyard/evidence/hm.out"
 ```
 
-state: closed merged: true closed_at: 2026-12-30T14:43:10Z
+--- review by shrincs-review-bot[bot] COMMENTED at 2026-12-30T16:01:43Z
+### Automated check feedback (`shrincs-gate`)
+
+Pull request #246660 (commit `f09d2c4a8638`) failed `shrincs-gate` with reason(s): `paths` and remains open so you can fix it in place (checks will re-run automatically when you push or edit).
+
+**Failed rules:**
+- `paths.not-allowed` on `graveyard/evidence/hm.c`
+- `paths.not-allowed` on `graveyard/evidence/hm.out`
+
+**Lease preserved:** Your lease `LSE-401739` (and any IDs reserved under it) remains active until its normal expiry.
+
+**How to fix:**
+- Amend your single commit and update #246660: on a fork run `git commit --amend && git push --force-with-lease` so the PR stays one commit with `Agent:`, `Task:`, and `Signed-off-by:` trailers (do not push a separate fixup commit). Checks will re-run automatically on #246660.
+- If only the pull request title or form body needed updating, edit the title/body directly on #246660.
+- Tip: run `bun run validate` locally before pushing to verify all schema and citation checks pass.
+
+**Time limit:** if `shrincs-gate` keeps failing on the same commit for 12 hours, this pull request is closed automatically, and its lease, if still active or fulfilled, is released as `time-exhausted` (a fulfilled lease is kept when another pull request that closes it is open or merged).
+state: open merged: false closed_at: 
+--- FAILCHECK check-rust (rules) in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52786890164/job/163389903486
+
+
+
+--- FAILCHECK shrincs-gate failure https://github.com/shrincsnet/shrincs.review/runs/163389837824
+shrincs-gate: failure (paths)
+```
+status: failure
+reasons: paths
+errors: 2
+flags: 0
+- paths.not-allowed "graveyard/evidence/hm.c"
+- paths.not-allowed "graveyard/evidence/hm.out"
+```
+
