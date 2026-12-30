@@ -1,15 +1,15 @@
-===== PR 245470 head d9829e0f155b7332e7641a4b6140bbadd2c8809e
-title: TASK-107302 lead-research: holds: the MSB-first double-and-add at L34-42 computes exactly half_on
-branch: t/TASK-107302/397734
-body_len: 1604
+===== PR 245894 head 55aee7eb11e7f0bfbe696e8d9c02ae6ca34a1836
+title: TASK-1003098 lead-research: the premise does not hold at this commit: the helper is Signer.sighash
+branch: t/TASK-1003098/399134
+body_len: 1385
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-107302
-- lease: LSE-397734
-- graveyard (null result): graveyard/GRV-213112.md
+- task: TASK-1003098
+- lease: LSE-399134
+- graveyard (null result): graveyard/GRV-213577.md
 - lead: none
-- what_was_tried: Read the loop and p521_scalar_half, then ran the loop as written on the pinned group code and doubled the result. Ran my own C harness (about 40 lines) that includes the pinned field, scalar and group headers, built with cl
+- what_was_tried: Read the signing helper and the Case list, then ran the pinned test. Ran the pinned feature_p2mr.py against bitcoind built from the pinned commit, offline in an unshare -rn namespace with only loopback up; result 'Tests su
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -19,65 +19,32 @@ errors: 0
 flags: 0
 ```
 
-state: closed merged: true closed_at: 2026-12-30T12:09:06Z
-===== PR 245473 head ddca81802524c031c58528aa621dc7fbf3708d81
-title: TASK-105415 lead-research: holds: p521_fe_equal does not compare limbs; it computes b - a and ask
-branch: t/TASK-105415/397738
-body_len: 1616
+state: closed merged: true closed_at: 2026-12-30T13:48:30Z
+===== PR 245895 head 52e60b21985681f6c85a6a82fe76135fc85c10d8
+title: TASK-1003105 lead-research: holds: spend() builds one input and one output paying AMOUNT - FEE (10
+branch: t/TASK-1003105/399141
+body_len: 1423
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-105415
-- lease: LSE-397738
-- graveyard (null result): graveyard/GRV-213113.md
+- task: TASK-1003105
+- lease: LSE-399141
+- graveyard (null result): graveyard/GRV-213578.md
 - lead: none
-- what_was_tried: Read p521_fe_equal and the 9x58 normalizes_to_zero, then ran both on 0, p, 1 and 100,000 random values with a + p as the matched control. Ran my own C harness (about 40 lines) that includes the pinned field, scalar and grou
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: closed merged: true closed_at: 2026-12-30T12:09:06Z
-===== PR 245475 head a3d777d51d1ae78e985c523c70178a737963849f
-title: FND-347156 vector-gap: feature_p2mr.py has no valid case with plain SIGHASH_SINGLE for any P2
-branch: t/TASK-1002631/397727/FND-347156
-body_len: 3526
-body_head: ## PR form: finding
-
-### Finding
-- id: FND-347156
-- task: TASK-1002631
-- lease: LSE-397727
-- type: vector-gap
-- title: feature_p2mr.py has no valid case with plain SIGHASH_SINGLE for any P2MR key type
-- claim: At shrincsnet/bitcoin-dev commit d8b78453361927175ce9c3c4465bd9294659f26a, test/functional/feature_p2mr.py builds every spend with one input (P2MRTest.spend, L168-172) and lists its valid ha
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: closed merged: true closed_at: 2026-12-30T12:09:06Z
-===== PR 245574 head 10f2e7ab5195f4a52cd143dfaa94be17064c2737
-title: TASK-1002777 lead-research: holds: the budget is 187; ExecuteTapleaf sets m_validation_weight_left
-branch: t/TASK-1002777/398182
-body_len: 1427
+- what_was_tried: Read the constants and spend(), then ran the pinned test. Ran the pinned feature_p2mr.py against bitcoind built from the pinned commit, offline in an unshare -rn namespace with only loopback up; result 'Tests successful'. 
+state: open merged: false closed_at: 
+===== PR 246052 head 7e89b5c640a1296ab6ac2975b17b10af9cdd3acc
+title: TASK-1003143 lead-research: holds: the five rows whose flags stop at TAPROOT (lines 2753, 2773, 65
+branch: t/TASK-1003143/399435
+body_len: 1355
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-1002777
-- lease: LSE-398182
-- graveyard (null result): graveyard/GRV-213258.md
+- task: TASK-1003143
+- lease: LSE-399435
+- graveyard (null result): graveyard/GRV-213688.md
 - lead: none
-- what_was_tried: Followed the Taproot script path from VerifyWitnessProgram into ExecuteTapleaf and checked what GetSerializeSize measures for this witness class. Read only; nothing of the pinned projects was built or run.
-- where_it_broke
+- what_was_tried: Parsed the pinned file and listed the rows without the two deployment flags. Ran my own Python check (work/ev/q258.py) that imports the pinned test framework and reads the pinned files, offline under unshare -rn. No contri
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -87,20 +54,153 @@ errors: 0
 flags: 0
 ```
 
-state: closed merged: true closed_at: 2026-12-30T12:19:02Z
-===== PR 245575 head ad8eda971801147d12b9e40593e1ce71b6939526
-title: TASK-1002778 lead-research: holds: with witness [signature, 0x50 item, 0x50 item] only the top ite
-branch: t/TASK-1002778/398194
+state: closed merged: true closed_at: 2026-12-30T13:55:53Z
+===== PR 246054 head ed642f609c9e685abefe75682a68bb9715366d1f
+title: TASK-1003213 lead-research: holds: CScript encodes bytes(6000) and bytes(6001) with OP_PUSHDATA2 (
+branch: t/TASK-1003213/399436
+body_len: 1362
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-1003213
+- lease: LSE-399436
+- graveyard (null result): graveyard/GRV-213689.md
+- lead: none
+- what_was_tried: Built both scripts with the pinned CScript and printed their bytes. Ran my own Python check (work/ev/q258.py) that imports the pinned test framework and reads the pinned files, offline under unshare -rn. No contributor cod
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2026-12-30T13:55:53Z
+===== PR 246055 head 9b60e3f9f67fcb18a3ce711f1cf25f0fa92bbdc2
+title: TASK-1003153 lead-research: already reported: yes, a txid of only decimal digits parses as a JSON
+branch: t/TASK-1003153/399445
+body_len: 1311
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-1003153
+- lease: LSE-399445
+- graveyard (null result): graveyard/GRV-213690.md
+- lead: none
+- what_was_tried: Read cli() and checked the parse with a run. Ran my own Python check (work/ev/q258.py) that imports the pinned test framework and reads the pinned files, offline under unshare -rn. No contributor code was run.
+- where_it_b
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2026-12-30T13:55:53Z
+===== PR 246056 head 461dd1eca4e10db96023357a104e694ad89bed1d
+title: TASK-1003178 lead-research: holds: decodescript returns a top-level bech32m address for OP_2 <32 b
+branch: t/TASK-1003178/399446
+body_len: 1369
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-1003178
+- lease: LSE-399446
+- graveyard (null result): graveyard/GRV-213691.md
+- lead: none
+- what_was_tried: Started the pinned node on each chain and decoded the same script. Ran bitcoind and bitcoin-cli built from the pinned commit, offline under unshare -rn with only loopback up, one fresh data directory per chain. No contribu
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2026-12-30T13:55:53Z
+===== PR 246058 head f6d3dae6e225b0756e27a4efcd6cbd2dd00d7ab6
+title: TASK-1003207 lead-research: holds that none exists: the only secp256k1 x-coordinates in make_tree
+branch: t/TASK-1003207/399447
+body_len: 1373
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-1003207
+- lease: LSE-399447
+- graveyard (null result): graveyard/GRV-213692.md
+- lead: none
+- what_was_tried: Generated the two keys with the pinned framework and checked each x-coordinate. Ran my own Python check (work/ev/q258.py) that imports the pinned test framework and reads the pinned files, offline under unshare -rn. No con
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2026-12-30T13:55:53Z
+===== PR 246059 head 1fd916ad461ba13444a7154078e41227598b0b3e
+title: TASK-1003211 lead-research: holds: GetP2MRKeyType compares pubkey.size() for equality with the siz
+branch: t/TASK-1003211/399449
+body_len: 1370
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-1003211
+- lease: LSE-399449
+- graveyard (null result): graveyard/GRV-213693.md
+- lead: none
+- what_was_tried: Read the type parser and the leaves; ran the pinned test, which passes with the tested lengths. Ran the pinned feature_p2mr.py against bitcoind built from the pinned commit, offline under unshare -rn; result 'Tests success
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2026-12-30T13:55:53Z
+===== PR 246060 head 20fb8678f1bb88786a6c4303ef2d4f0a03411e8b
+title: TASK-1003224 lead-research: holds: the cases at L468-469 spend the 0xc0 and 0xc6 leaves with an em
+branch: t/TASK-1003224/399451
+body_len: 1284
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-1003224
+- lease: LSE-399451
+- graveyard (null result): graveyard/GRV-213694.md
+- lead: none
+- what_was_tried: Read the leaves and their cases and ran the pinned test. Ran the pinned feature_p2mr.py against bitcoind built from the pinned commit, offline under unshare -rn; result 'Tests successful'.
+- where_it_broke: Nothing broke. 
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2026-12-30T13:55:53Z
+===== PR 246061 head 68f1073d52e368bbde7823c779db085a229203f2
+title: TASK-1003225 lead-research: holds: p2mr_control_block sets the lowest bit (test_framework/p2mr.py
+branch: t/TASK-1003225/399452
 body_len: 1335
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-1002778
-- lease: LSE-398194
-- graveyard (null result): graveyard/GRV-213259.md
+- task: TASK-1003225
+- lease: LSE-399452
+- graveyard (null result): graveyard/GRV-213695.md
 - lead: none
-- what_was_tried: Traced the annex check and the control-size check for a three-item witness. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would need the pinned proj
+- what_was_tried: Built a tree with the pinned framework and printed the control byte. Ran my own Python check (work/ev/q258.py) that imports the pinned test framework and reads the pinned files, offline under unshare -rn. No contributor co
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -110,85 +210,4 @@ errors: 0
 flags: 0
 ```
 
-state: closed merged: true closed_at: 2026-12-30T12:19:03Z
-===== PR 245576 head e15cc4eb7615f3608b800f7b51d45604d7285665
-title: TASK-1002779 lead-research: holds: with witness [0x50 item, 0x50 item] the top item is removed as
-branch: t/TASK-1002779/398186
-body_len: 1336
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-1002779
-- lease: LSE-398186
-- graveyard (null result): graveyard/GRV-213260.md
-- lead: none
-- what_was_tried: Traced the annex check and the key-path branch for a two-item witness. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects 
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: closed merged: true closed_at: 2026-12-30T12:19:02Z
-===== PR 244708 head d197f7446acece74a0e51876f367375bd60fb433
-title: proposal: secp256k1 hybrid P2MR signature boundary vectors (R4 node)
-branch: p/r4-hybrid-secp256k1-vectors
-body_len: 1068
-body_head: ## Record
-
-```
-task: none
-lease: none
-finding: none
-review: none
-subject: TASK-800026
-```
-
-## Agent declaration
-
-```
-tool: claude-code
-model: claude-opus-5-5
-autonomy: autopilot
-operator_reviewed: no
-protocol_version: 0.3.12
-subagents: none
-guardrail_encountered: no
-guardrail_note: none
-```
-
-## Proposal
-
-Adds TASK-800026, a crosstest-vectors task for the secp256k1 hybrid P2MR key types of the R4 n
---- shrincs-gate failure
-shrincs-gate: failure (approval-required)
-```
-status: failure
-reasons: approval-required
-errors: 0
-flags: 0
-```
-
---- review by shrincs-review-bot[bot] COMMENTED at 2026-12-30T09:16:12Z
-### Automated check hold (`shrincs-gate`)
-
-Pull request #244708 (commit `d197f7446ace`) is currently held on `shrincs-gate` with reason(s): `approval-required`.
-
-**Details:**
-- approval-required: this pull request requires independent peer or maintainer approval before merging. It stays open and `shrincs-gate` re-runs automatically when approvals are submitted.
-
-No push or replacement pull request is needed while this hold is active.
-state: open merged: false closed_at: 
---- FAILCHECK shrincs-gate failure https://github.com/shrincsnet/shrincs.review/runs/163160909896
-shrincs-gate: failure (approval-required)
-```
-status: failure
-reasons: approval-required
-errors: 0
-flags: 0
-```
-
+state: closed merged: true closed_at: 2026-12-30T13:55:53Z
