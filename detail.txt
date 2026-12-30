@@ -1,16 +1,16 @@
-===== PR 241732 head 267522cc4780a2d67a2266d0cbdf4375cc3bbddf
-title: FND-339198 impl-bug: Custom signet spacing above eight hours turns off wallet anti-fee-snip
-branch: t/TASK-999060/389135/FND-339198
-body_len: 3606
+===== PR 241854 head f84cc2a5d21e3fbeb120d04252538418830c866f
+title: FND-339380 impl-bug: Two-week signet spacing equals the 14-day mempool expiry, so pending t
+branch: t/TASK-999505/389333/FND-339380
+body_len: 3894
 body_head: ## PR form: finding
 
 ### Finding
-- id: FND-339198
-- task: TASK-999060
-- lease: LSE-389135
+- id: FND-339380
+- task: TASK-999505
+- lease: LSE-389333
 - type: impl-bug
-- title: Custom signet spacing above eight hours turns off wallet anti-fee-sniping for most of each block interval
-- claim: At shrincsnet/bitcoin-dev commit d8b78453361927175ce9c3c4465bd9294659f26a, src/chainparams.cpp ReadSigNetArgs (L123-133) accepts any -signetblocktime that divides two we
+- title: Two-week signet spacing equals the 14-day mempool expiry, so pending transactions expire before the next block
+- claim: At shrincsnet/bitcoin-dev commit d8b78453361927175ce9c3c4465bd9294659f26a, src/chainparams.cpp ReadSigNetArgs (L123-133) accepts any -signetblocktime that divides t
 --- shrincs-gate success
 shrincs-gate: success
 ```
