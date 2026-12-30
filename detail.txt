@@ -1,35 +1,17 @@
-===== PR 247580 head cbf408ff1f463fa2455252ede3059d06e9952bc4
-title: TASK-1004160 lead-research: holds: the two shapes differ: a bare P2MR output is classified WITNESS
-branch: t/TASK-1004160/405619
-body_len: 1498
+===== PR 247865 head 5ef5d4b28967d17300ab7a2d3d11963b19ad64cb
+title: TASK-1004203 lead-research: holds: feature_p2mr.py pays a fixed AMOUNT = 100_000 satoshis to every
+branch: t/TASK-1004203/406506
+body_len: 1459
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-1004160
-- lease: LSE-405619
-- graveyard (null result): graveyard/GRV-215184.md
+- task: TASK-1004203
+- lease: LSE-406506
+- graveyard (null result): graveyard/GRV-215449.md
 - lead: none
-- what_was_tried: Traced both paths: the bare case returns at L660 with an empty ret; the P2SH case returns the redeemScript at L682 and the recursion at L764 re-enters SignStep, reaching the P2MR refusal on the inner script. Read only; the
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
+- what_was_tried: Read the AMOUNT and FEE constants and their only uses in fund and spend; both are the fixed 100_000 and 80_000 values, never varied, so no large-value or zero-value sighash is exercised. Read only; the test was not run (a 
 state: open merged: false closed_at: 
-===== PR 247582 head 793126a05849101706f0605c88552059a37a10b8
-title: TASK-1004157 lead-research: holds: adding P2MR signing needs more than the switch case: the WITNES
-branch: t/TASK-1004157/405618
-body_len: 1444
-body_head: ## PR form: lead-research deliverable
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52827683335/job/163529111670
 
-### Deliverable
-- task: TASK-1004157
-- lease: LSE-405618
-- graveyard (null result): graveyard/GRV-215185.md
-- lead: none
-- what_was_tried: Compared the P2MR switch case with the three witness-bearing types: each has both a SignStep case and a ProduceSignature assembly branch, while P2MR has only the refusing case. Read only; the node was not run (a control-fl
-state: open merged: false closed_at: 
+
+
