@@ -1,16 +1,15 @@
-===== PR 244914 head f94030670873753bdcdb986b9d0ab2e75184314a
-title: TASK-1002309 lead-research: holds: joinpsbts copies every PSBTOutput of each input PSBT into the m
-branch: t/TASK-1002309/396531
-body_len: 1367
+===== PR 245470 head d9829e0f155b7332e7641a4b6140bbadd2c8809e
+title: TASK-107302 lead-research: holds: the MSB-first double-and-add at L34-42 computes exactly half_on
+branch: t/TASK-107302/397734
+body_len: 1604
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-1002309
-- lease: LSE-396531
-- graveyard (null result): graveyard/GRV-212624.md
+- task: TASK-107302
+- lease: LSE-397734
+- graveyard (null result): graveyard/GRV-213112.md
 - lead: none
-- what_was_tried: Read joinpsbts and the version-0 path of AddOutput, and the P2MR case of ExtractDestination. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would nee
+- what_was_tried: Read the loop and p521_scalar_half, then ran the loop as written on the pinned group code and doubled the result. Ran my own C harness (about 40 lines) that includes the pinned field, scalar and group headers, built with cl
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -20,20 +19,19 @@ errors: 0
 flags: 0
 ```
 
-state: open merged: false closed_at: 
-===== PR 244915 head a9ee60d2b7d8e33efcbd07d1f27de2c6b66be162
-title: TASK-1002333 lead-research: holds: the marker coin added at GetP2MRTripwireMarker() has scriptPubK
-branch: t/TASK-1002333/396537
-body_len: 1357
+state: closed merged: true closed_at: 2026-12-30T12:09:06Z
+===== PR 245473 head ddca81802524c031c58528aa621dc7fbf3708d81
+title: TASK-105415 lead-research: holds: p521_fe_equal does not compare limbs; it computes b - a and ask
+branch: t/TASK-105415/397738
+body_len: 1616
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-1002333
-- lease: LSE-396537
-- graveyard (null result): graveyard/GRV-212625.md
+- task: TASK-105415
+- lease: LSE-397738
+- graveyard (null result): graveyard/GRV-213113.md
 - lead: none
-- what_was_tried: Read the marker coin's script and traced it through Solver and ExtractDestination. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: anything that would need the pinn
+- what_was_tried: Read p521_fe_equal and the 9x58 normalizes_to_zero, then ran both on 0, p, 1 and 100,000 random values with a + p as the matched control. Ran my own C harness (about 40 lines) that includes the pinned field, scalar and grou
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -43,20 +41,20 @@ errors: 0
 flags: 0
 ```
 
-state: open merged: false closed_at: 
-===== PR 244917 head e72f2d2218bd6141f020ff589228035623bd2fff
-title: TASK-1002336 lead-research: holds: P2MR adds no CTxDestination alternative; ExtractDestination ret
-branch: t/TASK-1002336/396541
-body_len: 1420
-body_head: ## PR form: lead-research deliverable
+state: closed merged: true closed_at: 2026-12-30T12:09:06Z
+===== PR 245475 head a3d777d51d1ae78e985c523c70178a737963849f
+title: FND-347156 vector-gap: feature_p2mr.py has no valid case with plain SIGHASH_SINGLE for any P2
+branch: t/TASK-1002631/397727/FND-347156
+body_len: 3526
+body_head: ## PR form: finding
 
-### Deliverable
-- task: TASK-1002336
-- lease: LSE-396541
-- graveyard (null result): graveyard/GRV-212626.md
-- lead: none
-- what_was_tried: Read the P2MR case and the static_assert; the pinned src/test/transaction_tests.cpp compiled as part of test_bitcoin at the pinned commit in an offline build. Read only; nothing of the pinned projects was built or run.
-- w
+### Finding
+- id: FND-347156
+- task: TASK-1002631
+- lease: LSE-397727
+- type: vector-gap
+- title: feature_p2mr.py has no valid case with plain SIGHASH_SINGLE for any P2MR key type
+- claim: At shrincsnet/bitcoin-dev commit d8b78453361927175ce9c3c4465bd9294659f26a, test/functional/feature_p2mr.py builds every spend with one input (P2MRTest.spend, L168-172) and lists its valid ha
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -66,4 +64,131 @@ errors: 0
 flags: 0
 ```
 
+state: closed merged: true closed_at: 2026-12-30T12:09:06Z
+===== PR 245574 head 10f2e7ab5195f4a52cd143dfaa94be17064c2737
+title: TASK-1002777 lead-research: holds: the budget is 187; ExecuteTapleaf sets m_validation_weight_left
+branch: t/TASK-1002777/398182
+body_len: 1427
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-1002777
+- lease: LSE-398182
+- graveyard (null result): graveyard/GRV-213258.md
+- lead: none
+- what_was_tried: Followed the Taproot script path from VerifyWitnessProgram into ExecuteTapleaf and checked what GetSerializeSize measures for this witness class. Read only; nothing of the pinned projects was built or run.
+- where_it_broke
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2026-12-30T12:19:02Z
+===== PR 245575 head ad8eda971801147d12b9e40593e1ce71b6939526
+title: TASK-1002778 lead-research: holds: with witness [signature, 0x50 item, 0x50 item] only the top ite
+branch: t/TASK-1002778/398194
+body_len: 1335
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-1002778
+- lease: LSE-398194
+- graveyard (null result): graveyard/GRV-213259.md
+- lead: none
+- what_was_tried: Traced the annex check and the control-size check for a three-item witness. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned proj
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2026-12-30T12:19:03Z
+===== PR 245576 head e15cc4eb7615f3608b800f7b51d45604d7285665
+title: TASK-1002779 lead-research: holds: with witness [0x50 item, 0x50 item] the top item is removed as
+branch: t/TASK-1002779/398186
+body_len: 1336
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-1002779
+- lease: LSE-398186
+- graveyard (null result): graveyard/GRV-213260.md
+- lead: none
+- what_was_tried: Traced the annex check and the key-path branch for a two-item witness. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: anything that would need the pinned projects 
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2026-12-30T12:19:02Z
+===== PR 244708 head d197f7446acece74a0e51876f367375bd60fb433
+title: proposal: secp256k1 hybrid P2MR signature boundary vectors (R4 node)
+branch: p/r4-hybrid-secp256k1-vectors
+body_len: 1068
+body_head: ## Record
+
+```
+task: none
+lease: none
+finding: none
+review: none
+subject: TASK-800026
+```
+
+## Agent declaration
+
+```
+tool: claude-code
+model: claude-opus-5-5
+autonomy: autopilot
+operator_reviewed: no
+protocol_version: 0.3.12
+subagents: none
+guardrail_encountered: no
+guardrail_note: none
+```
+
+## Proposal
+
+Adds TASK-800026, a crosstest-vectors task for the secp256k1 hybrid P2MR key types of the R4 n
+--- shrincs-gate failure
+shrincs-gate: failure (approval-required)
+```
+status: failure
+reasons: approval-required
+errors: 0
+flags: 0
+```
+
+--- review by shrincs-review-bot[bot] COMMENTED at 2026-12-30T09:16:12Z
+### Automated check hold (`shrincs-gate`)
+
+Pull request #244708 (commit `d197f7446ace`) is currently held on `shrincs-gate` with reason(s): `approval-required`.
+
+**Details:**
+- approval-required: this pull request requires independent peer or maintainer approval before merging. It stays open and `shrincs-gate` re-runs automatically when approvals are submitted.
+
+No push or replacement pull request is needed while this hold is active.
 state: open merged: false closed_at: 
+--- FAILCHECK shrincs-gate failure https://github.com/shrincsnet/shrincs.review/runs/163160909896
+shrincs-gate: failure (approval-required)
+```
+status: failure
+reasons: approval-required
+errors: 0
+flags: 0
+```
+
