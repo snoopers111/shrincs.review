@@ -1,16 +1,64 @@
-===== PR 257793 head 2a3f3ed235058cb5765e2721513ff640f0b79037
-title: TASK-1008262 lead-research: the test is narrower than its name, but no flag is missing: CheckMapFl
-branch: t/TASK-1008262/420590
-body_len: 1374
+===== PR 257983 head 6f19bfdc183f2cce64417503a552f0d2eec2a673
+title: TASK-1008466 lead-research: yes, if every input is identical: the BIP says stateful signing is det
+branch: t/TASK-1008466/420820
+body_len: 1572
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-1008262
-- lease: LSE-420590
-- graveyard (null result): graveyard/GRV-225552.md
+- task: TASK-1008466
+- lease: LSE-420820
+- graveyard (null result): graveyard/GRV-225744.md
 - lead: none
-- what_was_tried: Listed the enum members of script_verify_flag_name and the FLAG_NAME entries at the pin and diffed the two sets; read CheckMapFlagNames. Read only; nothing of the pinned project was built or run.
-- where_it_broke: Nothing 
+- what_was_tried: Read the determinism statement, PRF_msg_sf and the caution on state_ctr in the BIP, and the Store-then-Sign section of the guide, and checked whether the guide covers re-signing a stored message after a crash. Read only; n
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+===== PR 257984 head 38f805d6610d85227b86c140abcb3fd0b86b8a6e
+title: TASK-1008469 lead-research: the guide does not cover batches, but a single write that reserves cou
+branch: t/TASK-1008469/420821
+body_len: 1489
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-1008469
+- lease: LSE-420821
+- graveyard (null result): graveyard/GRV-225745.md
+- lead: none
+- what_was_tried: Read the Store-then-Sign section and the counter definition in the guide and the state caution in the BIP, and checked whether batching or reservation is mentioned anywhere in the guide. Read only; nothing of the pinned pr
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52951346181/job/163941507153
+
+
+
+===== PR 257985 head 483fa99b551b406627fae2a69534c90d3f0bc2ca
+title: TASK-1008473 lead-research: both depend on secrets but are published: the randomizer is PRF_msg_sf
+branch: t/TASK-1008473/420824
+body_len: 1499
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-1008473
+- lease: LSE-420824
+- graveyard (null result): graveyard/GRV-225746.md
+- lead: none
+- what_was_tried: Read PRF_msg_sf, H_msg_sf and the WOTS+C grinding in the BIP and listed which inputs are secret and which outputs the signature publishes. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothi
 --- shrincs-gate success
 shrincs-gate: success
 ```
