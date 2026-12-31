@@ -1,4 +1,4 @@
-===== PR 259631 head e2b74d1e8ce3faec33f6cb1a65dc8659da7948a7
+===== PR 259631 head 608091aefd9cc2f405f514386cd6cb24fb34c399
 title: TASK-1008689 lead-research: yes: xsha256 (reference.py L153-158) hashes SHA256(tag)||SHA256(tag)||
 branch: t/TASK-1008689/423180
 body_len: 1469
@@ -11,8 +11,17 @@ body_head: ## PR form: lead-research deliverable
 - lead: none
 - what_was_tried: Read xsha256, tagged_hash and int_to_bytes, then wrote my own MGF1 per RFC 8017 B.2.1 and my own transcription of the code read, and compared them on the 15 requested cases. The pinned reference was not executed.
 - where_i
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
 state: open merged: false closed_at: 
-===== PR 259632 head 80195ef01ea6c74d33005277ebe0ba00504dce7a
+===== PR 259632 head b540d1673a07a19af5ead106c3788e32e701485b
 title: TASK-1008719 lead-research: yes: point_add (reference.py L42-56) takes the doubling branch for P1
 branch: t/TASK-1008719/423182
 body_len: 1346
@@ -25,25 +34,6 @@ body_head: ## PR form: lead-research deliverable
 - lead: none
 - what_was_tried: Read point_add, point_mul and schnorr_verify, and checked with my own Python that x = 0 and x = p - 1 have a square right-hand side on secp521r1. The pinned reference was not executed.
 - where_it_broke: Nothing broke. Not 
-state: open merged: false closed_at: 
-===== PR 259882 head 2195b76c4718d7b3eee101b0af1e892c8bd94439
-title: REV-042903 review of FND-365038: valid
-branch: r/REV-042903
-body_len: 1535
-body_head: ## PR form: review
-
-### Review
-- id: REV-042903
-- subject: FND-365038
-- subject_blob_sha: 98b5b50d0b88ed242e27ac0ac6f800d82e794936
-- review_round: 1
-- task: TASK-1010147
-- lease: LSE-423575
-- authors: [370362638]
-- verdict: valid
-- narrower claim (valid-narrower only): none
-- severity_assessment: not applicable (not a finding)
-- reasoning: Valid, low. Pre-state watch constants are resolved once (L
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -54,57 +44,3 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 260069 head 59d4934a6df2f6f9c46eeecb428f6c838cd39dbb
-title: TASK-166217 lead-research: yes, all three artifacts enforce the lengths first: the BIP's Verify i
-branch: t/TASK-166217/423827
-body_len: 1444
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-166217
-- lease: LSE-423827
-- graveyard (null result): graveyard/GRV-227462.md
-- lead: none
-- what_was_tried: Read the BIP Verify algorithm, the reference schnorr_verify, and the Lean and Rocq point and signature decoders and Verify definitions. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing b
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
---- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52983040767/job/164046641386
-
-
-
-===== PR 260071 head 72104086ae76b7f46fedd2d0f5f7f59bfeaea5a2
-title: TASK-1010139 lead-research: the guide does not address it: the Compression section (L187-195) only
-branch: t/TASK-1010139/423831
-body_len: 1386
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-1010139
-- lease: LSE-423831
-- graveyard (null result): graveyard/GRV-227463.md
-- lead: none
-- what_was_tried: Read the Compression and Offloading sections and searched the guide for decode, DEFLATE, block and limit; none appear. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covere
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
---- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52983050113/job/164046671951
-
-
-
