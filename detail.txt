@@ -1,16 +1,15 @@
-===== PR 259136 head 3de6708e4ae01dce113db6e944f815f664002a4f
-title: TASK-1009460 lead-research: a bytearray gives a 48-byte bytearray, which is unhashable and so fail
-branch: t/TASK-1009460/422596
-body_len: 1446
+===== PR 259276 head f39a918fa707b386d414760fc63ec48bd9c36763
+title: TASK-1009560 lead-research: yes, still excluded: line 31 bans storing state only on the listed med
+branch: t/TASK-1009560/422735
+body_len: 1541
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-1009460
-- lease: LSE-422596
-- graveyard (null result): graveyard/GRV-226781.md
+- task: TASK-1009560
+- lease: LSE-422735
+- graveyard (null result): graveyard/GRV-226878.md
 - lead: none
-- what_was_tried: Evaluated the same slice-and-concatenate expression, written by me, on bytes, bytearray and memoryview inputs of 82 bytes, and tried each result as a dict key. Only my own snippet ran.
-- where_it_broke: Nothing broke. Not 
+- what_was_tried: Read the Robust Storage and Redundancy sections and checked for any rule on splitting or sharing a counter; there is none, and the redundancy rule (use the highest of n counters) needs a full counter per site. Read only; n
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -21,22 +20,59 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
---- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52968959363/job/163999972953
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52971048694/job/164006839826
 
 
 
-===== PR 259138 head b10ac5f0a54ed57b14771166ae08995c85034b93
-title: TASK-1009466 lead-research: key order sets up no midstate: every tweakable hash starts with the 64
-branch: t/TASK-1009466/422607
-body_len: 1532
+===== PR 259277 head 36775a81fc596e1d6e751d3f067f25591efd7297
+title: TASK-1009561 lead-research: no: the guide requires a stored counter; L11-12 say the counter or a r
+branch: t/TASK-1009561/422736
+body_len: 1422
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-1009466
-- lease: LSE-422607
-- graveyard (null result): graveyard/GRV-226782.md
+- task: TASK-1009561
+- lease: LSE-422736
+- graveyard (null result): graveyard/GRV-226879.md
 - lead: none
-- what_was_tried: Read every hash function's input layout and the key serialization, and checked which first block each hash compresses. doc/p2mr-pqc.md only says the PQC leaf follows CHECKSIGMUX draft conventions and fixes no midstate rule
+- what_was_tried: Read the Problems, Robust Storage and Store-then-Sign sections; no passage allows deriving the counter from chain data instead of storing it. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: No
+state: open merged: false closed_at: 
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52971056843/job/164006868098
+
+
+
+===== PR 259280 head e19cd47d32582917761b7219756ed01c1c52a613
+title: TASK-1009562 lead-research: yes, still excluded as sole storage: L31 names Nostr without any encry
+branch: t/TASK-1009562/422737
+body_len: 1476
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-1009562
+- lease: LSE-422737
+- graveyard (null result): graveyard/GRV-226880.md
+- lead: none
+- what_was_tried: Read the Robust Storage list and the Redundancy and Remote Media text, and searched the guide for encrypt; its one occurrence is the Remote Media recommendation. Read only; nothing of the pinned projects was built or run.
+
+state: open merged: false closed_at: 
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52971066555/job/164006900629
+
+
+
+===== PR 259281 head f559d12c381c9f66faf122a5b1087a2f2d15f374
+title: TASK-1009564 lead-research: two of 168 rows: index 113 (p2mr/future 0xc4, 1003 items, 521587 bytes
+branch: t/TASK-1009564/422738
+body_len: 1418
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-1009564
+- lease: LSE-422738
+- graveyard (null result): graveyard/GRV-226881.md
+- lead: none
+- what_was_tried: Read the pinned JSON file as data with my own Python script (json.load, bytes.fromhex, running sums), and recorded for each row the item where the running sum first exceeds 65535. Only my own script ran.
+- where_it_broke: 
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -47,61 +83,7 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
---- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52968966402/job/163999996186
-
-
-
-===== PR 259139 head 936bfecfdbb3ce83d8b3b347ed708535f205e992
-title: TASK-1009469 lead-research: yes: keygen sets sk_seed = seed[0:16], sk_prf = seed[16:32], pk_seed =
-branch: t/TASK-1009469/422608
-body_len: 1388
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-1009469
-- lease: LSE-422608
-- graveyard (null result): graveyard/GRV-226783.md
-- lead: none
-- what_was_tried: Read shrincs_keygen from its signature to the return and traced each secret-key byte range back to the seed or sf_structure. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not 
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
---- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52968974345/job/164000022294
-
-
-
-===== PR 259140 head 7a9b149c6b65f030257ceed5c2619565104688bf
-title: TASK-1007994 lead-research: no encoder exists, by design: doc/p2mr-pqc.md L86-97 reserve type 0x02
-branch: t/TASK-1007994/422592
-body_len: 1490
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-1007994
-- lease: LSE-422592
-- graveyard (null result): graveyard/GRV-226784.md
-- lead: none
-- what_was_tried: Read the key-type constants and encoders in the test framework, the PQC leaf key rules in the doc, and the matching script and case entries in feature_p2mr.py. Read only; nothing of the pinned projects was built or run.
-- 
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
---- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52968981769/job/164000047124
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52971072383/job/164006920400
 
 
 
