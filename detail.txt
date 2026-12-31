@@ -1,15 +1,95 @@
-===== PR 258840 head 940e9da7547597ee8ffbdc5e070233d4f2669610
-title: TASK-1007712 lead-research: log_w = 17 is the first: from there a full chain index reaches 2^17 -
-branch: t/TASK-1007712/422091
-body_len: 1493
+===== PR 259136 head 3de6708e4ae01dce113db6e944f815f664002a4f
+title: TASK-1009460 lead-research: a bytearray gives a 48-byte bytearray, which is unhashable and so fail
+branch: t/TASK-1009460/422596
+body_len: 1446
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-1007712
-- lease: LSE-422091
-- graveyard (null result): graveyard/GRV-226595.md
+- task: TASK-1009460
+- lease: LSE-422596
+- graveyard (null result): graveyard/GRV-226781.md
 - lead: none
-- what_was_tried: Computed, with my own short Python, the chain count, trailing bits and largest reachable index for log_w 14 to 18 from the cited formulas, and searched stateful_params.py for raise or assert. Only my own arithmetic ran.
+- what_was_tried: Evaluated the same slice-and-concatenate expression, written by me, on bytes, bytearray and memoryview inputs of 82 bytes, and tried each result as a dict key. Only my own snippet ran.
+- where_it_broke: Nothing broke. Not 
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52968959363/job/163999972953
+
+
+
+===== PR 259138 head b10ac5f0a54ed57b14771166ae08995c85034b93
+title: TASK-1009466 lead-research: key order sets up no midstate: every tweakable hash starts with the 64
+branch: t/TASK-1009466/422607
+body_len: 1532
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-1009466
+- lease: LSE-422607
+- graveyard (null result): graveyard/GRV-226782.md
+- lead: none
+- what_was_tried: Read every hash function's input layout and the key serialization, and checked which first block each hash compresses. doc/p2mr-pqc.md only says the PQC leaf follows CHECKSIGMUX draft conventions and fixes no midstate rule
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52968966402/job/163999996186
+
+
+
+===== PR 259139 head 936bfecfdbb3ce83d8b3b347ed708535f205e992
+title: TASK-1009469 lead-research: yes: keygen sets sk_seed = seed[0:16], sk_prf = seed[16:32], pk_seed =
+branch: t/TASK-1009469/422608
+body_len: 1388
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-1009469
+- lease: LSE-422608
+- graveyard (null result): graveyard/GRV-226783.md
+- lead: none
+- what_was_tried: Read shrincs_keygen from its signature to the return and traced each secret-key byte range back to the seed or sf_structure. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not 
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52968974345/job/164000022294
+
+
+
+===== PR 259140 head 7a9b149c6b65f030257ceed5c2619565104688bf
+title: TASK-1007994 lead-research: no encoder exists, by design: doc/p2mr-pqc.md L86-97 reserve type 0x02
+branch: t/TASK-1007994/422592
+body_len: 1490
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-1007994
+- lease: LSE-422592
+- graveyard (null result): graveyard/GRV-226784.md
+- lead: none
+- what_was_tried: Read the key-type constants and encoders in the test framework, the PQC leaf key rules in the doc, and the matching script and case entries in feature_p2mr.py. Read only; nothing of the pinned projects was built or run.
 - 
 --- shrincs-gate success
 shrincs-gate: success
@@ -21,174 +101,7 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 258841 head 6d9557c42cbd89974be768daedea0e0afc18007d
-title: TASK-1009166 lead-research: the reason is in the code: under ECC_TIMING_RESISTANT every comb step
-branch: t/TASK-1009166/422088
-body_len: 1492
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-1009166
-- lease: LSE-422088
-- graveyard (null result): graveyard/GRV-226596.md
-- lead: none
-- what_was_tried: Read the FP_ECC option text, the FP_LUT selection and the fp_cache_t definition, and counted the points each entry allocates for FP_LUT 6 and 8. The exact byte size per point depends on the configured mp_int size and was n
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 258843 head 70138905f2a7a80bc9f3e5722eff799723bfc97e
-title: TASK-1009169 lead-research: ECC_SPEC_INT_CNT counts sp_int digits of SP_WORD_SIZE bits, not sp_c32
-branch: t/TASK-1009169/422090
-body_len: 1454
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-1009169
-- lease: LSE-422090
-- graveyard (null result): graveyard/GRV-226597.md
-- lead: none
-- what_was_tried: Read the ECC_SPEC_INT_CNT definition, MP_BITS_CNT, SP_INT_DIGITS and the SP_WORD_SIZE choices, and evaluated MP_BITS_CNT(522) for word sizes 64, 32 and 16. Read only; nothing of the pinned projects was built or run.
-- wher
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 259036 head aa54666d732b8b3e237806d16d2b2e9548cc5541
-title: REV-042637 review of FND-358125: valid
-branch: r/REV-042637
-body_len: 1516
-body_head: ## PR form: review
-
-### Review
-- id: REV-042637
-- subject: FND-358125
-- subject_blob_sha: bc44d9de486ffe631963f0892c28b7cdb36e1d18
-- review_round: 1
-- task: TASK-1009292
-- lease: LSE-422414
-- authors: [370362638]
-- verdict: valid
-- narrower claim (valid-narrower only): none
-- severity_assessment: not applicable (not a finding)
-- reasoning: Valid, informational. Both formal harnesses check only one
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
---- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52967302538/job/163994439908
-
-
-
-===== PR 259037 head 8bf81df7ea03d109bf28557aa977b2a5cdbd468e
-title: REV-042632 review of FND-357896: valid
-branch: r/REV-042632
-body_len: 1473
-body_head: ## PR form: review
-
-### Review
-- id: REV-042632
-- subject: FND-357896
-- subject_blob_sha: e2fad7ff0fc4a48e48aa484cb8ff43132c616a1c
-- review_round: 1
-- task: TASK-1009277
-- lease: LSE-422409
-- authors: [370362638]
-- verdict: valid
-- narrower claim (valid-narrower only): none
-- severity_assessment: not applicable (not a finding)
-- reasoning: Valid, low. schnorr_sign reduces any-length nonce output m
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
---- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52967309988/job/163994464362
-
-
-
-===== PR 259039 head cfbf41495d7820f36949511e7f77b986d361f920
-title: REV-042633 review of FND-358552: valid-narrower
-branch: r/REV-042633
-body_len: 1716
-body_head: ## PR form: review
-
-### Review
-- id: REV-042633
-- subject: FND-358552
-- subject_blob_sha: 911dd05fd9cb6b85f6cbc09089c0d4ea99c4ffda
-- review_round: 1
-- task: TASK-1009316
-- lease: LSE-422410
-- authors: [370362638]
-- verdict: valid-narrower
-- narrower claim (valid-narrower only): The wrong table selection occurs only with clang 18's experimental m68k backend, which miscompiles the C comparison to 25
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
---- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52967318489/job/163994492000
-
-
-
-===== PR 259042 head 1a6f596a89e280ca6da562648ec7728d755eab5c
-title: REV-042628 review of FND-357401: valid
-branch: r/REV-042628
-body_len: 1498
-body_head: ## PR form: review
-
-### Review
-- id: REV-042628
-- subject: FND-357401
-- subject_blob_sha: 1c247f9fa66e4150a8921f7d44b298f33409f70d
-- review_round: 1
-- task: TASK-1009252
-- lease: LSE-422404
-- authors: [370362638]
-- verdict: valid
-- narrower claim (valid-narrower only): none
-- severity_assessment: not applicable (not a finding)
-- reasoning: Valid, low. My clang 18 Cortex-M0 -O3 build gives p521_sca
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
---- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52967325946/job/163994516982
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52968981769/job/164000047124
 
 
 
