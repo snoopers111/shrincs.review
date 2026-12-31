@@ -26,10 +26,6 @@ body_head: ## PR form: lead-research deliverable
 - what_was_tried: Read the harness's flag handling and ExecuteTapleaf, and counted with my own Python the rows whose flags contain DISCOURAGE: zero of 168.
 - where_it_broke: Nothing broke. Not covered: other test files that may set the flag
 state: open merged: false closed_at: 
---- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52994180591/job/164084032440
-
-
-
 ===== PR 260814 head d990f84f93479efbeec1504e3e6cddb2e2450458
 title: TASK-1010018 lead-research: yes, same 50: in a 0xc2 leaf every non-empty check is charged VALIDATI
 branch: t/TASK-1010018/424805
@@ -57,3 +53,131 @@ body_head: ## PR form: lead-research deliverable
 - lead: none
 - what_was_tried: Read Store-then-Sign and Redundancy in state.md and the BIP's state management list, and searched state.md for fail, abort and roll; only the rollback-resistance lines match. Read only; nothing of the pinned projects was b
 state: open merged: false closed_at: 
+===== PR 260990 head 106605efefcfaae75d144b7ba78491526818b7db
+title: REV-043166 review of FND-360126: valid
+branch: r/REV-043166
+body_len: 1514
+body_head: ## PR form: review
+
+### Review
+- id: REV-043166
+- subject: FND-360126
+- subject_blob_sha: 7dbbe1177541a2ae8321a6d6310e73f245fbb662
+- review_round: 1
+- task: TASK-1010817
+- lease: LSE-425029
+- authors: [370362638]
+- verdict: valid
+- narrower claim (valid-narrower only): none
+- severity_assessment: not applicable (not a finding)
+- reasoning: Valid, informational. My own count: all 91 verification ro
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52995389415/job/164088116184
+
+
+
+===== PR 260991 head b05db0bf4e1c8c05e466ea72ca3ee97572b0c5d1
+title: REV-043150 review of FND-371573: trivial
+branch: r/REV-043150
+body_len: 1577
+body_head: ## PR form: review
+
+### Review
+- id: REV-043150
+- subject: FND-371573
+- subject_blob_sha: 6ab020bc35191e27ba4c6c53d4f914e0771f0846
+- review_round: 1
+- task: TASK-1010839
+- lease: LSE-425009
+- authors: [370362638]
+- verdict: trivial
+- narrower claim (valid-narrower only): none
+- severity_assessment: not applicable (not a finding)
+- reasoning: Trivial. Every signing row already fixes the exact expec
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52995399533/job/164088148293
+
+
+
+===== PR 260992 head 5e0038d5f22269a324bcd3597c529e7efc126841
+title: REV-043163 review of FND-363020: trivial
+branch: r/REV-043163
+body_len: 1530
+body_head: ## PR form: review
+
+### Review
+- id: REV-043163
+- subject: FND-363020
+- subject_blob_sha: 20bf0f902b6b9274bf4e3a32a360c0a4305e8df7
+- review_round: 1
+- task: TASK-1010828
+- lease: LSE-425025
+- authors: [370362638]
+- verdict: trivial
+- narrower claim (valid-narrower only): none
+- severity_assessment: not applicable (not a finding)
+- reasoning: Trivial. The 21x25 codecs write r->n before finishing re
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52995408819/job/164088176994
+
+
+
+===== PR 260994 head 9565ba20e9c6754081f54495a7bcfea476c2cfa0
+title: REV-043157 review of FND-364385: out-of-scope
+branch: r/REV-043157
+body_len: 1564
+body_head: ## PR form: review
+
+### Review
+- id: REV-043157
+- subject: FND-364385
+- subject_blob_sha: eea4d8b4c05c1aad087acc7bf0f6f43e4af99a5a
+- review_round: 1
+- task: TASK-1010830
+- lease: LSE-425018
+- authors: [370362638]
+- verdict: out-of-scope
+- narrower claim (valid-narrower only): none
+- severity_assessment: not applicable (not a finding)
+- reasoning: Out of scope. The cited MaxSatSize code in descript
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52995418077/job/164088205794
+
+
+
