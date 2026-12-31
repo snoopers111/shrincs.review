@@ -123,6 +123,15 @@ body_head: ## PR form: lead-research deliverable
 - lead: none
 - what_was_tried: Read BIP 350's encoding rules and invalid test vectors, and computed the symbol and padding counts for a 32-byte program with my own arithmetic. Read only; nothing of the pinned projects was built or run.
 - where_it_broke: 
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
 state: open merged: false closed_at: 
 ===== PR 260625 head ada5eae30e228605b9337c52556e01d47b1b65ac
 title: TASK-170078 lead-research: the pinned texts give only classical bounds: BIP 360 L311 claims 128-b
@@ -170,4 +179,59 @@ errors: 0
 flags: 0
 ```
 
+state: open merged: false closed_at: 
+===== PR 260810 head 17aa79c5fb8e3f0819c0c63e1a58dc4dbfda1b57
+title: TASK-1010014 lead-research: none: of 36 witness-v2 P2MR rows, 11 spend a 0xc2 leaf and none has a
+branch: t/TASK-1010014/424800
+body_len: 1394
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-1010014
+- lease: LSE-424800
+- graveyard (null result): graveyard/GRV-228040.md
+- lead: none
+- what_was_tried: Parsed every row with my own Python (prevout script, witness, control block, first two script bytes), and read ExecuteTapleaf, the Taproot and P2MR branches of VerifyWitnessProgram, and the key checks.
+- where_it_broke: No
+state: open merged: false closed_at: 
+===== PR 260812 head 92b61e5eda1f69db0282940c457309296157c9ec
+title: TASK-1010015 lead-research: no: none of the 168 rows lists DISCOURAGE_UPGRADABLE_TAPROOT_VERSION,
+branch: t/TASK-1010015/424802
+body_len: 1335
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-1010015
+- lease: LSE-424802
+- graveyard (null result): graveyard/GRV-228041.md
+- lead: none
+- what_was_tried: Read the harness's flag handling and ExecuteTapleaf, and counted with my own Python the rows whose flags contain DISCOURAGE: zero of 168.
+- where_it_broke: Nothing broke. Not covered: other test files that may set the flag
+state: open merged: false closed_at: 
+===== PR 260814 head d990f84f93479efbeec1504e3e6cddb2e2450458
+title: TASK-1010018 lead-research: yes, same 50: in a 0xc2 leaf every non-empty check is charged VALIDATI
+branch: t/TASK-1010018/424805
+body_len: 1369
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-1010018
+- lease: LSE-424805
+- graveyard (null result): graveyard/GRV-228042.md
+- lead: none
+- what_was_tried: Read the weight logic and constant, and listed with my own Python the witness item sizes of every row whose comment mentions a budget or charge.
+- where_it_broke: Nothing broke. Not covered: P-521 rows, which have their ow
+state: open merged: false closed_at: 
+===== PR 260815 head c9809610d93f49d2facfb88ac833b6a788006a89
+title: TASK-1010162 lead-research: consumed: state.md never allows undoing a committed update (L38, L45,
+branch: t/TASK-1010162/424804
+body_len: 1428
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-1010162
+- lease: LSE-424804
+- graveyard (null result): graveyard/GRV-228043.md
+- lead: none
+- what_was_tried: Read Store-then-Sign and Redundancy in state.md and the BIP's state management list, and searched state.md for fail, abort and roll; only the rollback-resistance lines match. Read only; nothing of the pinned projects was b
 state: open merged: false closed_at: 
