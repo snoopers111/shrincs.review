@@ -108,3 +108,66 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
+===== PR 259631 head e2b74d1e8ce3faec33f6cb1a65dc8659da7948a7
+title: TASK-1008689 lead-research: yes: xsha256 (reference.py L153-158) hashes SHA256(tag)||SHA256(tag)||
+branch: t/TASK-1008689/423180
+body_len: 1469
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-1008689
+- lease: LSE-423180
+- graveyard (null result): graveyard/GRV-227085.md
+- lead: none
+- what_was_tried: Read xsha256, tagged_hash and int_to_bytes, then wrote my own MGF1 per RFC 8017 B.2.1 and my own transcription of the code read, and compared them on the 15 requested cases. The pinned reference was not executed.
+- where_i
+state: open merged: false closed_at: 
+--- FAILCHECK record-pr queued https://github.com/shrincsnet/shrincs.review/actions/runs/52976141657/job/164023761564
+
+
+
+===== PR 259632 head 80195ef01ea6c74d33005277ebe0ba00504dce7a
+title: TASK-1008719 lead-research: yes: point_add (reference.py L42-56) takes the doubling branch for P1
+branch: t/TASK-1008719/423182
+body_len: 1346
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-1008719
+- lease: LSE-423182
+- graveyard (null result): graveyard/GRV-227086.md
+- lead: none
+- what_was_tried: Read point_add, point_mul and schnorr_verify, and checked with my own Python that x = 0 and x = p - 1 have a square right-hand side on secp521r1. The pinned reference was not executed.
+- where_it_broke: Nothing broke. Not 
+state: open merged: false closed_at: 
+===== PR 259635 head 3b08b3f1a05abe1e98ce5edcbed7f9ff5d1aa87e
+title: TASK-1009640 lead-research: decoded directly, no extra hash: slh_dsa_verify passes the 16-byte FOR
+branch: t/TASK-1009640/423183
+body_len: 1428
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-1009640
+- lease: LSE-423183
+- graveyard (null result): graveyard/GRV-227087.md
+- lead: none
+- what_was_tried: Traced the value from fors_pubkey_from_sig's return through slh_dsa_verify, hypertree_verify and xmss_pubkey_from_sig into wots_tw_pubkey_from_sig and its index map. Read only; nothing of the pinned projects was built or r
+state: open merged: false closed_at: 
+--- FAILCHECK record-pr queued https://github.com/shrincsnet/shrincs.review/actions/runs/52976160075/job/164023822858
+
+
+
+===== PR 259636 head 1183c1121524d71cbbdaa92dc873cd5d7da2cf63
+title: TASK-1009641 lead-research: the common prefix is the 64-byte block pk_seed || zeros(48): F, H and
+branch: t/TASK-1009641/423185
+body_len: 1368
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-1009641
+- lease: LSE-423185
+- graveyard (null result): graveyard/GRV-227088.md
+- lead: none
+- what_was_tried: Read F, H and T_k and counted the calls in fors_pubkey_from_sig from its loops and the FORS constants. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: the node or b
+state: open merged: false closed_at: 
