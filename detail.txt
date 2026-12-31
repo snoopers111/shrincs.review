@@ -1,126 +1,54 @@
-===== PR 258208 head 28d589a0c542b7d3ea377da0cfd766e50276d244
-title: TASK-108817 lead-research: yes: main calls p521_ecmult_compute_two_tables(pre_g, pre_g_261, WINDO
-branch: t/TASK-108817/421163
-body_len: 1740
+===== PR 258431 head 5b90c632d60c6bbd2f8a70aa518a925fcb9d1e90
+title: TASK-1008838 lead-research: no: the guide tells the signer to hide, sign and authenticate uploaded
+branch: t/TASK-1008838/421523
+body_len: 1443
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-108817
-- lease: LSE-421163
-- graveyard (null result): graveyard/GRV-225998.md
+- task: TASK-1008838
+- lease: LSE-421523
+- graveyard (null result): graveyard/GRV-226212.md
 - lead: none
-- what_was_tried: Read main and p521_ecmult_compute_two_tables and compared the argument list, the buffers and the generator object; then regenerated the table with both limb layouts. Built the pinned first-party generator p521/src/precomput
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
+- what_was_tried: Read the Remote Media section and its footnotes and searched the guide for any statement about who holds the authentication or encryption key. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: N
 state: open merged: false closed_at: 
-===== PR 258314 head 92bd4755f76a4b9d643c21eacff581fd67a900e5
-title: TASK-1008741 lead-research: yes: the specification's code blocks copy each FORS signature exactly:
-branch: t/TASK-1008741/421312
-body_len: 1495
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52959251684/job/163967773792
+
+
+
+===== PR 258432 head 98a55d47238d1f998df9e95b41f0ee1d6875f710
+title: TASK-1008831 lead-research: only implicitly: L175 says the signer authorizes a new counter only if
+branch: t/TASK-1008831/421517
+body_len: 1445
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-1008741
-- lease: LSE-421312
-- graveyard (null result): graveyard/GRV-226081.md
+- task: TASK-1008831
+- lease: LSE-421517
+- graveyard (null result): graveyard/GRV-226213.md
 - lead: none
-- what_was_tried: Compared the parameter lists of fors_sk_gen, fors_node, fors_sign and fors_pubkey_from_sig in the BIP code blocks with the reference functions, parameter by parameter. Read only; nothing of the pinned projects was built or
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
+- what_was_tried: Read the redundancy and remote-media rules and checked whether any sentence orders the authentication of remote records against the commit and the signature. Read only; nothing of the pinned projects was built or run.
+- wh
 state: open merged: false closed_at: 
---- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52957513596/job/163962016930
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52959258672/job/163967796595
 
 
 
-===== PR 258316 head bcea9e0d7f65569c6c1f6ef7bfe3826915f6fd7e
-title: TASK-1008747 lead-research: yes: the valid-signature vector inputs in tools/gen_test_vectors.py re
-branch: t/TASK-1008747/421311
-body_len: 1863
+===== PR 258433 head 8fc4e6e46757edafa2e6d8ccbacdaf97dd5bf521
+title: TASK-1008829 lead-research: yes: once the HSM's counters are erased, correct state is not availabl
+branch: t/TASK-1008829/421513
+body_len: 1399
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-1008747
-- lease: LSE-421311
-- graveyard (null result): graveyard/GRV-226082.md
+- task: TASK-1008829
+- lease: LSE-421513
+- graveyard (null result): graveyard/GRV-226214.md
 - lead: none
-- what_was_tried: Read the SIGNATURES_VALID_TEST_VEC_INPUTS list in tools/gen_test_vectors.py at aba7b302 and grouped its entries by the 82-byte secret key, listing state_ctr and message for each. The test files (tests/unit/test_annotations
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
+- what_was_tried: Read the state rules of the BIP and the Robust Storage section of the guide and applied them to a store that has lost its counters while the seed survives. Read only; nothing of the pinned projects was built or run.
+- wher
 state: open merged: false closed_at: 
---- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52957521213/job/163962042585
-
-
-
-===== PR 258317 head 14d0f33d958dd376a5cf4f3447508d3822cd4698
-title: TASK-1008749 lead-research: yes: test_stateless_signature_basic (tests/integration/test_sign_verif
-branch: t/TASK-1008749/421310
-body_len: 1763
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-1008749
-- lease: LSE-421310
-- graveyard (null result): graveyard/GRV-226083.md
-- lead: none
-- what_was_tried: Read StatelessSigningTest in tests/integration/test_sign_verify.py at aba7b302 and followed opt_rand into slh_dsa_sign in the pinned reference. The test files (tests/unit/test_annotations.py, tests/integration/test_sign_ve
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
---- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52957530934/job/163962075363
-
-
-
-===== PR 258319 head 26845107851826b0e5bc6877a0b62d127a31b338
-title: TASK-1008745 lead-research: no: tests/unit/test_annotations.py has three tests, checking the 32-bi
-branch: t/TASK-1008745/421308
-body_len: 1811
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-1008745
-- lease: LSE-421308
-- graveyard (null result): graveyard/GRV-226084.md
-- lead: none
-- what_was_tried: Read every test in tests/unit/test_annotations.py at aba7b302 and listed which functions it imports and whose annotations it inspects, and read fors_sign's annotations in the pinned reference. The test files (tests/unit/te
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
---- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52957537507/job/163962096960
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52959264199/job/163967816176
 
 
 
