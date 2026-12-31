@@ -1,16 +1,15 @@
-===== PR 257536 head ce00dcb6fabd54d6f18b282e695645f804987af0
-title: TASK-1007111 lead-research: holds: p521ElementLength is 66 (p521.go L18), and 66 bytes is right fo
-branch: t/TASK-1007111/420279
-body_len: 1372
+===== PR 257701 head 11cb5e9566990c14fda5adeae722f836df463ae8
+title: TASK-1007705 lead-research: yes: wots_c_sign runs wots_c_chain_iter from 0 to indexes[i] for each
+branch: t/TASK-1007705/420473
+body_len: 1495
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-1007111
-- lease: LSE-420279
-- graveyard (null result): graveyard/GRV-225292.md
+- task: TASK-1007705
+- lease: LSE-420473
+- graveyard (null result): graveyard/GRV-225477.md
 - lead: none
-- what_was_tried: Read the constant and every use in p521.go at the pin, and computed the bit lengths of p and n (both 521) with Python integers. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. N
+- what_was_tried: Read wots_c_sign, wots_c_grind_to_constant_sum, wots_c_map_digest and wots_c_chain_iter at the pin and computed WOTS_C_CONSTANT_SUM from L127-131 with Python integers. Read only; nothing of the pinned projects was built or
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -21,18 +20,22 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 257538 head c164acdaca87374bb5e53c2b2bdf3b6cccf6724c
-title: TASK-1008097 lead-research: yes: p521_CURVE sets h = 1 (nist.ts L62); assertValidity (weierstrass.
-branch: t/TASK-1008097/420274
-body_len: 1439
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52947787208/job/163929590617
+
+
+
+===== PR 257702 head 834795af85725b795bee5f4ba20b65dffd0736e0
+title: TASK-1006655 lead-research: no interior gaps: base_counts is positive on all of [0, A] with A = (l
+branch: t/TASK-1006655/420477
+body_len: 1656
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-1008097
-- lease: LSE-420274
-- graveyard (null result): graveyard/GRV-225293.md
+- task: TASK-1006655
+- lease: LSE-420477
+- graveyard (null result): graveyard/GRV-225478.md
 - lead: none
-- what_was_tried: Read p521_CURVE, assertValidity, isTorsionFree and clearCofactor at the pin and checked that p521_Point is built from p521_CURVE without an isTorsionFree override (nist.ts L266). Read only; nothing of the pinned projects w
+- what_was_tried: Re-typed the base_counts and msg_sum_counts construction and, for each log_w from 1 to 12 that does not divide 128, listed the zero entries between the first and last nonzero entries, the number of trailing zeros, and whet
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -43,18 +46,22 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 257579 head 29a7573d17805d2baa416c77d2c5d930f86f6fa3
-title: TASK-1007494 lead-research: holds for every log_w from 1 to 128: count2 = ceildiv(checksum_max.bit
-branch: t/TASK-1007494/420352
-body_len: 1505
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52947794828/job/163929616865
+
+
+
+===== PR 257704 head 2a2da3da544636778c7de84aad2bd166e9b465f7
+title: TASK-1008192 lead-research: the next counter: docs/state.md defines the state counter as the numbe
+branch: t/TASK-1008192/420474
+body_len: 1506
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-1007494
-- lease: LSE-420352
-- graveyard (null result): graveyard/GRV-225367.md
+- task: TASK-1008192
+- lease: LSE-420474
+- graveyard (null result): graveyard/GRV-225479.md
 - lead: none
-- what_was_tried: For each log_w in 1..128 computed count2 by the cited formula and, separately, the smallest d with checksum_max < 2^(log_w*d) by search, and checked both inequalities. Ran my own m1.py offline (python3 -I); it re-types the
+- what_was_tried: Read the counter definition, the offloading walk-through and the remote-media rules at the pin, and followed the worked example from the counter used to the counter stored. Read only; nothing of the pinned projects was bui
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -65,29 +72,7 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
---- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52946484178/job/163925230013
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52947803604/job/163929647801
 
 
 
-===== PR 257580 head a7ec594e96e2b37ba3d83eb2de15f78121b3f817
-title: TASK-1007371 lead-research: yes: replacing each digit d by w-1-d maps vectors with sum p to vector
-branch: t/TASK-1007371/420350
-body_len: 1595
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-1007371
-- lease: LSE-420350
-- graveyard (null result): graveyard/GRV-225368.md
-- lead: none
-- what_was_tried: Re-typed num_messages_sum and compared nms(w,l1,p), nms(w,l1,maxsum-p) and a brute-force polynomial coefficient for w 2..8, l1 1..8 and p from -2w-3 to maxsum+2w+3, including out-of-range targets. Ran my own m1.py offline 
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
