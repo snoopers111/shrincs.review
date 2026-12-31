@@ -1,15 +1,16 @@
-===== PR 257701 head 11cb5e9566990c14fda5adeae722f836df463ae8
-title: TASK-1007705 lead-research: yes: wots_c_sign runs wots_c_chain_iter from 0 to indexes[i] for each
-branch: t/TASK-1007705/420473
-body_len: 1495
+===== PR 257790 head 4f79d44d45d7d0945fec9b4763ec86e1da367533
+title: TASK-1008268 lead-research: no stale midstate in consensus use: SigHashCache keys on hash_type and
+branch: t/TASK-1008268/420593
+body_len: 1450
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-1007705
-- lease: LSE-420473
-- graveyard (null result): graveyard/GRV-225477.md
+- task: TASK-1008268
+- lease: LSE-420593
+- graveyard (null result): graveyard/GRV-225550.md
 - lead: none
-- what_was_tried: Read wots_c_sign, wots_c_grind_to_constant_sum, wots_c_map_digest and wots_c_chain_iter at the pin and computed WOTS_C_CONSTANT_SUM from L127-131 with Python integers. Read only; nothing of the pinned projects was built or
+- what_was_tried: Read SigHashCache, SignatureHash and CheckECDSASignature at the pin and traced where the cache object is created and which amount and sigversion reach it. Read only; nothing of the pinned project was built or run.
+- where_
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -20,22 +21,22 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
---- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52947787208/job/163929590617
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52949233387/job/163934410283
 
 
 
-===== PR 257702 head 834795af85725b795bee5f4ba20b65dffd0736e0
-title: TASK-1006655 lead-research: no interior gaps: base_counts is positive on all of [0, A] with A = (l
-branch: t/TASK-1006655/420477
-body_len: 1656
+===== PR 257791 head 57ed463f73f3161437ee9c65844647b5c7670168
+title: TASK-1008270 lead-research: it would mix: the checker reads *txTo live on every call, while txdata
+branch: t/TASK-1008270/420592
+body_len: 1543
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-1006655
-- lease: LSE-420477
-- graveyard (null result): graveyard/GRV-225478.md
+- task: TASK-1008270
+- lease: LSE-420592
+- graveyard (null result): graveyard/GRV-225551.md
 - lead: none
-- what_was_tried: Re-typed the base_counts and msg_sum_counts construction and, for each log_w from 1 to 12 that does not divide 128, listed the zero entries between the first and last nonzero entries, the number of trailing zeros, and whet
+- what_was_tried: Read the checker members, which sighash fields come from txTo versus txdata, and the signing loop in SignTransaction that creates the checker and later mutates the transaction. Read only; nothing of the pinned project was 
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -46,22 +47,41 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
---- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52947794828/job/163929616865
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52949241536/job/163934437399
 
 
 
-===== PR 257704 head 2a2da3da544636778c7de84aad2bd166e9b465f7
-title: TASK-1008192 lead-research: the next counter: docs/state.md defines the state counter as the numbe
-branch: t/TASK-1008192/420474
-body_len: 1506
+===== PR 257793 head 2a3f3ed235058cb5765e2721513ff640f0b79037
+title: TASK-1008262 lead-research: the test is narrower than its name, but no flag is missing: CheckMapFl
+branch: t/TASK-1008262/420590
+body_len: 1374
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-1008192
-- lease: LSE-420474
-- graveyard (null result): graveyard/GRV-225479.md
+- task: TASK-1008262
+- lease: LSE-420590
+- graveyard (null result): graveyard/GRV-225552.md
 - lead: none
-- what_was_tried: Read the counter definition, the offloading walk-through and the remote-media rules at the pin, and followed the worked example from the counter used to the counter stored. Read only; nothing of the pinned projects was bui
+- what_was_tried: Listed the enum members of script_verify_flag_name and the FLAG_NAME entries at the pin and diffed the two sets; read CheckMapFlagNames. Read only; nothing of the pinned project was built or run.
+- where_it_broke: Nothing 
+state: open merged: false closed_at: 
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52949249154/job/163934464316
+
+
+
+===== PR 257794 head e798a6dc178508e7e3d58fdeab4f51c3de287672
+title: TASK-1008266 lead-research: yes: CheckP521Signature (L1884-1905) and CheckShrincsSignature (L1906-
+branch: t/TASK-1008266/420587
+body_len: 1440
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-1008266
+- lease: LSE-420587
+- graveyard (null result): graveyard/GRV-225553.md
+- lead: none
+- what_was_tried: Read the four signature-check methods of GenericTransactionSignatureChecker and SignatureHashSchnorr at the pin and listed every use of amount. Read only; nothing of the pinned project was built or run.
+- where_it_broke: N
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -72,7 +92,7 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
---- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52947803604/job/163929647801
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52949254691/job/163934482611
 
 
 
