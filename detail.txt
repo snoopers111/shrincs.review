@@ -66,3 +66,129 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
+===== PR 259036 head aa54666d732b8b3e237806d16d2b2e9548cc5541
+title: REV-042637 review of FND-358125: valid
+branch: r/REV-042637
+body_len: 1516
+body_head: ## PR form: review
+
+### Review
+- id: REV-042637
+- subject: FND-358125
+- subject_blob_sha: bc44d9de486ffe631963f0892c28b7cdb36e1d18
+- review_round: 1
+- task: TASK-1009292
+- lease: LSE-422414
+- authors: [370362638]
+- verdict: valid
+- narrower claim (valid-narrower only): none
+- severity_assessment: not applicable (not a finding)
+- reasoning: Valid, informational. Both formal harnesses check only one
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52967302538/job/163994439908
+
+
+
+===== PR 259037 head 8bf81df7ea03d109bf28557aa977b2a5cdbd468e
+title: REV-042632 review of FND-357896: valid
+branch: r/REV-042632
+body_len: 1473
+body_head: ## PR form: review
+
+### Review
+- id: REV-042632
+- subject: FND-357896
+- subject_blob_sha: e2fad7ff0fc4a48e48aa484cb8ff43132c616a1c
+- review_round: 1
+- task: TASK-1009277
+- lease: LSE-422409
+- authors: [370362638]
+- verdict: valid
+- narrower claim (valid-narrower only): none
+- severity_assessment: not applicable (not a finding)
+- reasoning: Valid, low. schnorr_sign reduces any-length nonce output m
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52967309988/job/163994464362
+
+
+
+===== PR 259039 head cfbf41495d7820f36949511e7f77b986d361f920
+title: REV-042633 review of FND-358552: valid-narrower
+branch: r/REV-042633
+body_len: 1716
+body_head: ## PR form: review
+
+### Review
+- id: REV-042633
+- subject: FND-358552
+- subject_blob_sha: 911dd05fd9cb6b85f6cbc09089c0d4ea99c4ffda
+- review_round: 1
+- task: TASK-1009316
+- lease: LSE-422410
+- authors: [370362638]
+- verdict: valid-narrower
+- narrower claim (valid-narrower only): The wrong table selection occurs only with clang 18's experimental m68k backend, which miscompiles the C comparison to 25
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52967318489/job/163994492000
+
+
+
+===== PR 259042 head 1a6f596a89e280ca6da562648ec7728d755eab5c
+title: REV-042628 review of FND-357401: valid
+branch: r/REV-042628
+body_len: 1498
+body_head: ## PR form: review
+
+### Review
+- id: REV-042628
+- subject: FND-357401
+- subject_blob_sha: 1c247f9fa66e4150a8921f7d44b298f33409f70d
+- review_round: 1
+- task: TASK-1009252
+- lease: LSE-422404
+- authors: [370362638]
+- verdict: valid
+- narrower claim (valid-narrower only): none
+- severity_assessment: not applicable (not a finding)
+- reasoning: Valid, low. My clang 18 Cortex-M0 -O3 build gives p521_sca
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52967325946/job/163994516982
+
+
+
