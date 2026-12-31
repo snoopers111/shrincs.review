@@ -1,15 +1,16 @@
-===== PR 258728 head 81ba65bd041562bc8589076592468eed6a7f2f6f
-title: TASK-1009079 lead-research: no: reference.py calls xsha256 only through schnorr_sign with length 6
-branch: t/TASK-1009079/421920
-body_len: 1457
+===== PR 258840 head 940e9da7547597ee8ffbdc5e070233d4f2669610
+title: TASK-1007712 lead-research: log_w = 17 is the first: from there a full chain index reaches 2^17 -
+branch: t/TASK-1007712/422091
+body_len: 1493
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-1009079
-- lease: LSE-421920
-- graveyard (null result): graveyard/GRV-226463.md
+- task: TASK-1007712
+- lease: LSE-422091
+- graveyard (null result): graveyard/GRV-226595.md
 - lead: none
-- what_was_tried: Read xsha256 and every call of the xof parameter in reference.py and checked which lengths reach it; checked in Python that int.to_bytes(2**32, 4) raises OverflowError. Read only; nothing of the pinned projects was built o
+- what_was_tried: Computed, with my own short Python, the chain count, trailing bits and largest reachable index for log_w 14 to 18 from the cited formulas, and searched stateful_params.py for raise or assert. Only my own arithmetic ran.
+- 
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -20,19 +21,18 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 258729 head 957deb33becfab99293512c56e091809e1194bef
-title: TASK-1009078 lead-research: no: outputs of different lengths are prefixes of one another (xsha256
-branch: t/TASK-1009078/421923
-body_len: 1358
+===== PR 258841 head 6d9557c42cbd89974be768daedea0e0afc18007d
+title: TASK-1009166 lead-research: the reason is in the code: under ECC_TIMING_RESISTANT every comb step
+branch: t/TASK-1009166/422088
+body_len: 1492
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-1009078
-- lease: LSE-421923
-- graveyard (null result): graveyard/GRV-226464.md
+- task: TASK-1009166
+- lease: LSE-422088
+- graveyard (null result): graveyard/GRV-226596.md
 - lead: none
-- what_was_tried: Read xsha256 and listed every cXOF call with its tag, input and length in schnorr_sign and schnorr_verify. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: alternati
+- what_was_tried: Read the FP_ECC option text, the FP_LUT selection and the fp_cache_t definition, and counted the points each entry allocates for FP_LUT 6 and 8. The exact byte size per point depends on the configured mp_int size and was n
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -43,41 +43,19 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 258730 head 23ed075625007f4bd832a014dadd7b7d6208beb0
-title: TASK-1009065 lead-research: t's top seven bits equal the mask's, but nothing is revealed: t is use
-branch: t/TASK-1009065/421926
-body_len: 1378
+===== PR 258843 head 70138905f2a7a80bc9f3e5722eff799723bfc97e
+title: TASK-1009169 lead-research: ECC_SPEC_INT_CNT counts sp_int digits of SP_WORD_SIZE bits, not sp_c32
+branch: t/TASK-1009169/422090
+body_len: 1454
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-1009065
-- lease: LSE-421926
-- graveyard (null result): graveyard/GRV-226465.md
+- task: TASK-1009169
+- lease: LSE-422090
+- graveyard (null result): graveyard/GRV-226597.md
 - lead: none
-- what_was_tried: Read schnorr_sign and the 66-byte encodings, followed t and the mask through the function, and checked whether either is output or reused. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothi
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 258731 head 010fe08a4170c35b4ea2348f31985d0e2ba91bcf
-title: TASK-109240 lead-research: yes: the 66-byte master scalar at roasbeef_vectors.h L142-148 equals t
-branch: t/TASK-109240/421928
-body_len: 1480
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-109240
-- lease: LSE-421928
-- graveyard (null result): graveyard/GRV-226466.md
-- lead: none
-- what_was_tried: Parsed master_stream and master_scalar from the pinned header with my own Python, compared the scalar with three candidate reductions of the stream (plain mod n, masked to 521 bits then mod n, mod n-1 plus one), and read th
+- what_was_tried: Read the ECC_SPEC_INT_CNT definition, MP_BITS_CNT, SP_INT_DIGITS and the SP_WORD_SIZE choices, and evaluated MP_BITS_CNT(522) for word sizes 64, 32 and 16. Read only; nothing of the pinned projects was built or run.
+- wher
 --- shrincs-gate success
 shrincs-gate: success
 ```
