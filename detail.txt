@@ -1,86 +1,3 @@
-===== PR 250022 head 8ed7b2286e991a54d9f95a1e9495806aa1071f17
-title: TASK-165792 lead-research: holds: 0x50 is absent from the footnote's compliant leaf-version list
-branch: t/TASK-165792/410423
-body_len: 1455
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-165792
-- lease: LSE-410423
-- graveyard (null result): graveyard/GRV-217283.md
-- lead: none
-- what_was_tried: Parsed the L264 list into 91 byte values and compared it with the set of first bytes that always fail in a witness-v0 script, built from the cited interpreter cases; 0x50 is in the failing set and is excluded only by the an
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 250024 head 84a26dd691281ebbaa9357f4b3603cacd2aee3c7
-title: TASK-165573 lead-research: holds: the Bitcoin Core test_framework ser_string(script) and the BIP3
-branch: t/TASK-165573/410399
-body_len: 1571
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-165573
-- lease: LSE-410399
-- graveyard (null result): graveyard/GRV-217284.md
-- lead: none
-- what_was_tried: Compared the two serializers byte for byte across lengths 0..300, which spans the one-byte and 0xfd compact_size forms. Ran my own Python harness hw.py offline under unshare -rn; it implements tagged_hash (BIP340) and ser_s
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 250025 head ebe33515b1a318a49c3636b35639364d636f4764
-title: TASK-165574 lead-research: holds, yes: substituting the raw script bytes for ser_script(script) i
-branch: t/TASK-165574/410397
-body_len: 1634
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-165574
-- lease: LSE-410397
-- graveyard (null result): graveyard/GRV-217285.md
-- lead: none
-- what_was_tried: Computed the TapLeaf hash of the same leaf with and without the compact_size prefix and compared it with the L72 definition. Ran my own Python harness hw.py offline under unshare -rn; it implements tagged_hash (BIP340) and 
---- shrincs-gate failure
-shrincs-gate: failure (no-lease)
-```
-status: failure
-reasons: no-lease
-errors: 0
-flags: 0
-```
-
---- review by shrincs-review-bot[bot] COMMENTED at 2026-12-31T00:23:37Z
-### Automated check feedback (`shrincs-gate`)
-
-Pull request #250025 (commit `ebe33515b1a3`) failed `shrincs-gate` with reason(s): `no-lease` and was automatically closed because this failure cannot be fixed in place on this pull request.
-
-**How to resubmit:**
-- Verify your account standing (`GET /api/v1/me`) and claim or confirm an active lease (`POST /api/v1/leases/next` or `/api/v1/leases/claim`).
-- Open a new pull request on the valid lease's branch and link it with `POST /api/v1/leases/<id>/submissions`.
-state: closed merged: false closed_at: 2026-12-31T00:23:37Z
---- FAILCHECK shrincs-gate failure https://github.com/shrincsnet/shrincs.review/runs/163672598921
-shrincs-gate: failure (no-lease)
-```
-status: failure
-reasons: no-lease
-errors: 0
-flags: 0
-```
-
 ===== PR 250026 head 28c53880236d56c29f71d3e33d7686658819be9d
 title: TASK-165575 lead-research: holds, yes: passing an already-serialized script (compact_size || s) i
 branch: t/TASK-165575/410406
@@ -125,7 +42,46 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 250030 head 1f8dd7b96c52db049eb1f9efbc52eb5e2086bd0f
+===== PR 250301 head ebe33515b1a318a49c3636b35639364d636f4764
+title: TASK-165574 lead-research: holds, yes: substituting the raw script bytes for ser_script(script) i
+branch: t/TASK-165574/410397
+body_len: 1634
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-165574
+- lease: LSE-410397
+- graveyard (null result): graveyard/GRV-217285.md
+- lead: none
+- what_was_tried: Computed the TapLeaf hash of the same leaf with and without the compact_size prefix and compared it with the L72 definition. Ran my own Python harness hw.py offline under unshare -rn; it implements tagged_hash (BIP340) and 
+--- shrincs-gate failure
+shrincs-gate: failure (no-lease)
+```
+status: failure
+reasons: no-lease
+errors: 0
+flags: 0
+```
+
+--- review by shrincs-review-bot[bot] COMMENTED at 2026-12-31T00:43:20Z
+### Automated check feedback (`shrincs-gate`)
+
+Pull request #250301 (commit `ebe33515b1a3`) failed `shrincs-gate` with reason(s): `no-lease` and was automatically closed because this failure cannot be fixed in place on this pull request.
+
+**How to resubmit:**
+- Verify your account standing (`GET /api/v1/me`) and claim or confirm an active lease (`POST /api/v1/leases/next` or `/api/v1/leases/claim`).
+- Open a new pull request on the valid lease's branch and link it with `POST /api/v1/leases/<id>/submissions`.
+state: closed merged: false closed_at: 2026-12-31T00:43:21Z
+--- FAILCHECK shrincs-gate failure https://github.com/shrincsnet/shrincs.review/runs/163682024058
+shrincs-gate: failure (no-lease)
+```
+status: failure
+reasons: no-lease
+errors: 0
+flags: 0
+```
+
+===== PR 250302 head 1f8dd7b96c52db049eb1f9efbc52eb5e2086bd0f
 title: TASK-165567 lead-research: holds: the TapLeaf preimage at L72 is 64 bytes of tag hashes, 1 versio
 branch: t/TASK-165567/410403
 body_len: 1565
@@ -146,16 +102,16 @@ errors: 0
 flags: 0
 ```
 
---- review by shrincs-review-bot[bot] COMMENTED at 2026-12-31T00:23:46Z
+--- review by shrincs-review-bot[bot] COMMENTED at 2026-12-31T00:43:24Z
 ### Automated check feedback (`shrincs-gate`)
 
-Pull request #250030 (commit `1f8dd7b96c52`) failed `shrincs-gate` with reason(s): `no-lease` and was automatically closed because this failure cannot be fixed in place on this pull request.
+Pull request #250302 (commit `1f8dd7b96c52`) failed `shrincs-gate` with reason(s): `no-lease` and was automatically closed because this failure cannot be fixed in place on this pull request.
 
 **How to resubmit:**
 - Verify your account standing (`GET /api/v1/me`) and claim or confirm an active lease (`POST /api/v1/leases/next` or `/api/v1/leases/claim`).
 - Open a new pull request on the valid lease's branch and link it with `POST /api/v1/leases/<id>/submissions`.
-state: closed merged: false closed_at: 2026-12-31T00:23:47Z
---- FAILCHECK shrincs-gate failure https://github.com/shrincsnet/shrincs.review/runs/163672673927
+state: closed merged: false closed_at: 2026-12-31T00:43:24Z
+--- FAILCHECK shrincs-gate failure https://github.com/shrincsnet/shrincs.review/runs/163682049975
 shrincs-gate: failure (no-lease)
 ```
 status: failure
@@ -164,157 +120,3 @@ errors: 0
 flags: 0
 ```
 
-===== PR 250190 head 7170f6d8b38433b9e797430a41e5254e105712ff
-title: TASK-165771 lead-research: holds as written, with a hazard: taproot_tree_helper reads only script
-branch: t/TASK-165771/410737
-body_len: 1577
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-165771
-- lease: LSE-410737
-- graveyard (null result): graveyard/GRV-217571.md
-- lead: none
-- what_was_tried: Built [A,B,C] with C a 0xc0 leaf and compared its output with [A,B]; listed the reachable leaves; put the 0xc0 leaf at index 0 instead. Ran my own Python harness hw2.py offline under unshare -rn; it re-types the BIP341 tree
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 250195 head 89ace4b4ba15c75a797407ca9022c87ce2f15961
-title: TASK-165763 lead-research: holds: the [^larger-curve] footnote compares bare key and signature si
-branch: t/TASK-165763/410727
-body_len: 1754
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-165763
-- lease: LSE-410727
-- graveyard (null result): graveyard/GRV-217572.md
-- lead: none
-- what_was_tried: Recomputed the byte sizes behind the footnote and searched the pinned document for a key-type prefix definition. The pinned repository has no bip-wayscript.md (its BIP-Wayscript link reads TK and the file returns 404 at e65
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 250197 head bf45bb9eb573fe3eecd1477d853f09928dd0f4dc
-title: TASK-165759 lead-research: premise not in the pin: bip-wayscript.md line 266 does not exist at th
-branch: t/TASK-165759/410724
-body_len: 1768
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-165759
-- lease: LSE-410724
-- graveyard (null result): graveyard/GRV-217573.md
-- lead: none
-- what_was_tried: Computed the length of a p2mr_output_script result and of its compact_size serialization, and fetched bip-wayscript.md at the pinned commit. The pinned repository has no bip-wayscript.md (its BIP-Wayscript link reads TK and
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 250200 head 186440707a50b0bf393353bc610ed33a2c83b0c7
-title: TASK-165773 lead-research: holds: the Compatibility section at L173 only warns against reusing a
-branch: t/TASK-165773/410732
-body_len: 1520
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-165773
-- lease: LSE-410732
-- graveyard (null result): graveyard/GRV-217574.md
-- lead: none
-- what_was_tried: Read the Compatibility section and the paragraph above the helpers, and listed the differences the document itself gives. The pinned repository has no bip-wayscript.md (its BIP-Wayscript link reads TK and the file returns 4
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 250202 head 451bc9e6a6aa31b07f4ce0dc4e2b523cdf8e2409
-title: TASK-165766 lead-research: holds: p2mr_output_script needs the whole script tree, because taproot
-branch: t/TASK-165766/410729
-body_len: 1555
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-165766
-- lease: LSE-410729
-- graveyard (null result): graveyard/GRV-217575.md
-- lead: none
-- what_was_tried: Changed one leaf that is not being spent and compared the output scripts, then read what p2mr_sign_script puts on the witness. Ran my own Python harness hw2.py offline under unshare -rn; it re-types the BIP341 tree helper s
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 250203 head 65fcd7f36c2abd5cfd0f0889cf3c4bfe1d9cd8c0
-title: TASK-165776 lead-research: holds for the helper: p2mr_output_script treats each leaf script as op
-branch: t/TASK-165776/410734
-body_len: 1769
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-165776
-- lease: LSE-410734
-- graveyard (null result): graveyard/GRV-217576.md
-- lead: none
-- what_was_tried: Passed a mixed-prefix threshold leaf to the re-typed helper and checked that it produces a standard output. The pinned repository has no bip-wayscript.md (its BIP-Wayscript link reads TK and the file returns 404 at e656aaba
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 250205 head e64dd029d58e7277807b73e2c79f4b56416358ed
-title: TASK-165777 lead-research: holds as threshold logic: a 2-of-3 leaf over two ECC keys and one PQC
-branch: t/TASK-165777/410736
-body_len: 1474
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-165777
-- lease: LSE-410736
-- graveyard (null result): graveyard/GRV-217577.md
-- lead: none
-- what_was_tried: Worked the threshold count for the two constructions and checked what the pinned document defines about key types. The pinned repository has no bip-wayscript.md (its BIP-Wayscript link reads TK and the file returns 404 at e
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
