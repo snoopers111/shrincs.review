@@ -1,16 +1,15 @@
-===== PR 258431 head 5b90c632d60c6bbd2f8a70aa518a925fcb9d1e90
-title: TASK-1008838 lead-research: no: the guide tells the signer to hide, sign and authenticate uploaded
-branch: t/TASK-1008838/421523
-body_len: 1443
+===== PR 258728 head 81ba65bd041562bc8589076592468eed6a7f2f6f
+title: TASK-1009079 lead-research: no: reference.py calls xsha256 only through schnorr_sign with length 6
+branch: t/TASK-1009079/421920
+body_len: 1457
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-1008838
-- lease: LSE-421523
-- graveyard (null result): graveyard/GRV-226212.md
+- task: TASK-1009079
+- lease: LSE-421920
+- graveyard (null result): graveyard/GRV-226463.md
 - lead: none
-- what_was_tried: Read the Remote Media section and its footnotes and searched the guide for any statement about who holds the authentication or encryption key. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: N
+- what_was_tried: Read xsha256 and every call of the xof parameter in reference.py and checked which lengths reach it; checked in Python that int.to_bytes(2**32, 4) raises OverflowError. Read only; nothing of the pinned projects was built o
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -21,19 +20,19 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 258432 head 98a55d47238d1f998df9e95b41f0ee1d6875f710
-title: TASK-1008831 lead-research: only implicitly: L175 says the signer authorizes a new counter only if
-branch: t/TASK-1008831/421517
-body_len: 1445
+===== PR 258729 head 957deb33becfab99293512c56e091809e1194bef
+title: TASK-1009078 lead-research: no: outputs of different lengths are prefixes of one another (xsha256
+branch: t/TASK-1009078/421923
+body_len: 1358
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-1008831
-- lease: LSE-421517
-- graveyard (null result): graveyard/GRV-226213.md
+- task: TASK-1009078
+- lease: LSE-421923
+- graveyard (null result): graveyard/GRV-226464.md
 - lead: none
-- what_was_tried: Read the redundancy and remote-media rules and checked whether any sentence orders the authentication of remote records against the commit and the signature. Read only; nothing of the pinned projects was built or run.
-- wh
+- what_was_tried: Read xsha256 and listed every cXOF call with its tag, input and length in schnorr_sign and schnorr_verify. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: alternati
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -44,19 +43,19 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 258433 head 8fc4e6e46757edafa2e6d8ccbacdaf97dd5bf521
-title: TASK-1008829 lead-research: yes: once the HSM's counters are erased, correct state is not availabl
-branch: t/TASK-1008829/421513
-body_len: 1399
+===== PR 258730 head 23ed075625007f4bd832a014dadd7b7d6208beb0
+title: TASK-1009065 lead-research: t's top seven bits equal the mask's, but nothing is revealed: t is use
+branch: t/TASK-1009065/421926
+body_len: 1378
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-1008829
-- lease: LSE-421513
-- graveyard (null result): graveyard/GRV-226214.md
+- task: TASK-1009065
+- lease: LSE-421926
+- graveyard (null result): graveyard/GRV-226465.md
 - lead: none
-- what_was_tried: Read the state rules of the BIP and the Robust Storage section of the guide and applied them to a store that has lost its counters while the seed survives. Read only; nothing of the pinned projects was built or run.
-- wher
+- what_was_tried: Read schnorr_sign and the 66-byte encodings, followed t and the mask through the function, and checked whether either is output or reused. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothi
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -67,19 +66,18 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 258560 head e50555c933787919ed77e18e415b628c022badff
-title: TASK-1008969 lead-research: the guide does not consider it, and it needs a second preimage: a non-
-branch: t/TASK-1008969/421697
-body_len: 1489
+===== PR 258731 head 010fe08a4170c35b4ea2348f31985d0e2ba91bcf
+title: TASK-109240 lead-research: yes: the 66-byte master scalar at roasbeef_vectors.h L142-148 equals t
+branch: t/TASK-109240/421928
+body_len: 1480
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-1008969
-- lease: LSE-421697
-- graveyard (null result): graveyard/GRV-226332.md
+- task: TASK-109240
+- lease: LSE-421928
+- graveyard (null result): graveyard/GRV-226466.md
 - lead: none
-- what_was_tried: Read the Sparse State Trees section and checked whether it discusses collisions with the precomputed zero roots or names the hash function. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Noth
+- what_was_tried: Parsed master_stream and master_scalar from the pinned header with my own Python, compared the scalar with three candidate reductions of the stream (plain mod n, masked to 521 bits then mod n, mod n-1 plus one), and read th
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -90,83 +88,3 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
---- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52961189662/job/163974166940
-
-
-
-===== PR 258561 head a7912ba552e88b92ce6fff0d6ddd08ce87e19c8e
-title: TASK-1008968 lead-research: yes, and the guide does not discuss it: the root is an unsalted hash o
-branch: t/TASK-1008968/421696
-body_len: 1441
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-1008968
-- lease: LSE-421696
-- graveyard (null result): graveyard/GRV-226333.md
-- lead: none
-- what_was_tried: Read the sparse-tree and remote-media sections and checked whether the stored commitment's confidentiality or salting is discussed. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing brok
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 258562 head 11479e7415e2f997f29bbad004073997a2d5d91d
-title: TASK-1008966 lead-research: the sparse-tree section does not, but the BIP forbids it: implementati
-branch: t/TASK-1008966/421694
-body_len: 1529
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-1008966
-- lease: LSE-421694
-- graveyard (null result): graveyard/GRV-226334.md
-- lead: none
-- what_was_tried: Read the sparse-tree and offloading sections of the guide and the state rules in the BIP, and followed two requests carrying the same proof through the device's update. Read only; nothing of the pinned projects was built o
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
---- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52961203260/job/163974214643
-
-
-
-===== PR 258563 head 326864bbda4ec3f922686111f38ccec05eeba178
-title: TASK-1008965 lead-research: not with a valid proof: the root commits to every counter, so an openi
-branch: t/TASK-1008965/421693
-body_len: 1462
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-1008965
-- lease: LSE-421693
-- graveyard (null result): graveyard/GRV-226335.md
-- lead: none
-- what_was_tried: Read the offloading walk-through and the sparse-tree section and checked what a host can choose in an opening that still folds to the stored root. Read only; nothing of the pinned projects was built or run.
-- where_it_brok
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
---- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52961211625/job/163974239616
-
-
-
