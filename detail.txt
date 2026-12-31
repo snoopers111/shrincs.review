@@ -11,11 +11,16 @@ body_head: ## PR form: lead-research deliverable
 - lead: none
 - what_was_tried: Read the Remote Media section and its footnotes and searched the guide for any statement about who holds the authentication or encryption key. Read only; nothing of the pinned projects was built or run.
 - where_it_broke: N
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
 state: open merged: false closed_at: 
---- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52959251684/job/163967773792
-
-
-
 ===== PR 258432 head 98a55d47238d1f998df9e95b41f0ee1d6875f710
 title: TASK-1008831 lead-research: only implicitly: L175 says the signer authorizes a new counter only if
 branch: t/TASK-1008831/421517
@@ -29,11 +34,16 @@ body_head: ## PR form: lead-research deliverable
 - lead: none
 - what_was_tried: Read the redundancy and remote-media rules and checked whether any sentence orders the authentication of remote records against the commit and the signature. Read only; nothing of the pinned projects was built or run.
 - wh
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
 state: open merged: false closed_at: 
---- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52959258672/job/163967796595
-
-
-
 ===== PR 258433 head 8fc4e6e46757edafa2e6d8ccbacdaf97dd5bf521
 title: TASK-1008829 lead-research: yes: once the HSM's counters are erased, correct state is not availabl
 branch: t/TASK-1008829/421513
@@ -48,7 +58,3 @@ body_head: ## PR form: lead-research deliverable
 - what_was_tried: Read the state rules of the BIP and the Robust Storage section of the guide and applied them to a store that has lost its counters while the seed survives. Read only; nothing of the pinned projects was built or run.
 - wher
 state: open merged: false closed_at: 
---- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52959264199/job/163967816176
-
-
-
