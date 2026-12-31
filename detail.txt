@@ -1,4 +1,4 @@
-===== PR 260810 head 17aa79c5fb8e3f0819c0c63e1a58dc4dbfda1b57
+===== PR 260810 head 519e8bb020ad7d6cb578fbee4ef35b14409c4142
 title: TASK-1010014 lead-research: none: of 36 witness-v2 P2MR rows, 11 spend a 0xc2 leaf and none has a
 branch: t/TASK-1010014/424800
 body_len: 1394
@@ -12,21 +12,7 @@ body_head: ## PR form: lead-research deliverable
 - what_was_tried: Parsed every row with my own Python (prevout script, witness, control block, first two script bytes), and read ExecuteTapleaf, the Taproot and P2MR branches of VerifyWitnessProgram, and the key checks.
 - where_it_broke: No
 state: open merged: false closed_at: 
-===== PR 260812 head 92b61e5eda1f69db0282940c457309296157c9ec
-title: TASK-1010015 lead-research: no: none of the 168 rows lists DISCOURAGE_UPGRADABLE_TAPROOT_VERSION,
-branch: t/TASK-1010015/424802
-body_len: 1335
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-1010015
-- lease: LSE-424802
-- graveyard (null result): graveyard/GRV-228041.md
-- lead: none
-- what_was_tried: Read the harness's flag handling and ExecuteTapleaf, and counted with my own Python the rows whose flags contain DISCOURAGE: zero of 168.
-- where_it_broke: Nothing broke. Not covered: other test files that may set the flag
-state: open merged: false closed_at: 
-===== PR 260814 head d990f84f93479efbeec1504e3e6cddb2e2450458
+===== PR 260814 head 71199249dc169f45fa053bf4d67e7982ea75713c
 title: TASK-1010018 lead-research: yes, same 50: in a 0xc2 leaf every non-empty check is charged VALIDATI
 branch: t/TASK-1010018/424805
 body_len: 1369
@@ -40,37 +26,19 @@ body_head: ## PR form: lead-research deliverable
 - what_was_tried: Read the weight logic and constant, and listed with my own Python the witness item sizes of every row whose comment mentions a budget or charge.
 - where_it_broke: Nothing broke. Not covered: P-521 rows, which have their ow
 state: open merged: false closed_at: 
-===== PR 260815 head c9809610d93f49d2facfb88ac833b6a788006a89
-title: TASK-1010162 lead-research: consumed: state.md never allows undoing a committed update (L38, L45,
-branch: t/TASK-1010162/424804
-body_len: 1428
+===== PR 261163 head 39dfa95c7283a72ebc49d682303bd1b92d0283ec
+title: TASK-169287 lead-research: yes, one opcode: Wayscript's codesep_pos is 'as defined by BIP342' (L2
+branch: t/TASK-169287/425307
+body_len: 1345
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-1010162
-- lease: LSE-424804
-- graveyard (null result): graveyard/GRV-228043.md
+- task: TASK-169287
+- lease: LSE-425307
+- graveyard (null result): graveyard/GRV-228304.md
 - lead: none
-- what_was_tried: Read Store-then-Sign and Redundancy in state.md and the BIP's state management list, and searched state.md for fail, abort and roll; only the rollback-resistance lines match. Read only; nothing of the pinned projects was b
-state: open merged: false closed_at: 
-===== PR 260990 head 106605efefcfaae75d144b7ba78491526818b7db
-title: REV-043166 review of FND-360126: valid
-branch: r/REV-043166
-body_len: 1514
-body_head: ## PR form: review
-
-### Review
-- id: REV-043166
-- subject: FND-360126
-- subject_blob_sha: 7dbbe1177541a2ae8321a6d6310e73f245fbb662
-- review_round: 1
-- task: TASK-1010817
-- lease: LSE-425029
-- authors: [370362638]
-- verdict: valid
-- narrower claim (valid-narrower only): none
-- severity_assessment: not applicable (not a finding)
-- reasoning: Valid, informational. My own count: all 91 verification ro
+- what_was_tried: Read the Wayscript signature message extension and BIP 342's codesep_pos definition. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: implementations, since Wayscript
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -81,28 +49,23 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
---- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52995389415/job/164088116184
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52998469099/job/164098393312
 
 
 
-===== PR 260991 head b05db0bf4e1c8c05e466ea72ca3ee97572b0c5d1
-title: REV-043150 review of FND-371573: trivial
-branch: r/REV-043150
-body_len: 1577
-body_head: ## PR form: review
+===== PR 261164 head 393e3d90367235a23c2f3e52a99e24d1052fcc4c
+title: TASK-169280 lead-research: only by giving up the future signature: under an unknown type such as
+branch: t/TASK-169280/425305
+body_len: 1411
+body_head: ## PR form: lead-research deliverable
 
-### Review
-- id: REV-043150
-- subject: FND-371573
-- subject_blob_sha: 6ab020bc35191e27ba4c6c53d4f914e0771f0846
-- review_round: 1
-- task: TASK-1010839
-- lease: LSE-425009
-- authors: [370362638]
-- verdict: trivial
-- narrower claim (valid-narrower only): none
-- severity_assessment: not applicable (not a finding)
-- reasoning: Trivial. Every signing row already fixes the exact expec
+### Deliverable
+- task: TASK-169280
+- lease: LSE-425305
+- graveyard (null result): graveyard/GRV-228305.md
+- lead: none
+- what_was_tried: Read Wayscript's signature opcode steps, the unknown-key-type footnote and the test vector list, and reasoned about the two guard forms. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing 
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -113,28 +76,24 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
---- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52995399533/job/164088148293
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52998477857/job/164098421181
 
 
 
-===== PR 260992 head 5e0038d5f22269a324bcd3597c529e7efc126841
-title: REV-043163 review of FND-363020: trivial
-branch: r/REV-043163
-body_len: 1530
-body_head: ## PR form: review
+===== PR 261166 head 55682df0ce4fe43e00b1fa0b690dc0653a0dfad7
+title: TASK-169275 lead-research: not reachable by looping: count must pass BIP 342's 4-byte check when
+branch: t/TASK-169275/425304
+body_len: 1307
+body_head: ## PR form: lead-research deliverable
 
-### Review
-- id: REV-043163
-- subject: FND-363020
-- subject_blob_sha: 20bf0f902b6b9274bf4e3a32a360c0a4305e8df7
-- review_round: 1
-- task: TASK-1010828
-- lease: LSE-425025
-- authors: [370362638]
-- verdict: trivial
-- narrower claim (valid-narrower only): none
-- severity_assessment: not applicable (not a finding)
-- reasoning: Trivial. The 21x25 codecs write r->n before finishing re
+### Deliverable
+- task: TASK-169275
+- lease: LSE-425304
+- graveyard (null result): graveyard/GRV-228306.md
+- lead: none
+- what_was_tried: Read Wayscript's signature opcode rules and BIP 342's OP_CHECKSIGADD definition and 4-byte rule. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: implementations.
+- r
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -145,28 +104,24 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
---- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52995408819/job/164088176994
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52998489862/job/164098459494
 
 
 
-===== PR 260994 head 9565ba20e9c6754081f54495a7bcfea476c2cfa0
-title: REV-043157 review of FND-364385: out-of-scope
-branch: r/REV-043157
-body_len: 1564
-body_head: ## PR form: review
+===== PR 261169 head 30854ee3366f21ae8ba44877d2d11b1c05aeac98
+title: TASK-169257 lead-research: yes: OP_CHECKSIGADD pops a CScriptNum count with only BIP 342's size c
+branch: t/TASK-169257/425302
+body_len: 1284
+body_head: ## PR form: lead-research deliverable
 
-### Review
-- id: REV-043157
-- subject: FND-364385
-- subject_blob_sha: eea4d8b4c05c1aad087acc7bf0f6f43e4af99a5a
-- review_round: 1
-- task: TASK-1010830
-- lease: LSE-425018
-- authors: [370362638]
-- verdict: out-of-scope
-- narrower claim (valid-narrower only): none
-- severity_assessment: not applicable (not a finding)
-- reasoning: Out of scope. The cited MaxSatSize code in descript
+### Deliverable
+- task: TASK-169257
+- lease: LSE-425302
+- graveyard (null result): graveyard/GRV-228307.md
+- lead: none
+- what_was_tried: Read Wayscript's step 5 and BIP 342's OP_CHECKSIGADD rules. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: implementations.
+- reusable_parts: Scripts using negative
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -177,7 +132,7 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
---- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52995418077/job/164088205794
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52998496750/job/164098483238
 
 
 
