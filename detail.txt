@@ -1,46 +1,53 @@
-===== PR 259631 head 608091aefd9cc2f405f514386cd6cb24fb34c399
-title: TASK-1008689 lead-research: yes: xsha256 (reference.py L153-158) hashes SHA256(tag)||SHA256(tag)||
-branch: t/TASK-1008689/423180
-body_len: 1469
+===== PR 260250 head 2567001bea10425f99cc49792a1ae0a8bb0f5601
+title: TASK-1009332 lead-research: confirmed, and pinning the root is the cheapest fix: feature_p2mr.py m
+branch: t/TASK-1009332/424056
+body_len: 1545
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-1008689
-- lease: LSE-423180
-- graveyard (null result): graveyard/GRV-227085.md
+- task: TASK-1009332
+- lease: LSE-424056
+- graveyard (null result): graveyard/GRV-227589.md
 - lead: none
-- what_was_tried: Read xsha256, tagged_hash and int_to_bytes, then wrote my own MGF1 per RFC 8017 B.2.1 and my own transcription of the code read, and compared them on the 15 requested cases. The pinned reference was not executed.
-- where_i
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
+- what_was_tried: Read make_tree, the dump code and the assertions in feature_p2mr.py and the vector loop in p2mr_tests.cpp, and searched the pinned tree's ci/ and .github/ directories for TEST_DUMP_DIR. Read only; nothing of the pinned pro
 state: open merged: false closed_at: 
-===== PR 259632 head b540d1673a07a19af5ead106c3788e32e701485b
-title: TASK-1008719 lead-research: yes: point_add (reference.py L42-56) takes the doubling branch for P1
-branch: t/TASK-1008719/423182
-body_len: 1346
+===== PR 260252 head 1b8240507ce2defe81d9a9aefe39825078e261ea
+title: TASK-1009687 lead-research: not after a successful key load: ecc_blind_k_rng grows k and kb to ECC
+branch: t/TASK-1009687/424058
+body_len: 1587
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-1008719
-- lease: LSE-423182
-- graveyard (null result): graveyard/GRV-227086.md
+- task: TASK-1009687
+- lease: LSE-424058
+- graveyard (null result): graveyard/GRV-227590.md
 - lead: none
-- what_was_tried: Read point_add, point_mul and schnorr_verify, and checked with my own Python that x = 0 and x = p - 1 have a square right-hand side on secp521r1. The pinned reference was not executed.
-- where_it_broke: Nothing broke. Not 
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
+- what_was_tried: Read ecc_get_k, ecc_blind_k, ecc_blind_k_rng and the generic sign path in ecc.c. integer.c and tfm.c are outside the pin, so the claim that a grow to an already-held size allocates nothing rests on reading integer.c L369-3
+state: open merged: false closed_at: 
+===== PR 260253 head 0ca425f3d7e165cff4d690b1a8f6b91021eea7a8
+title: TASK-1009686 lead-research: no SHRINCS-MPC code exists at the pin to trace: the pinned SHRINCS/bip
+branch: t/TASK-1009686/424062
+body_len: 1402
+body_head: ## PR form: lead-research deliverable
 
+### Deliverable
+- task: TASK-1009686
+- lease: LSE-424062
+- graveyard (null result): graveyard/GRV-227591.md
+- lead: none
+- what_was_tried: Searched the pinned SHRINCS/bips tree for MPC, threshold and share code and read the Store-then-Sign section. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: any MP
+state: open merged: false closed_at: 
+===== PR 260254 head d5224d5bb4b80b2e075aecc73a9868dd664587aa
+title: TASK-1009704 lead-research: by construction yes: slh_dsa_verify builds 0 || len(ctx) || ctx || M a
+branch: t/TASK-1009704/424066
+body_len: 1525
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-1009704
+- lease: LSE-424066
+- graveyard (null result): graveyard/GRV-227592.md
+- lead: none
+- what_was_tried: Read slh_dsa_verify, slh_dsa_digest_message and H_msg_sl, and the SHRINCS.md statement of FIPS 205 correspondence, and compared them with FIPS 205 Algorithms 20 and 24 as I know them. No independent SLH-DSA implementation 
 state: open merged: false closed_at: 
