@@ -1,29 +1,3 @@
-===== PR 259276 head f39a918fa707b386d414760fc63ec48bd9c36763
-title: TASK-1009560 lead-research: yes, still excluded: line 31 bans storing state only on the listed med
-branch: t/TASK-1009560/422735
-body_len: 1541
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-1009560
-- lease: LSE-422735
-- graveyard (null result): graveyard/GRV-226878.md
-- lead: none
-- what_was_tried: Read the Robust Storage and Redundancy sections and checked for any rule on splitting or sharing a counter; there is none, and the redundancy rule (use the highest of n counters) needs a full counter per site. Read only; n
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
---- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52971048694/job/164006839826
-
-
-
 ===== PR 259277 head 36775a81fc596e1d6e751d3f067f25591efd7297
 title: TASK-1009561 lead-research: no: the guide requires a stored counter; L11-12 say the counter or a r
 branch: t/TASK-1009561/422736
@@ -38,10 +12,6 @@ body_head: ## PR form: lead-research deliverable
 - what_was_tried: Read the Problems, Robust Storage and Store-then-Sign sections; no passage allows deriving the counter from chain data instead of storing it. Read only; nothing of the pinned projects was built or run.
 - where_it_broke: No
 state: open merged: false closed_at: 
---- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52971056843/job/164006868098
-
-
-
 ===== PR 259280 head e19cd47d32582917761b7219756ed01c1c52a613
 title: TASK-1009562 lead-research: yes, still excluded as sole storage: L31 names Nostr without any encry
 branch: t/TASK-1009562/422737
@@ -56,34 +26,3 @@ body_head: ## PR form: lead-research deliverable
 - what_was_tried: Read the Robust Storage list and the Redundancy and Remote Media text, and searched the guide for encrypt; its one occurrence is the Remote Media recommendation. Read only; nothing of the pinned projects was built or run.
 
 state: open merged: false closed_at: 
---- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52971066555/job/164006900629
-
-
-
-===== PR 259281 head f559d12c381c9f66faf122a5b1087a2f2d15f374
-title: TASK-1009564 lead-research: two of 168 rows: index 113 (p2mr/future 0xc4, 1003 items, 521587 bytes
-branch: t/TASK-1009564/422738
-body_len: 1418
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-1009564
-- lease: LSE-422738
-- graveyard (null result): graveyard/GRV-226881.md
-- lead: none
-- what_was_tried: Read the pinned JSON file as data with my own Python script (json.load, bytes.fromhex, running sums), and recorded for each row the item where the running sum first exceeds 65535. Only my own script ran.
-- where_it_broke: 
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
---- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52971072383/job/164006920400
-
-
-
