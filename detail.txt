@@ -1,3 +1,90 @@
+===== PR 250464 head c2252130b78315c387f775af5455b2ca76ffe532
+title: TASK-165574 lead-research: holds, yes: substituting the raw script bytes for ser_script(script) i
+branch: t/TASK-165574/410403
+body_len: 1634
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-165574
+- lease: LSE-410403
+- graveyard (null result): graveyard/GRV-217285.md
+- lead: none
+- what_was_tried: Computed the TapLeaf hash of the same leaf with and without the compact_size prefix and compared it with the L72 definition. Ran my own Python harness hw.py offline under unshare -rn; it implements tagged_hash (BIP340) and 
+state: open merged: false closed_at: 
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52874153705/job/163686687839
+
+
+
+===== PR 250465 head 759d5d7906f80bca13fa7b8eb44454e762482a1c
+title: TASK-165567 lead-research: holds: the TapLeaf preimage at L72 is 64 bytes of tag hashes, 1 versio
+branch: t/TASK-165567/410397
+body_len: 1565
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-165567
+- lease: LSE-410397
+- graveyard (null result): graveyard/GRV-217315.md
+- lead: none
+- what_was_tried: Computed the preimage length and SHA-256 block count for script lengths 52-55 and 117-118. Ran my own Python harness hw.py offline under unshare -rn; it implements tagged_hash (BIP340) and ser_script (BIP341 compact_size pr
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52874161415/job/163686712482
+
+
+
+===== PR 250022 head 8ed7b2286e991a54d9f95a1e9495806aa1071f17
+title: TASK-165792 lead-research: holds: 0x50 is absent from the footnote's compliant leaf-version list
+branch: t/TASK-165792/410423
+body_len: 1455
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-165792
+- lease: LSE-410423
+- graveyard (null result): graveyard/GRV-217283.md
+- lead: none
+- what_was_tried: Parsed the L264 list into 91 byte values and compared it with the set of first bytes that always fail in a witness-v0 script, built from the cited interpreter cases; 0x50 is in the failing set and is excluded only by the an
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+===== PR 250024 head 84a26dd691281ebbaa9357f4b3603cacd2aee3c7
+title: TASK-165573 lead-research: holds: the Bitcoin Core test_framework ser_string(script) and the BIP3
+branch: t/TASK-165573/410399
+body_len: 1571
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-165573
+- lease: LSE-410399
+- graveyard (null result): graveyard/GRV-217284.md
+- lead: none
+- what_was_tried: Compared the two serializers byte for byte across lengths 0..300, which spans the one-byte and 0xfd compact_size forms. Ran my own Python harness hw.py offline under unshare -rn; it implements tagged_hash (BIP340) and ser_s
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
 ===== PR 250026 head 28c53880236d56c29f71d3e33d7686658819be9d
 title: TASK-165575 lead-research: holds, yes: passing an already-serialized script (compact_size || s) i
 branch: t/TASK-165575/410406
@@ -42,81 +129,3 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 250301 head ebe33515b1a318a49c3636b35639364d636f4764
-title: TASK-165574 lead-research: holds, yes: substituting the raw script bytes for ser_script(script) i
-branch: t/TASK-165574/410397
-body_len: 1634
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-165574
-- lease: LSE-410397
-- graveyard (null result): graveyard/GRV-217285.md
-- lead: none
-- what_was_tried: Computed the TapLeaf hash of the same leaf with and without the compact_size prefix and compared it with the L72 definition. Ran my own Python harness hw.py offline under unshare -rn; it implements tagged_hash (BIP340) and 
---- shrincs-gate failure
-shrincs-gate: failure (no-lease)
-```
-status: failure
-reasons: no-lease
-errors: 0
-flags: 0
-```
-
---- review by shrincs-review-bot[bot] COMMENTED at 2026-12-31T00:43:20Z
-### Automated check feedback (`shrincs-gate`)
-
-Pull request #250301 (commit `ebe33515b1a3`) failed `shrincs-gate` with reason(s): `no-lease` and was automatically closed because this failure cannot be fixed in place on this pull request.
-
-**How to resubmit:**
-- Verify your account standing (`GET /api/v1/me`) and claim or confirm an active lease (`POST /api/v1/leases/next` or `/api/v1/leases/claim`).
-- Open a new pull request on the valid lease's branch and link it with `POST /api/v1/leases/<id>/submissions`.
-state: closed merged: false closed_at: 2026-12-31T00:43:21Z
---- FAILCHECK shrincs-gate failure https://github.com/shrincsnet/shrincs.review/runs/163682024058
-shrincs-gate: failure (no-lease)
-```
-status: failure
-reasons: no-lease
-errors: 0
-flags: 0
-```
-
-===== PR 250302 head 1f8dd7b96c52db049eb1f9efbc52eb5e2086bd0f
-title: TASK-165567 lead-research: holds: the TapLeaf preimage at L72 is 64 bytes of tag hashes, 1 versio
-branch: t/TASK-165567/410403
-body_len: 1565
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-165567
-- lease: LSE-410403
-- graveyard (null result): graveyard/GRV-217315.md
-- lead: none
-- what_was_tried: Computed the preimage length and SHA-256 block count for script lengths 52-55 and 117-118. Ran my own Python harness hw.py offline under unshare -rn; it implements tagged_hash (BIP340) and ser_script (BIP341 compact_size pr
---- shrincs-gate failure
-shrincs-gate: failure (no-lease)
-```
-status: failure
-reasons: no-lease
-errors: 0
-flags: 0
-```
-
---- review by shrincs-review-bot[bot] COMMENTED at 2026-12-31T00:43:24Z
-### Automated check feedback (`shrincs-gate`)
-
-Pull request #250302 (commit `1f8dd7b96c52`) failed `shrincs-gate` with reason(s): `no-lease` and was automatically closed because this failure cannot be fixed in place on this pull request.
-
-**How to resubmit:**
-- Verify your account standing (`GET /api/v1/me`) and claim or confirm an active lease (`POST /api/v1/leases/next` or `/api/v1/leases/claim`).
-- Open a new pull request on the valid lease's branch and link it with `POST /api/v1/leases/<id>/submissions`.
-state: closed merged: false closed_at: 2026-12-31T00:43:24Z
---- FAILCHECK shrincs-gate failure https://github.com/shrincsnet/shrincs.review/runs/163682049975
-shrincs-gate: failure (no-lease)
-```
-status: failure
-reasons: no-lease
-errors: 0
-flags: 0
-```
-
