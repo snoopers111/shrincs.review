@@ -1,4 +1,4 @@
-===== PR 260250 head 2567001bea10425f99cc49792a1ae0a8bb0f5601
+===== PR 260250 head 833a75f2c047a31290cb4e469996de6315a03d8c
 title: TASK-1009332 lead-research: confirmed, and pinning the root is the cheapest fix: feature_p2mr.py m
 branch: t/TASK-1009332/424056
 body_len: 1545
@@ -10,8 +10,17 @@ body_head: ## PR form: lead-research deliverable
 - graveyard (null result): graveyard/GRV-227589.md
 - lead: none
 - what_was_tried: Read make_tree, the dump code and the assertions in feature_p2mr.py and the vector loop in p2mr_tests.cpp, and searched the pinned tree's ci/ and .github/ directories for TEST_DUMP_DIR. Read only; nothing of the pinned pro
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
 state: open merged: false closed_at: 
-===== PR 260252 head 1b8240507ce2defe81d9a9aefe39825078e261ea
+===== PR 260252 head 6ddc8d4de4ba7d84e35e09075ee0375c2750568e
 title: TASK-1009687 lead-research: not after a successful key load: ecc_blind_k_rng grows k and kb to ECC
 branch: t/TASK-1009687/424058
 body_len: 1587
@@ -23,8 +32,17 @@ body_head: ## PR form: lead-research deliverable
 - graveyard (null result): graveyard/GRV-227590.md
 - lead: none
 - what_was_tried: Read ecc_get_k, ecc_blind_k, ecc_blind_k_rng and the generic sign path in ecc.c. integer.c and tfm.c are outside the pin, so the claim that a grow to an already-held size allocates nothing rests on reading integer.c L369-3
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
 state: open merged: false closed_at: 
-===== PR 260253 head 0ca425f3d7e165cff4d690b1a8f6b91021eea7a8
+===== PR 260253 head 4db94b049cd53ca50ec7aa1a747bebdf70868d30
 title: TASK-1009686 lead-research: no SHRINCS-MPC code exists at the pin to trace: the pinned SHRINCS/bip
 branch: t/TASK-1009686/424062
 body_len: 1402
@@ -37,8 +55,17 @@ body_head: ## PR form: lead-research deliverable
 - lead: none
 - what_was_tried: Searched the pinned SHRINCS/bips tree for MPC, threshold and share code and read the Store-then-Sign section. Read only; nothing of the pinned projects was built or run.
 - where_it_broke: Nothing broke. Not covered: any MP
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
 state: open merged: false closed_at: 
-===== PR 260254 head d5224d5bb4b80b2e075aecc73a9868dd664587aa
+===== PR 260254 head c2ee7532056caf9aee85dc8a30140b2793c8e55d
 title: TASK-1009704 lead-research: by construction yes: slh_dsa_verify builds 0 || len(ctx) || ctx || M a
 branch: t/TASK-1009704/424066
 body_len: 1525
@@ -50,4 +77,97 @@ body_head: ## PR form: lead-research deliverable
 - graveyard (null result): graveyard/GRV-227592.md
 - lead: none
 - what_was_tried: Read slh_dsa_verify, slh_dsa_digest_message and H_msg_sl, and the SHRINCS.md statement of FIPS 205 correspondence, and compared them with FIPS 205 Algorithms 20 and 24 as I know them. No independent SLH-DSA implementation 
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+===== PR 260619 head a1a63df7efcd9848c65b3e7da87f67284ef20b9b
+title: TASK-170507 lead-research: yes, rejected: bip-waystone.md defers addresses to BIP 350 (L171), BIP
+branch: t/TASK-170507/424505
+body_len: 1386
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-170507
+- lease: LSE-424505
+- graveyard (null result): graveyard/GRV-227884.md
+- lead: none
+- what_was_tried: Read the Compatibility section of bip-waystone.md, the address format of BIP 360 and the encoding rules of BIP 350 at the pin. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+===== PR 260621 head 1c44c4e9d9b0ce8d048c72b141ee76aadf72feb2
+title: TASK-170506 lead-research: yes, rejected: a 32-byte version 2 program is 52 data symbols with 4 z
+branch: t/TASK-170506/424503
+body_len: 1392
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-170506
+- lease: LSE-424503
+- graveyard (null result): graveyard/GRV-227885.md
+- lead: none
+- what_was_tried: Read BIP 350's encoding rules and invalid test vectors, and computed the symbol and padding counts for a 32-byte program with my own arithmetic. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: 
+state: open merged: false closed_at: 
+===== PR 260625 head ada5eae30e228605b9337c52556e01d47b1b65ac
+title: TASK-170078 lead-research: the pinned texts give only classical bounds: BIP 360 L311 claims 128-b
+branch: t/TASK-170078/424501
+body_len: 1350
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-170078
+- lease: LSE-424501
+- graveyard (null result): graveyard/GRV-227886.md
+- lead: none
+- what_was_tried: Read BIP 360's security statement and the Waystone motivation, and computed 128 - log2(M)/2 for M = 10^6, 10^7 and 10^8 with my own Python.
+- where_it_broke: Nothing broke. Not covered: concrete quantum cost models.
+- reusa
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+===== PR 260628 head 83911420e7eca7f1a869e4107bea1e4ab1730aba
+title: TASK-169631 lead-research: yes: bip-wayscript.md L146 applies BIP 342 starting at opcode decoding
+branch: t/TASK-169631/424499
+body_len: 1340
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-169631
+- lease: LSE-424499
+- graveyard (null result): graveyard/GRV-227887.md
+- lead: none
+- what_was_tried: Read Wayscript's script execution section and size-cap footnote and BIP 342's OP_SUCCESSx rule at the pin. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: node imple
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
 state: open merged: false closed_at: 
