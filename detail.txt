@@ -11,6 +11,10 @@ body_head: ## PR form: lead-research deliverable
 - lead: none
 - what_was_tried: Read make_tree, the dump code and the assertions in feature_p2mr.py and the vector loop in p2mr_tests.cpp, and searched the pinned tree's ci/ and .github/ directories for TEST_DUMP_DIR. Read only; nothing of the pinned pro
 state: open merged: false closed_at: 
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52986678920/job/164058803345
+
+
+
 ===== PR 260252 head 1b8240507ce2defe81d9a9aefe39825078e261ea
 title: TASK-1009687 lead-research: not after a successful key load: ecc_blind_k_rng grows k and kb to ECC
 branch: t/TASK-1009687/424058
@@ -51,3 +55,7 @@ body_head: ## PR form: lead-research deliverable
 - lead: none
 - what_was_tried: Read slh_dsa_verify, slh_dsa_digest_message and H_msg_sl, and the SHRINCS.md statement of FIPS 205 correspondence, and compared them with FIPS 205 Algorithms 20 and 24 as I know them. No independent SLH-DSA implementation 
 state: open merged: false closed_at: 
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52986624855/job/164058625333
+
+
+
