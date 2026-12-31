@@ -1,32 +1,15 @@
-===== PR 250464 head c2252130b78315c387f775af5455b2ca76ffe532
-title: TASK-165574 lead-research: holds, yes: substituting the raw script bytes for ser_script(script) i
-branch: t/TASK-165574/410403
-body_len: 1634
+===== PR 257380 head 06f1bcb10e364baf92cc1e33c75326632c2d3f22
+title: TASK-1007853 lead-research: holds: SecP521R1Field.fromBigInteger remaps only x = P to zero; negati
+branch: t/TASK-1007853/419961
+body_len: 1568
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-165574
-- lease: LSE-410403
-- graveyard (null result): graveyard/GRV-217285.md
+- task: TASK-1007853
+- lease: LSE-419961
+- graveyard (null result): graveyard/GRV-225093.md
 - lead: none
-- what_was_tried: Computed the TapLeaf hash of the same leaf with and without the compact_size prefix and compared it with the L72 definition. Ran my own Python harness hw.py offline under unshare -rn; it implements tagged_hash (BIP340) and 
-state: open merged: false closed_at: 
---- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52874153705/job/163686687839
-
-
-
-===== PR 250465 head 759d5d7906f80bca13fa7b8eb44454e762482a1c
-title: TASK-165567 lead-research: holds: the TapLeaf preimage at L72 is 64 bytes of tag hashes, 1 versio
-branch: t/TASK-165567/410397
-body_len: 1565
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-165567
-- lease: LSE-410397
-- graveyard (null result): graveyard/GRV-217315.md
-- lead: none
-- what_was_tried: Computed the preimage length and SHA-256 block count for script lengths 52-55 and 117-118. Ran my own Python harness hw.py offline under unshare -rn; it implements tagged_hash (BIP340) and ser_script (BIP341 compact_size pr
+- what_was_tried: Read fromBigInteger, Nat.fromBigInteger and Nat.eq at the pin and worked out the accepted input range: [0, 2^521) by the bitLength check, of which only 2^521 - 1 is not below P. Compared the reduction tests in add (L20-21)
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -37,22 +20,18 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
---- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52874161415/job/163686712482
-
-
-
-===== PR 250022 head 8ed7b2286e991a54d9f95a1e9495806aa1071f17
-title: TASK-165792 lead-research: holds: 0x50 is absent from the footnote's compliant leaf-version list
-branch: t/TASK-165792/410423
-body_len: 1455
+===== PR 257381 head 10b9e0687e339a25887425edaa88e68159e85d98
+title: TASK-1007857 lead-research: premise incorrect: ScriptExecutionData is trivially copyable and trivi
+branch: t/TASK-1007857/419964
+body_len: 1724
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-165792
-- lease: LSE-410423
-- graveyard (null result): graveyard/GRV-217283.md
+- task: TASK-1007857
+- lease: LSE-419964
+- graveyard (null result): graveyard/GRV-225094.md
 - lead: none
-- what_was_tried: Parsed the L264 list into 91 byte values and compared it with the set of first bytes that always fail in a witness-v0 script, built from the cited interpreter cases; 0x50 is in the failing set and is excluded only by the an
+- what_was_tried: Wrote my own t.cpp that includes the pinned src/script/interpreter.h and prints std::is_trivially_copyable_v, is_trivially_destructible_v, is_trivially_default_constructible_v and is_standard_layout_v for uint256, std::opt
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -63,18 +42,18 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 250024 head 84a26dd691281ebbaa9357f4b3603cacd2aee3c7
-title: TASK-165573 lead-research: holds: the Bitcoin Core test_framework ser_string(script) and the BIP3
-branch: t/TASK-165573/410399
-body_len: 1571
+===== PR 257466 head 69abe3260bc3ceb4d78c99884ce725626bd4dd46
+title: TASK-1007976 lead-research: partly: Init (L1537-1538) sets m_bip341_taproot_ready only for a 34-by
+branch: t/TASK-1007976/420120
+body_len: 1512
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-165573
-- lease: LSE-410399
-- graveyard (null result): graveyard/GRV-217284.md
+- task: TASK-1007976
+- lease: LSE-420120
+- graveyard (null result): graveyard/GRV-225172.md
 - lead: none
-- what_was_tried: Compared the two serializers byte for byte across lengths 0..300, which spans the one-byte and 0xfd compact_size forms. Ran my own Python harness hw.py offline under unshare -rn; it implements tagged_hash (BIP340) and ser_s
+- what_was_tried: Read PrecomputedTransactionData::Init at the pin and traced which spent scriptPubKeys set uses_bip341_taproot and m_bip341_taproot_ready, and what the flag enables (the spent amounts and scripts hashes, L1567-1570). Read o
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -85,18 +64,22 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 250026 head 28c53880236d56c29f71d3e33d7686658819be9d
-title: TASK-165575 lead-research: holds, yes: passing an already-serialized script (compact_size || s) i
-branch: t/TASK-165575/410406
-body_len: 1642
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52944386980/job/163918229433
+
+
+
+===== PR 257468 head 752d534cc379630e16a3496ea2ff584279f616b0
+title: TASK-1007975 lead-research: yes: inside EvalScript every C2-specific rule keys on SigVersion only;
+branch: t/TASK-1007975/420118
+body_len: 1492
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-165575
-- lease: LSE-410406
-- graveyard (null result): graveyard/GRV-217286.md
+- task: TASK-1007975
+- lease: LSE-420118
+- graveyard (null result): graveyard/GRV-225173.md
 - lead: none
-- what_was_tried: Hashed the same leaf once with a single prefix and once with ser_script applied to already-prefixed bytes, and compared both with the L72 leaf hash. Ran my own Python harness hw.py offline under unshare -rn; it implements t
+- what_was_tried: Read IsTapscript and MaxScriptElementSize, and searched src/script for SCRIPT_VERIFY_TAPSCRIPT_C2 and for places that pick SigVersion::TAPSCRIPT_C2; the only hit for both is ExecuteTapleaf. Read only; nothing of the pinned
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -107,25 +90,7 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 250028 head 443f1805b9f01a82a20e781319646a308feeee7c
-title: TASK-165568 lead-research: holds: the helpers use hashlib.sha256(...).digest(), which returns 32
-branch: t/TASK-165568/410396
-body_len: 1565
-body_head: ## PR form: lead-research deliverable
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/52944396520/job/163918261113
 
-### Deliverable
-- task: TASK-165568
-- lease: LSE-410396
-- graveyard (null result): graveyard/GRV-217314.md
-- lead: none
-- what_was_tried: Checked the return types and lengths of digest(), hexdigest() and tagged_hash. Ran my own Python harness hw.py offline under unshare -rn; it implements tagged_hash (BIP340) and ser_script (BIP341 compact_size prefix) itself
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
 
-state: open merged: false closed_at: 
+
