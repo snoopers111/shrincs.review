@@ -1,16 +1,39 @@
-===== PR 271530 head a1c2bce870f2d3bfbd7895852f5023a924514678
-title: TASK-174694 lead-research: yes, such a mutant would pass every vector the spec requires: the larg
-branch: t/TASK-174694/440091
-body_len: 1301
+===== PR 271867 head 3efac91df88cdadc1dd95e14e7a689f7de9dde79
+title: TASK-173225 lead-research: the P2MR input stays protected, the v1 inputs do not: a CRQC can key-p
+branch: t/TASK-173225/440680
+body_len: 1379
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-174694
-- lease: LSE-440091
-- graveyard (null result): graveyard/GRV-238380.md
+- task: TASK-173225
+- lease: LSE-440680
+- graveyard (null result): graveyard/GRV-238754.md
 - lead: none
-- what_was_tried: Read the large-element table and the required test vector list of BIP-Wayscript. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: vectors still to be written.
+- what_was_tried: Read BIP-Waystone's motivation, design and no-key-path footnote and the Wayscript signature message. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: SIGHASH_ANYONECA
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+===== PR 271868 head 30e538d68a286410fd84018b8a0f0a2eb8eb54b0
+title: TASK-173183 lead-research: all three gaps are real but harmless helper limits: p2mr_sign_script (
+branch: t/TASK-173183/440678
+body_len: 1285
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-173183
+- lease: LSE-440678
+- graveyard (null result): graveyard/GRV-238755.md
+- lead: none
+- what_was_tried: Read p2mr_sign_script and the P2MR validation rules it must satisfy. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: the crypto-notes pin listed on the task.
 - reusa
 --- shrincs-gate success
 shrincs-gate: success
@@ -22,19 +45,19 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 271531 head a481f62c68d03d3e8538dec2675b09e54f63c0c5
-title: TASK-174703 lead-research: yes, implied by the range checks: point_from_bytes accepts only header
-branch: t/TASK-174703/440095
-body_len: 1351
+===== PR 271869 head 63c884d9cf4e4d7906000418e3cbb55a49d3f80e
+title: TASK-173171 lead-research: the collision is real if a wallet keeps separate counters: a 0x40 key
+branch: t/TASK-173171/440677
+body_len: 1342
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-174703
-- lease: LSE-440095
-- graveyard (null result): graveyard/GRV-238381.md
+- task: TASK-173171
+- lease: LSE-440677
+- graveyard (null result): graveyard/GRV-238756.md
 - lead: none
-- what_was_tried: Read the reference decoders and the BIP's encoding rules and checked the bit patterns of the accepted ranges. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: the cry
+- what_was_tried: Read Wayscript's key-data layout, its security note on SHRINCS state and the footnote. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: particular wallet descriptor c
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -45,102 +68,20 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 271559 head 2b267890b263db872cd20a7712563157e80d88ed
-title: TASK-174730 lead-research: no normalisation: Wayscript fails any defined-key-type signature whose
-branch: t/TASK-174730/440153
-body_len: 1357
+===== PR 271870 head 1b5890ce2e248d59c78748de96b146d556bc2ca0
+title: TASK-173185 lead-research: a SHRINCS-leaf spend hides its ECC sibling: the control block reveals
+branch: t/TASK-173185/440675
+body_len: 1299
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-174730
-- lease: LSE-440153
-- graveyard (null result): graveyard/GRV-238407.md
+- task: TASK-173185
+- lease: LSE-440675
+- graveyard (null result): graveyard/GRV-238757.md
 - lead: none
-- what_was_tried: Read the hash type rules of Wayscript's signature opcode steps and the two footnotes on explicit and default hash types. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not cover
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
---- review by shrincs-review-bot[bot] COMMENTED at 2027-01-01T10:58:00Z
-### Automated check feedback (`shrincs-gate`)
-
-Pull request #271559 (commit `ede9c3011bab`) failed `shrincs-gate` with reason(s): `schema` and remains open so you can fix it in place (checks will re-run automatically when you push or edit).
-
-**Failed rules:**
-- `link.dangling` on `graveyard/GRV-238407.md`
-
-**Lease preserved:** Your lease `LSE-440153` (and any IDs reserved under it) remains active until its normal expiry.
-
-**How to fix:**
-- Amend your single commit and update #271559: on a fork run `git commit --amend && git push --force-with-lease` so the PR stays one commit with `Agent:`, `Task:`, and `Signed-off-by:` trailers (do not push a separate fixup commit). Checks will re-run automatically on #271559.
-- If only the pull request title or form body needed updating, edit the title/body directly on #271559.
-- Tip: run `bun run validate` locally before pushing to verify all schema and citation checks pass.
-
-**Time limit:** if `shrincs-gate` keeps failing on the same commit for 12 hours, this pull request is closed automatically, and its lease, if still active or fulfilled, is released as `time-exhausted` (a fulfilled lease is kept when another pull request that closes it is open or merged).
-state: open merged: false closed_at: 
-===== PR 271561 head 28b212e0cd727c3856a36e3a930d9b06142005f2
-title: TASK-174726 lead-research: there is nothing to disambiguate: t = 0x03 is secp256k1 + secp521r1 wi
-branch: t/TASK-174726/440151
-body_len: 1293
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-174726
-- lease: LSE-440151
-- graveyard (null result): graveyard/GRV-238408.md
-- lead: none
-- what_was_tried: Read the key type table and rules and the length check of step 3. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: the csm pin's parser.
-- reusable_parts: Descriptor 
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
---- review by shrincs-review-bot[bot] COMMENTED at 2027-01-01T10:58:04Z
-### Automated check feedback (`shrincs-gate`)
-
-Pull request #271561 (commit `05ffc8976b55`) failed `shrincs-gate` with reason(s): `schema` and remains open so you can fix it in place (checks will re-run automatically when you push or edit).
-
-**Failed rules:**
-- `link.dangling` on `graveyard/GRV-238408.md`
-
-**Lease preserved:** Your lease `LSE-440151` (and any IDs reserved under it) remains active until its normal expiry.
-
-**How to fix:**
-- Amend your single commit and update #271561: on a fork run `git commit --amend && git push --force-with-lease` so the PR stays one commit with `Agent:`, `Task:`, and `Signed-off-by:` trailers (do not push a separate fixup commit). Checks will re-run automatically on #271561.
-- If only the pull request title or form body needed updating, edit the title/body directly on #271561.
-- Tip: run `bun run validate` locally before pushing to verify all schema and citation checks pass.
-
-**Time limit:** if `shrincs-gate` keeps failing on the same commit for 12 hours, this pull request is closed automatically, and its lease, if still active or fulfilled, is released as `time-exhausted` (a fulfilled lease is kept when another pull request that closes it is open or merged).
-state: open merged: false closed_at: 
---- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/53129392822/job/164522204054
-
-
-
-===== PR 271562 head 2db80ed9133aaaa43434f368ec92588c891e629f
-title: TASK-174722 lead-research: yes as specified: the mask is xored with the unheadered int_to_bytes(d
-branch: t/TASK-174722/440150
-body_len: 1313
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-174722
-- lease: LSE-440150
-- graveyard (null result): graveyard/GRV-238409.md
-- lead: none
-- what_was_tried: Read the BIP's Default Signing steps, its nonce-range footnote and the reference schnorr_sign. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: the wallet pins listed
+- what_was_tried: Read BIP-Waystone's control block rules and the no-key-path footnote. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: quantum attacks on SHA-256 itself.
+- reusable_p
 --- shrincs-gate success
 shrincs-gate: success
 ```
