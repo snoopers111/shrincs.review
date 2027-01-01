@@ -92,3 +92,94 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
+===== PR 271926 head f88cd5d4b3ab75b32cc011c129234acbef83f765
+title: TASK-174979 lead-research: not with the default cXOF: k >= n needs an xSHA256 output in [n, 2^521
+branch: t/TASK-174979/440759
+body_len: 1321
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-174979
+- lease: LSE-440759
+- graveyard (null result): graveyard/GRV-238807.md
+- lead: none
+- what_was_tried: Read the BIP's nonce steps and footnote and the reference signer's interface, and estimated the probability from 2^521 - n. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not co
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/53135055780/job/164539940335
+
+
+
+===== PR 271927 head d667f082bb567f8cac465df22be3c6e74a4418b0
+title: TASK-174989 lead-research: both specifications test the headers by the same ranges, Lean L346 and
+branch: t/TASK-174989/440756
+body_len: 1372
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-174989
+- lease: LSE-440756
+- graveyard (null result): graveyard/GRV-238808.md
+- lead: none
+- what_was_tried: Read the header checks of both formal specifications and the BIP's statement on their equivalence. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: the unpinned proof
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/53135061225/job/164539956429
+
+
+
+===== PR 271929 head e757da1c6aae4f74348081e546b4ef5aaf4701a7
+title: TASK-174991 lead-research: no ambiguity: both are 66 bytes, but the node's bare x-only P-521 key
+branch: t/TASK-174991/440754
+body_len: 1265
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-174991
+- lease: LSE-440754
+- graveyard (null result): graveyard/GRV-238809.md
+- lead: none
+- what_was_tried: Read the node's P2MR key type rules and the BIP's encoding table. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: other P-521 encodings.
+- reusable_parts: Tools hand
+state: open merged: false closed_at: 
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/53135066388/job/164539971753
+
+
+
+===== PR 271931 head 9d2f2a27eb76cd58c73c877de901ed7f5e907404
+title: TASK-174990 lead-research: the pinned texts set no such policy: BIP-Waystone defines consensus fo
+branch: t/TASK-174990/440753
+body_len: 1373
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-174990
+- lease: LSE-440753
+- graveyard (null result): graveyard/GRV-238810.md
+- lead: none
+- what_was_tried: Read BIP-Waystone's output definition, leaf version rule and compatibility section; the secp521r1 pin has no policy section to read. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing brok
+state: open merged: false closed_at: 
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/53135071606/job/164539987728
+
+
+
