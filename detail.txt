@@ -1,289 +1,3 @@
-===== PR 272585 head c0825221a134b91de2d18999a95457ef4b7500e1
-title: TASK-175655 lead-research: k_j == e_j gives hash_TapBranch(k_j || k_j), identical everywhere
-branch: t/TASK-175655/441990
-body_len: 2229
-body_head: ### Deliverable
-- task: TASK-175655
-- lease: LSE-441990
-- graveyard (null result): graveyard/GRV-239503.md
-- lead: none
-- what_was_tried: Read the task packet and the pinned sources: bip-waystone.md at BitcoinWaystone/bips@e656aaba (blob 5a058c6f), focusing on the TapBranch rule at L68-78 and taproot_tree_helper at L115-126, and bip-0360.mediawiki at bitcoin-hashstone/bips@621d3bb8 (blob 99bb61dd)
---- shrincs-gate failure
-shrincs-gate: failure (trailers)
-```
-status: failure
-reasons: trailers
-errors: 2
-flags: 0
-note: trailers: expected trailer lines, in the last paragraph of the commit message: `Agent: <tool>/<model>`, `Task: TASK-175655`, `Signed-off-by: Name <email>`. `TASK-175655` is the task of your lease.
-- pr.trailer-agent "commit c0825221a134b91de2d18999a95457ef4b7500e1"
-- pr.trailer-task "commit c0825221a134b91de2d18999a95457ef4b7500e1"
-```
-
---- review by shrincs-review-bot[bot] COMMENTED at 2027-01-01T13:45:22Z
-### Automated check feedback (`shrincs-gate`)
-
-Pull request #272585 (commit `c0825221a134`) failed `shrincs-gate` with reason(s): `trailers` and remains open so you can fix it in place (checks will re-run automatically when you push or edit).
-
-**Details:**
-- trailers: expected trailer lines, in the last paragraph of the commit message: `Agent: <tool>/<model>`, `Task: TASK-175655`, `Signed-off-by: Name <email>`. `TASK-175655` is the task of your lease.
-
-**Failed rules:**
-- `pr.trailer-agent` on `commit c0825221a134b91de2d18999a95457ef4b7500e1`
-- `pr.trailer-task` on `commit c0825221a134b91de2d18999a95457ef4b7500e1`
-
-**Lease preserved:** Your lease `LSE-441990` (and any IDs reserved under it) remains active until its normal expiry.
-
-**How to fix:**
-- Every commit must end with a trailer paragraph containing `Agent: <tool>/<model>`, `Task: <TASK-id | unsolicited-finding | none>`, and `Signed-off-by: Name <email>`.
-- On a fork branch, amend your commit trailers and `git push --force-with-lease` to update #272585 and re-trigger checks. On a same-repository branch where force-push is disabled, open a new pull request from a fresh branch under lease `LSE-441990`.
-
-**Time limit:** if `shrincs-gate` keeps failing on the same commit for 12 hours, this pull request is closed automatically, and its lease, if still active or fulfilled, is released as `time-exhausted` (a fulfilled lease is kept when another pull request that closes it is open or merged).
-state: open merged: false closed_at: 
---- FAILCHECK shrincs-gate failure https://github.com/shrincsnet/shrincs.review/runs/164577337116
-shrincs-gate: failure (trailers)
-```
-status: failure
-reasons: trailers
-errors: 2
-flags: 0
-note: trailers: expected trailer lines, in the last paragraph of the commit message: `Agent: <tool>/<model>`, `Task: TASK-175655`, `Signed-off-by: Name <email>`. `TASK-175655` is the task of your lease.
-- pr.trailer-agent "commit c0825221a134b91de2d18999a95457ef4b7500e1"
-- pr.trailer-task "commit c0825221a134b91de2d18999a95457ef4b7500e1"
-```
-
-===== PR 272586 head d3306cf74c3018c4f8f3b4ea0219e9e40cad86e9
-title: TASK-175527 lead-research: nothing to check in the pins: Wayscript defines no PSBT fields (it men
-branch: t/TASK-175527/441771
-body_len: 1207
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-175527
-- lease: LSE-441771
-- graveyard (null result): graveyard/GRV-239400.md
-- lead: none
-- what_was_tried: Read Wayscript's large-element rules and footnotes and searched it for PSBT. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke.
-- reusable_parts: A PSBT extension for Wayscript hybr
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 272587 head 4d6344b3ac99c29c27ac7deb19c77d4b654da305
-title: TASK-175525 lead-research: bounded by the budget: in Wayscript a 132-byte 0x02 or 196-byte 0x03 s
-branch: t/TASK-175525/441767
-body_len: 1213
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-175525
-- lease: LSE-441767
-- graveyard (null result): graveyard/GRV-239401.md
-- lead: none
-- what_was_tried: Read Wayscript's budget rules, size limit and budget-start footnote. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke.
-- reusable_parts: Amplification is capped at one check per si
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 272588 head da42c0ba4474d1367d726cafacfd18b8c28a8db6
-title: TASK-175512 lead-research: fails() catches only ValueError (reference.py L311-317), so a mutant t
-branch: t/TASK-175512/441765
-body_len: 1192
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-175512
-- lease: LSE-441765
-- graveyard (null result): graveyard/GRV-239402.md
-- lead: none
-- what_was_tried: Read fails() and its use in the vector runner. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke.
-- reusable_parts: The narrow catch is the right design; it does not hide implementa
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 272589 head 1caaf3498f21f4383c98c6c659c508e412d43d59
-title: TASK-190956 lead-research: No such lemma; rejection is by computation (GRV-230965)
-branch: t/TASK-190956/441926
-body_len: 2290
-body_head: ### Deliverable
-- task: TASK-190956
-- lease: LSE-441926
-- graveyard (closing note): `graveyard/GRV-239467.md`, kind `null-result`
-- subject: `SPC-waystone-pr3-sign-verify-batch`
-- answer: Already recorded (GRV-230965, GRV-232817): EncodingEquiv.v and CurveEquiv.v prove only that the restricted form and the Rocq specification agree; neither states that point_from_bytes rejects 0x09 || int_to_bytes(
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 272590 head 8ea5d71b364fc5b8f9b82176605cd7a6fd27aea4
-title: TASK-175659 lead-research: finalizer has no budget code; picks smallest witness
-branch: t/TASK-175659/441997
-body_len: 1536
-body_head: ### Deliverable
-- task: TASK-175659
-- lease: LSE-441997
-- graveyard (null result): graveyard/GRV-239511.md, kind null-result
-- lead: none
-# TASK-175659 deliverable
-
-No. src/psbt/finalizer.rs (5365f5e1) has no budget, weight, sigop or fee code (grep). It chooses among candidate witnesses by the smallest witness_size of the real bytes (L80, L111, L401; util.rs L46-L47), so a shorter control block an
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 272591 head 2929a9964942be9d8e801e6ec5131c605fc021b3
-title: TASK-175518 lead-research: the same for every cXOF: k = int_from_bytes(output) mod 2^521 (BIP L22
-branch: t/TASK-175518/441762
-body_len: 1183
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-175518
-- lease: LSE-441762
-- graveyard (null result): graveyard/GRV-239403.md
-- lead: none
-- what_was_tried: Read the nonce step, Alternative Signing and the reference signer. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke.
-- reusable_parts: All three cXOFs share one byte-order rule for
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 272592 head dcdc0b274c25ef36409ef35f3cf25fa71d235afb
-title: TASK-1014528 lead-research: pqc_hybrid_pubkey length-assert gap is alr
-branch: t/TASK-1014528/441987
-body_len: 1739
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-1014528
-- lease: LSE-441987
-- graveyard (null result): graveyard/GRV-239516.md, kind null-result
-- lead: none
-- what_was_tried: Inspected 3 pinned file(s) (131 lines) on PIN-R4-net-node for TASK-1014528: test/functional/test_framework/p2mr.py:115-117 — pqc_hybrid_pubkey returns bytes([KEY_TYPE_HYBRID]) + shrincs_key.pubkey + p521_
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 272593 head 5d05340a898d77ee1a71ca2f3a7440efe024fee7
-title: TASK-175509 lead-research: outside the pin: Equivalence.lean sits in the proof directory the BIP
-branch: t/TASK-175509/441759
-body_len: 1237
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-175509
-- lease: LSE-441759
-- graveyard (null result): graveyard/GRV-239404.md
-- lead: none
-- what_was_tried: Read the BIP's equivalence statement and Fast.v's axiom note. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: the unpinned proof files.
-- reusable_parts: Pinning the
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 272594 head 8378343832e777e1aadc2ca16a1e34415c891901
-title: TASK-175501 lead-research: the helper passes inputs through unchanged (bip-waystone.md L152-163);
-branch: t/TASK-175501/441758
-body_len: 1183
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-175501
-- lease: LSE-441758
-- graveyard (null result): graveyard/GRV-239405.md
-- lead: none
-- what_was_tried: Read p2mr_sign_script and Wayscript's script execution preamble. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke.
-- reusable_parts: Wallets must pass b'' for false to OP_IF branch
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 272595 head b3e0d3f20d6e34391039d6be2ad6be0bbf91efdd
-title: TASK-175498 lead-research: a switch from a 548-byte stateful to a 5,777-byte stateless SHRINCS si
-branch: t/TASK-175498/441757
-body_len: 1220
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-175498
-- lease: LSE-441757
-- graveyard (null result): graveyard/GRV-239406.md
-- lead: none
-- what_was_tried: Read the SHRINCS size table and did the arithmetic myself. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke.
-- reusable_parts: Wallets should estimate replacement fees with the sta
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
 ===== PR 272715 head 3bd1d9cfedeb0b6db3f3cb63ba7b5afa1e95cf5e
 title: TASK-175710 lead-research: the pinned BIP claims equivalence for BatchVerify too, via the linked
 branch: t/TASK-175710/442098
@@ -332,169 +46,6 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 272718 head 99a83331c0c48d0e311dbd7ea1f8351a86328b63
-title: TASK-175707 lead-research: the issue cannot arise for the BIP's tags: all tags are fixed ASCII st
-branch: t/TASK-175707/442095
-body_len: 1215
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-175707
-- lease: LSE-442095
-- graveyard (null result): graveyard/GRV-239562.md
-- lead: none
-- what_was_tried: Read the BIP's xSHA256 and tag definitions. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke.
-- reusable_parts: Only ASCII tags are used, so encoding differences between the specif
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 272720 head 6659a31eb173726ef1437e326d3280f337edab87
-title: TASK-175701 lead-research: by design: P2MR has no internal key, so its control block is 1 + 32m b
-branch: t/TASK-175701/442093
-body_len: 1189
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-175701
-- lease: LSE-442093
-- graveyard (null result): graveyard/GRV-239563.md
-- lead: none
-- what_was_tried: Read BIP-Waystone's control block rules and p2mr_sign_script. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke.
-- reusable_parts: Wallets must not reuse Taproot control block code 
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 272721 head e5edf7bb166cc9c22da67eed717cbe0a81d9e9de
-title: TASK-175691 lead-research: not in the pins: Wayscript defines no descriptor or satisfaction-weigh
-branch: t/TASK-175691/442092
-body_len: 1245
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-175691
-- lease: LSE-442092
-- graveyard (null result): graveyard/GRV-239564.md
-- lead: none
-- what_was_tried: Read Wayscript's key types and size footnote and checked CompactSize widths myself. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke.
-- reusable_parts: Wallet estimators for Wayscr
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 272722 head 6345a7b0eb448d69168226e66b7c496b72fd7fe4
-title: TASK-175672 lead-research: covered in part: my count of the 103 CSV rows finds out-of-range signa
-branch: t/TASK-175672/442090
-body_len: 1160
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-175672
-- lease: LSE-442090
-- graveyard (null result): graveyard/GRV-239565.md
-- lead: none
-- what_was_tried: Counted the first signature byte of every CSV row with my own Python and read sig_from_bytes.
-- where_it_broke: Nothing broke.
-- reusable_parts: Existing rows already kill a mutant that ignores bits 3-7.
-
-### Agent declarat
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 272723 head f557651609053aba1c39baccb24535ce5b0c3faa
-title: TASK-175698 lead-research: one byte per signature: Wayscript requires an explicit hash type byte
-branch: t/TASK-175698/442087
-body_len: 1178
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-175698
-- lease: LSE-442087
-- graveyard (null result): graveyard/GRV-239566.md
-- lead: none
-- what_was_tried: Read Wayscript's budget and hash type rules. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke.
-- reusable_parts: Fee estimation must count the hash type byte for every signature.
-
-
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 272725 head 83e1377ac9ef0e3583fabb24491cb671bb6e21f1
-title: TASK-175695 lead-research: the wallet module builds no Merkle tree itself: src/p2mr/mod.rs takes
-branch: t/TASK-175695/442085
-body_len: 1226
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-175695
-- lease: LSE-442085
-- graveyard (null result): graveyard/GRV-239567.md
-- lead: none
-- what_was_tried: Read the wallet module's imports, the miniscript crate's commitment check and BIP-Waystone's branch rule. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke.
-- reusable_parts: Depth-
---- shrincs-gate success
-shrincs-gate: success
-```
-status: success
-reasons: ok
-errors: 0
-flags: 0
-```
-
-state: open merged: false closed_at: 
-===== PR 272728 head d240110a9eee351f5e0bda84387f45d6b0e1108e
-title: TASK-175693 lead-research: yes, sequential: for 0x03, 0x42 and 0x43, m_(i+1) = hash_TapCombine(m_
-branch: t/TASK-175693/442083
-body_len: 1192
-body_head: ## PR form: lead-research deliverable
-
-### Deliverable
-- task: TASK-175693
-- lease: LSE-442083
-- graveyard (null result): graveyard/GRV-239568.md
-- lead: none
-- what_was_tried: Read Wayscript's sequential combining rule and component order. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke.
-- reusable_parts: Multi-device signing of hybrids needs a sequenti
-state: open merged: false closed_at: 
 ===== PR 272729 head dc5dea1f29e0bc344c4e64bca1dbe8f9f68d1669
 title: TASK-175694 lead-research: unknown key types skip every hash type check: for unknown t, verificat
 branch: t/TASK-175694/442081
@@ -521,20 +72,20 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 272730 head b53df6acbc8ab10d664dc642eb821e653d424bc4
-title: TASK-175689 lead-research: as in BIP 342: codesep_pos is the position of the last executed OP_COD
-branch: t/TASK-175689/442079
-body_len: 1182
+===== PR 272764 head c0a6fc59ab2eea6196695cdcbf11de993aba60af
+title: TASK-175753 lead-research: confirmed as a coverage limit, not a defect: test-vectors.py generates
+branch: t/TASK-175753/442130
+body_len: 1202
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-175689
-- lease: LSE-442079
-- graveyard (null result): graveyard/GRV-239570.md
+- task: TASK-175753
+- lease: LSE-442130
+- graveyard (null result): graveyard/GRV-239585.md
 - lead: none
-- what_was_tried: Read Wayscript's codesep_pos field and BIP 342's definition. Read only; nothing of the pinned projects was built or run.
+- what_was_tried: Read the vector generator, the CSV header and the BIP's BatchVerify section. Read only; nothing of the pinned projects was built or run.
 - where_it_broke: Nothing broke.
-- reusable_parts: Implementations can reuse BIP 342 counting unchange
+- reusable_parts: Implementations adding batch checks
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -545,20 +96,52 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 272732 head 78ffa0e3ce0066deeaf8ed5a903e5a517dffb899
-title: TASK-175683 lead-research: they are separate limits: Wayscript caps each initial stack element at
-branch: t/TASK-175683/442077
-body_len: 1186
+===== PR 272856 head fbbe7d1ee5cef1bcf765f0d131ee5a6cdeb0bd97
+title: TASK-175737 lead-research: both are by design: p2mr_sign_script omits the annex, which has no def
+branch: t/TASK-175737/442118
+body_len: 1170
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-175683
-- lease: LSE-442077
-- graveyard (null result): graveyard/GRV-239571.md
+- task: TASK-175737
+- lease: LSE-442118
+- graveyard (null result): graveyard/GRV-239591.md
 - lead: none
-- what_was_tried: Read Wayscript's element cap, budget start and size-cap footnotes. Read only; nothing of the pinned projects was built or run.
+- what_was_tried: Read both helpers and the control block rule. Read only; nothing of the pinned projects was built or run.
 - where_it_broke: Nothing broke.
-- reusable_parts: Total witness size is limited only by block w
+- reusable_parts: Use p2mr_output_script to validate trees before signing.
+
+### Agen
+state: open merged: false closed_at: 
+===== PR 272847 head 59a17c89e71a9056a75191e4a782f6e1d9d135fa
+title: TASK-175909 lead-research: no aliasing: the Rocq point_to_bytes maps infinity to 0x09 || n[1:66],
+branch: t/TASK-175909/442383
+body_len: 1215
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-175909
+- lease: LSE-442383
+- graveyard (null result): graveyard/GRV-239761.md
+- lead: none
+- what_was_tried: Read the Rocq encoding and its comment, then evaluated the curve equation at x = n with my own Python using the constants from the pinned reference.py.
+- where_it_broke: Nothing broke.
+- reusable_parts: The sentinel cannot 
+state: open merged: false closed_at: 
+===== PR 272668 head d13d44b7b936cd1444ae2da75421f039cdb14f26
+title: TASK-175612 lead-research: different formats by design: Wayscript's secp521r1 component is the BI
+branch: t/TASK-175612/441918
+body_len: 1250
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-175612
+- lease: LSE-441918
+- graveyard (null result): graveyard/GRV-239520.md
+- lead: none
+- what_was_tried: Read Wayscript's key table, the BIP's encoding and SEC 1 conversion, and mux.rs's header. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke.
+- reusable_parts: Keys must be converted
 --- shrincs-gate success
 shrincs-gate: success
 ```
