@@ -93,3 +93,113 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
+===== PR 272072 head 185351edd7138f7d635dc7938be5a7b149200fc7
+title: TASK-175141 lead-research: a 0xc0 leaf in a P2MR tree is anyone-can-spend once revealed, in any t
+branch: t/TASK-175141/440980
+body_len: 1254
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-175141
+- lease: LSE-440980
+- graveyard (null result): graveyard/GRV-238963.md
+- lead: none
+- what_was_tried: Read BIP-Waystone's leaf version rule, p2mr_output_script and the compatibility section. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: node policy, which no pin se
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/53137506156/job/164547603492
+
+
+
+===== PR 272073 head b0e32dc17c7537f019c79eff2f215a3ab1dc7b53
+title: TASK-175137 lead-research: duplicates are harmless: when k_j equals e_j both branches hash the sa
+branch: t/TASK-175137/440978
+body_len: 1293
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-175137
+- lease: LSE-440978
+- graveyard (null result): graveyard/GRV-238964.md
+- lead: none
+- what_was_tried: Read BIP-Waystone's branch hashing and Wayscript's leaf_path_hash definition and required vectors. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: the hashstone pins
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/53137511134/job/164547618959
+
+
+
+===== PR 272074 head 4dc973d3d87af07990905197948b9607a2d6d8e8
+title: TASK-175133 lead-research: yes: in Wayscript 0x07 sets the undefined bit 0x04, so it is an unknow
+branch: t/TASK-175133/440977
+body_len: 1297
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-175133
+- lease: LSE-440977
+- graveyard (null result): graveyard/GRV-238965.md
+- lead: none
+- what_was_tried: Read Wayscript's key type table and rules and its required vectors. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: node implementations.
+- reusable_parts: Tools con
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/53137517203/job/164547637812
+
+
+
+===== PR 272075 head eaf52f43410423b458b8b7950b093c8a242c857e
+title: TASK-175130 lead-research: nothing new is exposed: pk_seed is the first 16 bytes of every SHRINCS
+branch: t/TASK-175130/440975
+body_len: 1237
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-175130
+- lease: LSE-440975
+- graveyard (null result): graveyard/GRV-238966.md
+- lead: none
+- what_was_tried: Read BIP 363's key format and tweakable hash definitions. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: quantitative multi-target bounds.
+- reusable_parts: Keys mu
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/53137523011/job/164547656946
+
+
+
