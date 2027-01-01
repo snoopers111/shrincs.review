@@ -1,17 +1,17 @@
-===== PR 271929 head e757da1c6aae4f74348081e546b4ef5aaf4701a7
-title: TASK-174991 lead-research: no ambiguity: both are 66 bytes, but the node's bare x-only P-521 key
-branch: t/TASK-174991/440754
-body_len: 1265
+===== PR 271992 head 68033749db1abdf041be88efeab712f448a7b3ba
+title: TASK-175067 lead-research: unreachable from decoding: Secp521r1Schnorr.v point_from_bytes fails u
+branch: t/TASK-175067/440882
+body_len: 1275
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-174991
-- lease: LSE-440754
-- graveyard (null result): graveyard/GRV-238809.md
+- task: TASK-175067
+- lease: LSE-440882
+- graveyard (null result): graveyard/GRV-238887.md
 - lead: none
-- what_was_tried: Read the node's P2MR key type rules and the BIP's encoding table. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing broke. Not covered: other P-521 encodings.
-- reusable_parts: Tools hand
+- what_was_tried: Read the Rocq point decoder and the point arithmetic definitions. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: lemmas in the unpinned proof directory.
+- reusable_
 --- shrincs-gate success
 shrincs-gate: success
 ```
@@ -22,19 +22,67 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
-===== PR 271931 head 9d2f2a27eb76cd58c73c877de901ed7f5e907404
-title: TASK-174990 lead-research: the pinned texts set no such policy: BIP-Waystone defines consensus fo
-branch: t/TASK-174990/440753
-body_len: 1373
+===== PR 271995 head b751803eaac292d41b69a4cae9f06d26569c4969
+title: TASK-175087 lead-research: yes, they cannot fit: a stateless SHRINCS signature is 5,777 bytes (BI
+branch: t/TASK-175087/440881
+body_len: 1310
 body_head: ## PR form: lead-research deliverable
 
 ### Deliverable
-- task: TASK-174990
-- lease: LSE-440753
-- graveyard (null result): graveyard/GRV-238810.md
+- task: TASK-175087
+- lease: LSE-440881
+- graveyard (null result): graveyard/GRV-238888.md
 - lead: none
-- what_was_tried: Read BIP-Waystone's output definition, leaf version rule and compatibility section; the secp521r1 pin has no policy section to read. Read only; nothing of the pinned projects was built or run.
-- where_it_broke: Nothing brok
+- what_was_tried: Read the SHRINCS size table and Wayscript's size-cap footnote and did the vsize arithmetic myself. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: BIP 431's exact te
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+===== PR 271996 head 1ae6ad7d61dfb6e7139d28f2d1bfe6c8090e9a75
+title: TASK-175083 lead-research: no residual sigop effect: a SHRINCS component costs the size of its si
+branch: t/TASK-175083/440877
+body_len: 1331
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-175083
+- lease: LSE-440877
+- graveyard (null result): graveyard/GRV-238889.md
+- lead: none
+- what_was_tried: Read Wayscript's budget rules and footnotes and BIP 363's security section. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: the hashstone interpreter pins.
+- reusabl
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+===== PR 271997 head a4ec96f8961e225468e479eefcab7a269b9b2f8e
+title: TASK-175082 lead-research: a restored counter breaks SHRINCS even with deterministic m_1: 0x41's
+branch: t/TASK-175082/440876
+body_len: 1318
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-175082
+- lease: LSE-440876
+- graveyard (null result): graveyard/GRV-238890.md
+- lead: none
+- what_was_tried: Read Wayscript's sequential combining rule, its SHRINCS state rule and footnote. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: the csm pin.
+- reusable_parts: After
 --- shrincs-gate success
 shrincs-gate: success
 ```
