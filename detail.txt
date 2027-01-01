@@ -90,3 +90,114 @@ flags: 0
 ```
 
 state: open merged: false closed_at: 
+===== PR 272205 head d889005d102a81665a74a4b6937faa41609cc458
+title: TASK-175241 lead-research: isolation is per key, not per opcode: the message commits to the whole
+branch: t/TASK-175241/441213
+body_len: 1325
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-175241
+- lease: LSE-441213
+- graveyard (null result): graveyard/GRV-239105.md
+- lead: none
+- what_was_tried: Read Wayscript's signature message extension, the budget-start footnote and the required vectors. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: BIP 363 internals.
+
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/53140013492/job/164555400840
+
+
+
+===== PR 272206 head 429ef7ffc9f11d2b844766c6e0cb8cc635734920
+title: TASK-175239 lead-research: there is no infinity encoding: 0x09 || n[1:66] decodes to x = n (< p),
+branch: t/TASK-175239/441211
+body_len: 1259
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-175239
+- lease: LSE-441211
+- graveyard (null result): graveyard/GRV-239106.md
+- lead: none
+- what_was_tried: Read point_from_bytes and Verify, and computed with my own Python whether x = n and x = 0 lie on secp521r1.
+- where_it_broke: Nothing broke. Not covered: the test vector files.
+- reusable_parts: Vectors could include both e
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/53140020990/job/164555423634
+
+
+
+===== PR 272208 head e9c6786e757e991d3b4a0bff37bfd9549c5427f1
+title: TASK-175249 lead-research: a control byte 0x50 is read as a leaf version only after the annex is
+branch: t/TASK-175249/441210
+body_len: 1353
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-175249
+- lease: LSE-441210
+- graveyard (null result): graveyard/GRV-239107.md
+- lead: none
+- what_was_tried: Read BIP-Waystone's annex and leaf version steps and Wayscript's sha_annexes definition and footnote. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: node implementa
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/53140027942/job/164555445164
+
+
+
+===== PR 272210 head f46c76d57cdf5854ed9fbb09cdeefa84a1617898
+title: TASK-175245 lead-research: allowed: Wayscript's large-element table lists OP_ROT and OP_2ROT amon
+branch: t/TASK-175245/441208
+body_len: 1260
+body_head: ## PR form: lead-research deliverable
+
+### Deliverable
+- task: TASK-175245
+- lease: LSE-441208
+- graveyard (null result): graveyard/GRV-239108.md
+- lead: none
+- what_was_tried: Read Wayscript's large-element definitions and table. Read only; nothing of the pinned projects was built or run.
+- where_it_broke: Nothing broke. Not covered: the wallet pins listed on the task.
+- reusable_parts: Wallet sc
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: open merged: false closed_at: 
+--- FAILCHECK record-pr in_progress https://github.com/shrincsnet/shrincs.review/actions/runs/53140034757/job/164555467502
+
+
+
