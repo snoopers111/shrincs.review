@@ -1,4 +1,4 @@
-===== PR 286700 head 5c78cd1bee49e0636fd687ccb71eb0716ed82d96
+===== PR 286700 head 87de1ec294570c198a36c744e7224bcf24ea1f70
 title: REV-046564 review of FND-408969: valid
 branch: r/REV-046564
 body_len: 1627
@@ -16,8 +16,17 @@ body_head: ## PR form: review
 - narrower claim (valid-narrower only): none
 - severity_assessment: informational (a review record names a non-existent blob, so its subject version cannot be resolved)
 -
-state: open merged: false closed_at: 
-===== PR 286702 head ff2aec9ed6966f66d612e9e4cc7dc333ed6eb629
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2027-01-02T17:06:53Z
+===== PR 286702 head 3182a69e1280056c61aed2be13b574532235b674
 title: REV-046559 review of FND-408950: trivial
 branch: r/REV-046559
 body_len: 1521
@@ -35,8 +44,17 @@ body_head: ## PR form: review
 - narrower claim (valid-narrower only): none
 - severity_assessment: not applicable: trivial range nit
 - reasoning: Trivial. Correct: group_impl.h blob e4879a33 has p521
-state: open merged: false closed_at: 
-===== PR 286703 head 16af025a5c173f364150132776dbae0e4a36638d
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2027-01-02T17:36:15Z
+===== PR 286703 head f9fe5f28568d60b30d28d69d1529c7740d036f14
 title: REV-046554 review of FND-408964: trivial
 branch: r/REV-046554
 body_len: 1502
@@ -54,7 +72,16 @@ body_head: ## PR form: review
 - narrower claim (valid-narrower only): none
 - severity_assessment: not applicable: trivial range nit
 - reasoning: Trivial. Correct: sign.cpp blob 2eadb594 has 1093 lin
-state: open merged: false closed_at: 
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2027-01-02T17:06:51Z
 ===== PR 286706 head 92eece15d336678cd995edf748317746c77a68c0
 title: REV-046548 review of FND-408844: valid
 branch: r/REV-046548
@@ -81,8 +108,8 @@ errors: 0
 flags: 0
 ```
 
-state: open merged: false closed_at: 
-===== PR 286707 head bd4cbb382921c8cbbefecaf3cce36c8d9c61b2d2
+state: closed merged: true closed_at: 2027-01-02T16:38:25Z
+===== PR 286707 head 7cca090bdca6d7b4b5dd08270a438712812e0d5e
 title: REV-046544 review of FND-408842: trivial
 branch: r/REV-046544
 body_len: 1581
@@ -100,8 +127,17 @@ body_head: ## PR form: review
 - narrower claim (valid-narrower only): none
 - severity_assessment: not applicable: trivial; the claimed low severity is not supported
 - reasoning: Trivial. density() d
-state: open merged: false closed_at: 
-===== PR 286709 head 4161c60b1131bce370c9ed5162455735b9da6308
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2027-01-02T17:06:52Z
+===== PR 286709 head 28b52808ce6341cc1ed642cf32a77e1d18d01fb4
 title: REV-046538 review of FND-408417: trivial
 branch: r/REV-046538
 body_len: 1497
@@ -119,8 +155,17 @@ body_head: ## PR form: review
 - narrower claim (valid-narrower only): none
 - severity_assessment: not applicable: trivial range nit
 - reasoning: Trivial. Correct: field_21x25_impl.h blob 0ba766e7 cl
-state: open merged: false closed_at: 
-===== PR 286711 head d3eb7e49663ac8baba1cd58b2e075f7986b24b32
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2027-01-02T17:06:52Z
+===== PR 286711 head 48c2daa051dd416bcac1874d44b7bfc0587f923b
 title: TASK-189974 lead-research: different rule sets, not a split: BIP-Waystone gives 0xc2 the Wayscrip
 branch: t/TASK-189974/466296
 body_len: 1118
@@ -138,8 +183,17 @@ body_head: ## PR form: lead-research deliverable
 ### Agent declaration
 - tool: claude
 - model: claude-opus-5-
-state: open merged: false closed_at: 
-===== PR 286714 head 900eaf96efe101739b3ab457708d0c7fce1c4b0e
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2027-01-02T17:36:13Z
+===== PR 286714 head edf93a6378d6625c440569f83f550f3c45031f3b
 title: TASK-189968 lead-research: explicit in Wayscript: the pubkey is t || key_data with the length fix
 branch: t/TASK-189968/466293
 body_len: 1128
@@ -157,8 +211,17 @@ body_head: ## PR form: lead-research deliverable
 ### Agent declaration
 - tool: claude
 - model: clau
-state: open merged: false closed_at: 
-===== PR 286715 head 53ca09c72c4da5ca2371113ef21d3f710ff6e438
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2027-01-02T17:06:52Z
+===== PR 286715 head 9eb3977b120964dffb6c7f64e7ea4ad518994227
 title: TASK-189964 lead-research: by design: BIP 340 reduces e mod n because a 256-bit hash can exceed s
 branch: t/TASK-189964/466290
 body_len: 1124
@@ -176,8 +239,17 @@ body_head: ## PR form: lead-research deliverable
 ### Agent declaration
 - tool: claude
 - model: claude-o
-state: open merged: false closed_at: 
-===== PR 286716 head d850e802522272bafe7d4f75bc0db02d8f885d9e
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2027-01-02T17:06:51Z
+===== PR 286716 head 66a6488296ac56a053501f8c4787fe0d6b64c3c9
 title: TASK-189941 lead-research: bound by hashes: each leaf hash includes its version byte (Waystone L7
 branch: t/TASK-189941/466288
 body_len: 1125
@@ -195,8 +267,17 @@ body_head: ## PR form: lead-research deliverable
 ### Agent declaration
 - tool: claude
 - model: claude-
-state: open merged: false closed_at: 
-===== PR 286717 head 18883899ae729551329ff10131412d37af62e87e
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2027-01-02T17:06:51Z
+===== PR 286717 head 6a50b28d7c98823b6e358800ea1b3ba03e0b55a2
 title: TASK-189938 lead-research: both by design: Wayscript rejects hash type 0x00 (L172-174) and places
 branch: t/TASK-189938/466285
 body_len: 1123
@@ -214,8 +295,17 @@ body_head: ## PR form: lead-research deliverable
 ### Agent declaration
 - tool: claude
 - model: claude-op
-state: open merged: false closed_at: 
-===== PR 286718 head 325edd0e94689a546477a36c694612dd805b9207
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2027-01-02T17:06:52Z
+===== PR 286718 head d992c4f6062ef22ab42704dec4a49eeaf2acc17a
 title: TASK-189939 lead-research: all undefined: the single-bit neighbours of 0xc2 are 0xc3, 0xc0, 0xc6,
 branch: t/TASK-189939/466282
 body_len: 1139
@@ -233,8 +323,17 @@ body_head: ## PR form: lead-research deliverable
 ### Agent declaration
 - tool: claude
 - 
-state: open merged: false closed_at: 
-===== PR 286775 head 73dc53cab2bf053b22d6e4ac1cf3b9a3a3e6aab6
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2027-01-02T17:06:52Z
+===== PR 286775 head 80bfc2d0d9dbd9f5954e111cdf99a085a57a7909
 title: REV-046567 review of FND-409050: valid
 branch: r/REV-046567
 body_len: 1602
@@ -252,8 +351,17 @@ body_head: ## PR form: review
 - narrower claim (valid-narrower only): none
 - severity_assessment: informational (a review record binds itself to another finding's document)
 - reasoning: Valid, informa
-state: open merged: false closed_at: 
-===== PR 286776 head 897d9d12a2b823f464b1a3fec3801ec3c951dc30
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2027-01-02T17:06:52Z
+===== PR 286776 head d9a56ae25afca40a649b442646cfbec02edfa8b3
 title: REV-046566 review of FND-407821: trivial
 branch: r/REV-046566
 body_len: 1493
@@ -271,8 +379,17 @@ body_head: ## PR form: review
 - narrower claim (valid-narrower only): none
 - severity_assessment: not applicable: trivial range nit
 - reasoning: Trivial. Correct: scalar_low_impl.h blob f8f7771f clo
-state: open merged: false closed_at: 
-===== PR 286777 head be578bd7defe459ec3bc0f02e86bd8b656bd84c7
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2027-01-02T17:36:15Z
+===== PR 286777 head 194dba0f65d5eec65d352e24f35c85a5075cb437
 title: TASK-190128 lead-research: outside consensus: Wayscript fixes component key sizes (32 and 66 byte
 branch: t/TASK-190128/466404
 body_len: 1137
@@ -290,8 +407,17 @@ body_head: ## PR form: lead-research deliverable
 ### Agent declaration
 - tool: claude
 - mo
-state: open merged: false closed_at: 
-===== PR 286779 head b7d2bbd149d704270f22bdcbc9920b36ef20c552
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2027-01-02T17:36:14Z
+===== PR 286779 head cd94509d119e8bc844a2c66a0cb3ef99e9071b17
 title: TASK-175423 lead-research: fixed by Wayscript: SHRINCS checks use ctx = bitcoin0 exactly (Wayscri
 branch: t/TASK-175423/466403
 body_len: 1147
@@ -308,8 +434,17 @@ body_head: ## PR form: lead-research deliverable
 
 ### Agent declaration
 - tool: c
-state: open merged: false closed_at: 
-===== PR 286780 head 3db7da1861203cb6c90b18f667dd98f7464c9a93
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2027-01-02T17:06:51Z
+===== PR 286780 head 34d2259acf452f1886a6e5a40eb9740e6052e19e
 title: TASK-190127 lead-research: as in BIP 341: a P2TR or v0 input's signature without ANYONECANPAY com
 branch: t/TASK-190127/466402
 body_len: 1128
@@ -327,8 +462,17 @@ body_head: ## PR form: lead-research deliverable
 ### Agent declaration
 - tool: claude
 - model: clau
-state: open merged: false closed_at: 
-===== PR 286782 head d88a7ec72c51f361b7fee6cff61bf078b276e6b4
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2027-01-02T17:06:52Z
+===== PR 286782 head 08826e5f9eddfe8280d811e18ebb599db5c015ab
 title: TASK-190105 lead-research: by design: unknown key types succeed without verification (Wayscript L
 branch: t/TASK-190105/466397
 body_len: 1110
@@ -347,8 +491,17 @@ body_head: ## PR form: lead-research deliverable
 - tool: claude
 - model: claude-opus-5-5
 - auto
-state: open merged: false closed_at: 
-===== PR 286783 head c3850fe3eb626cae6a953fbe724189756dc2cd19
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2027-01-02T17:06:52Z
+===== PR 286783 head 51d34214715f9a5761522f958e1ce93fa7054003
 title: TASK-190106 lead-research: outside these pins: the 0xc6 backup design belongs to another document
 branch: t/TASK-190106/466383
 body_len: 1120
@@ -366,8 +519,17 @@ body_head: ## PR form: lead-research deliverable
 ### Agent declaration
 - tool: claude
 - model: claude-opus-
-state: open merged: false closed_at: 
-===== PR 286786 head 0cb993073ffc342c2dd876972e0784811deb61bd
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2027-01-02T17:06:51Z
+===== PR 286786 head 5bf57371f7364d5a94b06c933989e6eba7cb811c
 title: TASK-190101 lead-research: outside consensus: taproot_tree_helper expects a leaf tuple (version,
 branch: t/TASK-190101/466382
 body_len: 1121
@@ -385,8 +547,17 @@ body_head: ## PR form: lead-research deliverable
 ### Agent declaration
 - tool: claude
 - model: claude-opus
-state: open merged: false closed_at: 
-===== PR 286787 head 4e60a6e9b3b836e6ccc8444f684cd4150bef4021
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2027-01-02T17:06:51Z
+===== PR 286787 head 3debc7fc9ceb87d8a385e7ed386b8c7a8f772b13
 title: TASK-190095 lead-research: by design: Wayscript starts the budget at the witness size without BIP
 branch: t/TASK-190095/466377
 body_len: 1112
@@ -405,8 +576,17 @@ body_head: ## PR form: lead-research deliverable
 - tool: claude
 - model: claude-opus-5-5
 - au
-state: open merged: false closed_at: 
-===== PR 286790 head 85e369bc3f5f98d7ff65dba336ae7dfeec5082ff
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2027-01-02T17:36:15Z
+===== PR 286790 head 7818c6199d2c12c95cb8a6c81ae794675a7f4782
 title: TASK-190096 lead-research: by design: Wayscript rejects hash type 0x00 (L172-174) while BIP 342 a
 branch: t/TASK-190096/466374
 body_len: 1137
@@ -424,8 +604,17 @@ body_head: ## PR form: lead-research deliverable
 ### Agent declaration
 - tool: claude
 - mo
-state: open merged: false closed_at: 
-===== PR 286793 head 09354cc9640f4daa052354f823bb57c12c8dc386
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2027-01-02T17:36:15Z
+===== PR 286793 head 6f9a978913e153fc8c538468eb42190affdf80c6
 title: TASK-190093 lead-research: not affected by reorgs: a transaction's outputs are fixed by its own b
 branch: t/TASK-190093/466371
 body_len: 1118
@@ -443,4 +632,13 @@ body_head: ## PR form: lead-research deliverable
 ### Agent declaration
 - tool: claude
 - model: claude-opus-5-
-state: open merged: false closed_at: 
+--- shrincs-gate success
+shrincs-gate: success
+```
+status: success
+reasons: ok
+errors: 0
+flags: 0
+```
+
+state: closed merged: true closed_at: 2027-01-02T17:06:52Z
